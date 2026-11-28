@@ -97,7 +97,7 @@ export function BranchInfoServicesSection({
   return (
     <section
       aria-labelledby="branch-info-services-heading"
-      className="relative isolate overflow-hidden bg-[#F7F3EA] pt-16 pb-16 sm:pt-20 sm:pb-20 dark:bg-[#05110B]"
+      className="relative isolate overflow-hidden bg-[#F7F3EA] pt-16 pb-16 [contain-intrinsic-size:auto_700px] [content-visibility:auto] sm:pt-20 sm:pb-20 dark:bg-[#05110B]"
     >
       {/* ================= ARCHITECTURAL LIMESTONE BACKDROP ================= */}
       <div
@@ -108,6 +108,9 @@ export function BranchInfoServicesSection({
           src="/images/branches/branch-info-bg-light.webp"
           alt=""
           fill
+          loading="eager"
+          decoding="async"
+          unoptimized
           sizes="100vw"
           className="object-cover object-center opacity-95 saturate-[0.90] dark:opacity-[0.18] dark:saturate-[0.45]"
         />

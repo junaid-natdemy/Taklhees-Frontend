@@ -182,7 +182,7 @@ export function BranchDirectorySection() {
       ref={sectionRef}
       id="branch-directory"
       aria-labelledby="branch-directory-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] pb-14 pt-12 transition-colors duration-300 dark:bg-[#050B08] md:pb-16 md:pt-14 lg:pb-20 lg:pt-16"
+      className="relative overflow-hidden bg-[#FAF9F5] pb-14 pt-12 transition-colors duration-300 [contain-intrinsic-size:auto_760px] [content-visibility:auto] dark:bg-[#050B08] md:pb-16 md:pt-14 lg:pb-20 lg:pt-16"
     >
       {/* ================= LAYERED ARCHITECTURAL ENVIRONMENT ================= */}
       <div

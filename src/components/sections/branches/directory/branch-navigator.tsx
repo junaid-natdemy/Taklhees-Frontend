@@ -198,7 +198,7 @@ export function BranchNavigator({
                         ease: [0.22, 1, 0.36, 1],
                       }
                 }
-                className="group/branch relative flex items-center gap-3 [backface-visibility:hidden] sm:gap-3"
+                className="group/branch relative flex items-center gap-3 [backface-visibility:hidden] [contain:layout_style] sm:gap-3"
               >
                 {/* Glass / Champagne-Metal Sequence Medallion Following the Curve */}
                 <div className="relative z-10 hidden w-16 shrink-0 items-center sm:flex">
@@ -225,8 +225,8 @@ export function BranchNavigator({
                   className={cn(
                     'relative w-full cursor-pointer transition-all duration-300',
                     isActive
-                      ? 'drop-shadow-[0_16px_30px_rgba(8,123,75,0.42)]'
-                      : 'drop-shadow-[0_12px_24px_rgba(11,59,40,0.14)] dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)]'
+                      ? 'shadow-[0_10px_20px_-10px_rgba(8,123,75,0.38)] md:shadow-none md:drop-shadow-[0_16px_30px_rgba(8,123,75,0.42)]'
+                      : 'shadow-[0_8px_18px_-10px_rgba(11,59,40,0.12)] md:shadow-none md:drop-shadow-[0_12px_24px_rgba(11,59,40,0.14)] dark:md:drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)]'
                   )}
                 >
                   {/* Champagne/Gold Outer Rim Tracing the Pointed Left Cut */}

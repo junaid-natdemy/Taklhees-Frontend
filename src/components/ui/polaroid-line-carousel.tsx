@@ -290,6 +290,7 @@ const PL_CSS = [
   '.pl-peg{position:absolute;left:50%;top:0;width:11px;height:24px;margin-left:-5.5px;border-radius:2px;background:linear-gradient(90deg,#b38c48,#e8cd8e 48%,#9d7737);box-shadow:0 3px 5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);z-index:4}',
   '.pl-peg::after{content:"";position:absolute;left:4px;top:8px;width:3px;height:7px;background:rgba(68,48,18,.48);border-radius:1px}',
   '.pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
+  '@media (hover:none),(pointer:coarse),(max-width:767px){.pl-print{backdrop-filter:blur(6px) saturate(1.3);-webkit-backdrop-filter:blur(6px) saturate(1.3);box-shadow:0 10px 22px -10px rgba(11,59,40,0.18),inset 0 1px 0 rgba(255,255,255,0.8)}}',
   '@media (prefers-reduced-motion:reduce){.pl-print{transition:none}}',
 ].join('\n');
 
@@ -578,6 +579,10 @@ export default function PolaroidLineCarousel({
                   <img
                     src={srcs[i]}
                     alt={sl.alt || sl.title || ''}
+                    width={380}
+                    height={356}
+                    loading="eager"
+                    decoding="async"
                     draggable={false}
                   />
                 ) : null}

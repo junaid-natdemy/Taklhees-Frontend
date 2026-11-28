@@ -134,23 +134,23 @@ export function Takhlees3DLoader({
             )}
           />
 
-          {/* Inner Caustic Glow Behind Logo (Emerald + Champagne Gold Aura) */}
-          <div
-            aria-hidden="true"
-            className="takhlees-loader-breathe pointer-events-none absolute inset-2 z-0 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.96)_0%,rgba(229,193,88,0.30)_38%,rgba(8,122,66,0.18)_66%,transparent_80%)] dark:bg-[radial-gradient(circle,rgba(46,176,75,0.34)_0%,rgba(229,193,88,0.18)_42%,transparent_78%)]"
-          />
-
-          {/* Domed Water-Drop Top Specular Meniscus */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3 top-1 z-20 h-[42%] rounded-full bg-gradient-to-b from-white/95 via-white/40 to-transparent dark:from-white/30 dark:via-white/8"
-          />
-
-          {/* Subtle Diagonal Liquid-Glass Reflection Sweep */}
-          <span
-            aria-hidden="true"
-            className="takhlees-loader-sheen pointer-events-none absolute inset-y-0 left-0 z-20 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/65 to-transparent dark:via-white/20"
-          />
+          {/* Inner Caustic Glow, Specular Meniscus & Sheen (Hidden immediately on exit to prevent center glow flash) */}
+          {!exiting && (
+            <>
+              <div
+                aria-hidden="true"
+                className="takhlees-loader-breathe pointer-events-none absolute inset-2 z-0 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.96)_0%,rgba(229,193,88,0.30)_38%,rgba(8,122,66,0.18)_66%,transparent_80%)] dark:bg-[radial-gradient(circle,rgba(46,176,75,0.34)_0%,rgba(229,193,88,0.18)_42%,transparent_78%)]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-3 top-1 z-20 h-[42%] rounded-full bg-gradient-to-b from-white/95 via-white/40 to-transparent dark:from-white/30 dark:via-white/8"
+              />
+              <span
+                aria-hidden="true"
+                className="takhlees-loader-sheen pointer-events-none absolute inset-y-0 left-0 z-20 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/65 to-transparent dark:via-white/20"
+              />
+            </>
+          )}
 
           {/* Glowing Official Takhlees Emblem (3-way geometric split on exit) */}
           {!exiting ? (
@@ -264,49 +264,44 @@ export function TakhleesSplashLoader() {
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
 
+    const finishSplash = () => {
+      document.documentElement.setAttribute('data-splash-seen', '1');
+      setPhase('done');
+    };
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      setPhase('done');
+      finishSplash();
       return;
     }
 
-    let minElapsed = false;
-    let pageLoaded = document.readyState === 'complete';
-    let exitTimer: number | null = null;
-    let maxTimer: number | null = null;
+    // Measure from navigation start so total splash time never exceeds 2.0s even on slow hydration
+    const elapsedSinceNav = typeof performance !== 'undefined' ? performance.now() : 0;
+    const holdRemaining = Math.max(0, 1400 - elapsedSinceNav);
+    const hardRemaining = Math.max(0, 1960 - elapsedSinceNav);
 
-    const triggerExit = () => {
-      setPhase((prev) => (prev === 'visible' ? 'exiting' : prev));
-      if (exitTimer === null) {
-        exitTimer = window.setTimeout(() => {
-          setPhase('done');
-        }, 700);
-      }
-    };
-
-    const minTimer = window.setTimeout(() => {
-      minElapsed = true;
-      if (pageLoaded) triggerExit();
-    }, 2000);
-
-    maxTimer = window.setTimeout(() => {
-      triggerExit();
-    }, 2350);
-
-    const onLoad = () => {
-      pageLoaded = true;
-      if (minElapsed) triggerExit();
-    };
-
-    if (!pageLoaded) {
-      window.addEventListener('load', onLoad, { once: true });
+    if (hardRemaining <= 0) {
+      finishSplash();
+      return;
     }
 
+    let exitStarted = false;
+    let exitTimer: number | null = null;
+
+    const triggerExit = () => {
+      if (exitStarted) return;
+      exitStarted = true;
+      setPhase((prev) => (prev === 'visible' ? 'exiting' : prev));
+      exitTimer = window.setTimeout(finishSplash, 520);
+    };
+
+    const holdTimer = window.setTimeout(triggerExit, holdRemaining);
+    const hardKillTimer = window.setTimeout(finishSplash, hardRemaining);
+
     return () => {
-      window.clearTimeout(minTimer);
-      if (maxTimer !== null) window.clearTimeout(maxTimer);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(hardKillTimer);
       if (exitTimer !== null) window.clearTimeout(exitTimer);
-      window.removeEventListener('load', onLoad);
     };
   }, []);
 

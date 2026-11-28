@@ -1084,22 +1084,22 @@ html[data-splash-seen='1'] .takhlees-splash-overlay {
 }
 
 .takhlees-curtain-top {
-  animation: takhlees-curtain-top 680ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: takhlees-curtain-top 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
   will-change: transform;
 }
 
 .takhlees-curtain-left {
-  animation: takhlees-curtain-left 680ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: takhlees-curtain-left 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
   will-change: transform;
 }
 
 .takhlees-curtain-right {
-  animation: takhlees-curtain-right 680ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: takhlees-curtain-right 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
   will-change: transform;
 }
 
 .takhlees-shard-top {
-  animation: takhlees-shard-top 620ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: takhlees-shard-top 460ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
   will-change: transform, opacity;
 }
 

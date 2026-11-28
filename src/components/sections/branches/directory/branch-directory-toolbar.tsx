@@ -90,9 +90,9 @@ export function BranchDirectoryToolbar({
         <label htmlFor="branch-directory-search" className="sr-only">
           Search Takhlees branches
         </label>
-        <div className="relative flex items-center rounded-full border border-[#C9A45C]/55 bg-gradient-to-r from-white/40 via-[#FAF9F5]/25 to-white/35 shadow-[0_12px_28px_-14px_rgba(11,59,40,0.18),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(11,59,40,0.08)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:border-[#C9A45C]/80 hover:from-white/50 focus-within:border-[#18A86A]/75 focus-within:bg-white/60 focus-within:shadow-[0_14px_32px_-12px_rgba(8,123,75,0.28),0_0_0_3px_rgba(24,168,106,0.16),inset_0_1.5px_1px_rgba(255,255,255,0.98)] dark:border-[#C9A45C]/35 dark:from-white/[0.06] dark:via-[#0B2218]/35 dark:to-white/[0.04] dark:shadow-[0_14px_32px_-12px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)] dark:focus-within:border-[#E6C98A]/75 dark:focus-within:bg-[#0A2218]/80 dark:focus-within:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.75),0_0_0_3px_rgba(24,168,106,0.22)]">
+        <div className="relative flex items-center rounded-full border border-[#C9A45C]/65 bg-white/80 shadow-[0_12px_28px_-14px_rgba(11,59,40,0.18),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(11,59,40,0.08)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:border-[#C9A45C]/85 hover:bg-white/90 focus-within:border-[#18A86A]/80 focus-within:bg-white/95 focus-within:shadow-[0_14px_32px_-12px_rgba(8,123,75,0.28),0_0_0_3px_rgba(24,168,106,0.16),inset_0_1.5px_1px_rgba(255,255,255,0.98)] dark:border-[#C9A45C]/45 dark:bg-[#081C14]/85 dark:shadow-[0_14px_32px_-12px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)] dark:hover:bg-[#0B241A]/90 dark:focus-within:border-[#E6C98A]/80 dark:focus-within:bg-[#0B241A]/95 dark:focus-within:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.75),0_0_0_3px_rgba(24,168,106,0.22)]">
           <Search
-            className="pointer-events-none ml-4 h-4 w-4 shrink-0 text-[#087B4B] transition-colors group-focus-within/search:text-[#18A86A] dark:text-[#C9A45C] dark:group-focus-within/search:text-[#E6C98A]"
+            className="pointer-events-none ml-4 h-4 w-4 shrink-0 text-[#087B4B] transition-colors group-focus-within/search:text-[#18A86A] dark:text-[#DFB86C] dark:group-focus-within/search:text-[#F0D596]"
             aria-hidden="true"
           />
           <input
@@ -101,7 +101,7 @@ export function BranchDirectoryToolbar({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Search branch by name..."
-            className="h-11 w-full appearance-none border-0 bg-transparent pl-3 pr-10 text-[13.5px] font-medium text-[#0B3B28] shadow-none outline-none ring-0 ring-offset-0 placeholder:text-[#5B645E] focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:text-[#F4F0E8] dark:placeholder:text-[#8E9B92] [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full appearance-none border-0 bg-transparent pl-3 pr-10 text-[13.5px] font-medium text-[#082B1E] shadow-none outline-none ring-0 ring-offset-0 placeholder:text-[#3B4A42] focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:text-[#F6F2E9] dark:placeholder:text-[#B9C7BE] [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -136,7 +136,7 @@ export function BranchDirectoryToolbar({
               'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-semibold backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18A86A] sm:px-3.5 sm:text-[12px]',
               selectedFilter === 'all'
                 ? 'border-[#E6C98A]/75 bg-gradient-to-r from-[#063D2B]/95 via-[#087B4B]/90 to-[#063D2B]/95 text-[#FAF9F5] shadow-[0_10px_24px_-8px_rgba(8,123,75,0.48),inset_0_1px_0_rgba(255,255,255,0.34)] dark:border-[#E6C98A]/60 dark:from-[#063D2B]/95 dark:via-[#087B4B]/90 dark:to-[#063D2B]/95'
-                : 'border-[#C9A45C]/50 bg-white/35 text-[#063D2B] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] hover:border-[#C9A45C]/80 hover:bg-white/55 dark:border-[#C9A45C]/30 dark:bg-white/[0.05] dark:text-[#D4DBD5] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-[#C9A45C]/55'
+                : 'border-[#C9A45C]/65 bg-white/80 text-[#082B1E] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[#C9A45C]/85 hover:bg-white/95 dark:border-[#C9A45C]/45 dark:bg-[#0B2218]/85 dark:text-[#F2EFE8] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:hover:border-[#C9A45C]/65 dark:hover:bg-[#102E21]/95'
             )}
           >
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function BranchDirectoryToolbar({
               'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-semibold backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18A86A] sm:px-3.5 sm:text-[12px]',
               selectedFilter === 'featured'
                 ? 'border-[#E6C98A]/75 bg-gradient-to-r from-[#063D2B]/95 via-[#087B4B]/90 to-[#063D2B]/95 text-[#FAF9F5] shadow-[0_10px_24px_-8px_rgba(8,123,75,0.48),inset_0_1px_0_rgba(255,255,255,0.34)] dark:border-[#E6C98A]/60 dark:from-[#063D2B]/95 dark:via-[#087B4B]/90 dark:to-[#063D2B]/95'
-                : 'border-[#C9A45C]/50 bg-white/35 text-[#063D2B] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] hover:border-[#C9A45C]/80 hover:bg-white/55 dark:border-[#C9A45C]/30 dark:bg-white/[0.05] dark:text-[#D4DBD5] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-[#C9A45C]/55'
+                : 'border-[#C9A45C]/65 bg-white/80 text-[#082B1E] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[#C9A45C]/85 hover:bg-white/95 dark:border-[#C9A45C]/45 dark:bg-[#0B2218]/85 dark:text-[#F2EFE8] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:hover:border-[#C9A45C]/65 dark:hover:bg-[#102E21]/95'
             )}
           >
             <span>Featured ({featuredCount})</span>
@@ -171,7 +171,7 @@ export function BranchDirectoryToolbar({
               'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-semibold backdrop-blur-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18A86A] sm:px-3.5 sm:text-[12px]',
               sortOpen || sortBy !== 'default'
                 ? 'border-[#E6C98A]/75 bg-gradient-to-r from-[#063D2B]/95 via-[#087B4B]/90 to-[#063D2B]/95 text-[#FAF9F5] shadow-[0_10px_24px_-8px_rgba(8,123,75,0.48),inset_0_1px_0_rgba(255,255,255,0.34)]'
-                : 'border-[#C9A45C]/45 bg-white/45 text-[#063D2B] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.16),inset_0_1px_0_rgba(255,255,255,0.88)] hover:border-[#C9A45C]/75 hover:bg-white/70 dark:border-[#C9A45C]/25 dark:bg-white/[0.06] dark:text-[#E5EAE6] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-[#C9A45C]/55'
+                : 'border-[#C9A45C]/65 bg-white/80 text-[#082B1E] shadow-[0_6px_16px_-10px_rgba(11,59,40,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[#C9A45C]/85 hover:bg-white/95 dark:border-[#C9A45C]/45 dark:bg-[#0B2218]/85 dark:text-[#F2EFE8] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:hover:border-[#C9A45C]/65 dark:hover:bg-[#102E21]/95'
             )}
           >
             <ArrowUpDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

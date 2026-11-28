@@ -36,6 +36,7 @@ export function BranchDirectorySection() {
   );
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const pendingScrollToTop = useRef(false);
 
   // Remembers navigator page index across expand/collapse when results are unchanged
   const savedNavigatorState = useRef<{
@@ -131,9 +132,16 @@ export function BranchDirectorySection() {
   };
 
   const scrollToSectionTop = () => {
-    sectionRef.current?.scrollIntoView({
+    const el = sectionRef.current;
+    if (!el) return;
+    const navOffset = 72;
+    const top = Math.max(
+      0,
+      el.getBoundingClientRect().top + window.scrollY - navOffset
+    );
+    window.scrollTo({
+      top,
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'start',
     });
   };
 
@@ -142,8 +150,8 @@ export function BranchDirectorySection() {
       page: safePageIndex,
       matchingAtExpand: matchingCount,
     };
+    pendingScrollToTop.current = true;
     setViewMode('expanded');
-    scrollToSectionTop();
   };
 
   const handleShowLess = () => {
@@ -153,8 +161,8 @@ export function BranchDirectorySection() {
     } else {
       setPageIndex(0);
     }
+    pendingScrollToTop.current = true;
     setViewMode('navigator');
-    scrollToSectionTop();
   };
 
   const showAllLabel = hasActiveFilters
@@ -247,17 +255,42 @@ export function BranchDirectorySection() {
 
       {/* ================= DIRECTORY CONTENT ================= */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-[7%]">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() => {
+            if (pendingScrollToTop.current) {
+              pendingScrollToTop.current = false;
+              requestAnimationFrame(() => {
+                scrollToSectionTop();
+              });
+            }
+          }}
+        >
           {viewMode === 'navigator' ? (
             <m.div
               key="mode-navigator"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: 16, scale: 0.988, filter: 'blur(4px)' }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      opacity: 0,
+                      y: -12,
+                      scale: 0.99,
+                      filter: 'blur(3px)',
+                      transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
+                    }
+              }
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
               }
               className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12"
             >
@@ -383,13 +416,27 @@ export function BranchDirectorySection() {
           ) : (
             <m.div
               key="mode-expanded"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: 18, scale: 0.988, filter: 'blur(4px)' }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      opacity: 0,
+                      y: -14,
+                      scale: 0.99,
+                      filter: 'blur(3px)',
+                      transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
+                    }
+              }
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
               }
               className="mx-auto max-w-[1100px]"
             >

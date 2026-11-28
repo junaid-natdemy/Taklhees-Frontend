@@ -1,7 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -210,29 +212,49 @@ export function FeaturedBranchExperience() {
                       <h3 className="font-serif text-[22px] font-semibold leading-tight text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[24px]">
                         {activeBranch.name}
                       </h3>
-                      <LiquidButton
-                        asChild
-                        variant="glass"
-                        size="sm"
-                        className="h-6 gap-1 rounded-full border-[#C9A45C]/45 bg-white/50 px-2 text-[10.5px] font-semibold tracking-[0.02em] text-[#0B3B28] has-[>svg]:px-2 dark:border-[#C9A45C]/35 dark:bg-[#0B1D15]/60 dark:text-[#D2B475]"
-                      >
-                        <a
-                          href={activeBranch.mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${activeBranch.name} location on Google Maps`}
+                      <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                        <LiquidButton
+                          asChild
+                          variant="emerald"
+                          size="sm"
+                          className="h-7 gap-1 rounded-full px-3 text-[11px] font-semibold tracking-[0.02em] has-[>svg]:px-3"
                         >
-                          <MapPin
-                            className="h-3 w-3 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>View on Map</span>
-                          <ExternalLink
-                            className="h-2.5 w-2.5 shrink-0 opacity-75"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </LiquidButton>
+                          <Link
+                            href={activeBranch.href}
+                            aria-label={`View ${activeBranch.name} branch details`}
+                          >
+                            <span>View Branch</span>
+                            <ArrowRight
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </LiquidButton>
+
+                        <LiquidButton
+                          asChild
+                          variant="glass"
+                          size="sm"
+                          className="h-7 gap-1 rounded-full border-[#C9A45C]/45 bg-white/50 px-2.5 text-[10.5px] font-semibold tracking-[0.02em] text-[#0B3B28] has-[>svg]:px-2.5 dark:border-[#C9A45C]/35 dark:bg-[#0B1D15]/60 dark:text-[#D2B475]"
+                        >
+                          <a
+                            href={activeBranch.mapUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${activeBranch.name} location on Google Maps`}
+                          >
+                            <MapPin
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>View on Map</span>
+                            <ExternalLink
+                              className="h-2.5 w-2.5 shrink-0 opacity-75"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        </LiquidButton>
+                      </div>
                     </div>
                   </div>
 

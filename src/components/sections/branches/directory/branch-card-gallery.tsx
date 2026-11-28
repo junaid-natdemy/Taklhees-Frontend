@@ -202,14 +202,18 @@ export function BranchCardGallery({
           return (
             <m.li
               key={branch.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: 18, scale: 0.97 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
                   : {
-                      duration: 0.3,
-                      delay: Math.min(idx, 8) * 0.03,
+                      duration: 0.38,
+                      delay: 0.05 + Math.min(idx, 12) * 0.025,
                       ease: [0.22, 1, 0.36, 1],
                     }
               }

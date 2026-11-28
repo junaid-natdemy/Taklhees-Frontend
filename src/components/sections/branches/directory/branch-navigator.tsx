@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import Link from 'next/link';
 import {
   ArrowDown,
@@ -69,6 +70,12 @@ export function BranchNavigator({
   comingSoonSlots = 0,
 }: BranchNavigatorProps) {
   const prefersReducedMotion = useReducedMotion();
+  const prevPageRef = useRef(pageIndex);
+  const flipDirection = pageIndex >= prevPageRef.current ? 1 : -1;
+  if (prevPageRef.current !== pageIndex) {
+    prevPageRef.current = pageIndex;
+  }
+
   const totalSlots = branches.length + Math.max(0, comingSoonSlots);
   const railPath = buildCurvedRailPath(totalSlots);
   const activeIdx = Math.max(
@@ -80,20 +87,26 @@ export function BranchNavigator({
 
   return (
     <div className="relative">
-      {/* Sculpted Flowing Glass Branch Ribbons (5-at-a-time Windowed Replacement) */}
-      <AnimatePresence mode="wait" initial={false}>
-        <m.ol
-          key={pageIndex}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="relative z-10 flex flex-col gap-2.5"
-        >
+      {/* Sculpted Flowing Glass Branch Ribbons (In-Place 3D Card-Flip Replacement) */}
+      <div className="relative min-h-[540px] [perspective:1100px]">
+        <AnimatePresence mode="wait" initial={false}>
+          <m.ol
+            key={pageIndex}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    opacity: 0,
+                    rotateX: flipDirection > 0 ? 32 : -32,
+                    scale: 0.98,
+                    transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] },
+                  }
+            }
+            transition={{ duration: 0.2 }}
+            className="relative z-10 flex flex-col gap-2.5 [transform-style:preserve-3d]"
+          >
           {/* Curved Champagne-Metal Architectural Rail Passing Through All Medallions (sm+) */}
           {totalSlots > 1 ? (
             <svg
@@ -158,18 +171,34 @@ export function BranchNavigator({
             return (
               <m.li
                 key={branch.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : {
+                        opacity: 0,
+                        rotateX: flipDirection > 0 ? -68 : 68,
+                        y: flipDirection > 0 ? 12 : -12,
+                        scale: 0.96,
+                        transformPerspective: 950,
+                      }
+                }
+                animate={{
+                  opacity: 1,
+                  rotateX: 0,
+                  y: 0,
+                  scale: 1,
+                  transformPerspective: 950,
+                }}
                 transition={
                   prefersReducedMotion
                     ? { duration: 0 }
                     : {
-                        duration: 0.28,
-                        delay: idx * 0.035,
+                        duration: 0.44,
+                        delay: idx * 0.048,
                         ease: [0.22, 1, 0.36, 1],
                       }
                 }
-                className="group/branch relative flex items-center gap-3 sm:gap-3"
+                className="group/branch relative flex items-center gap-3 [backface-visibility:hidden] sm:gap-3"
               >
                 {/* Glass / Champagne-Metal Sequence Medallion Following the Curve */}
                 <div className="relative z-10 hidden w-16 shrink-0 items-center sm:flex">
@@ -492,6 +521,7 @@ export function BranchNavigator({
           })}
         </m.ol>
       </AnimatePresence>
+      </div>
 
       {/* Circular Liquid-Glass Bottom Navigation Arrows (Zero Heavy Text, Fixed Height) */}
       <div className="relative z-10 mt-4 flex min-h-[36px] items-center gap-3 pl-0 sm:pl-0">

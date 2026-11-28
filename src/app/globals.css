@@ -1528,3 +1528,12 @@ html[data-splash-seen='1'] .takhlees-splash-overlay {
     animation: none !important;
   }
 }
+
+/* ================= ZERO-FLASH THEME IMAGE VARIANTS ================= */
+html.dark [data-theme-image='light'] {
+  display: none !important;
+}
+
+html:not(.dark) [data-theme-image='dark'] {
+  display: none !important;
+}

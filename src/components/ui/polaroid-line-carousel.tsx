@@ -583,6 +583,7 @@ export default function PolaroidLineCarousel({
                     height={356}
                     loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                     draggable={false}
                   />
                 ) : null}

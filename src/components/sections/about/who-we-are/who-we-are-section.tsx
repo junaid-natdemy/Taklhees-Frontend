@@ -189,7 +189,7 @@ export function WhoWeAreSection() {
                   fill
                   sizes="(min-width: 1024px) 56vw, 92vw"
                   loading="eager"
-                  unoptimized
+                  decoding="async"
                   className="object-cover object-center"
                 />
               </div>
@@ -229,7 +229,7 @@ export function WhoWeAreSection() {
                   fill
                   sizes="96vw"
                   loading="eager"
-                  unoptimized
+                  decoding="async"
                   className="object-cover object-center"
                 />
               </div>

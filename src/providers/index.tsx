@@ -5,6 +5,7 @@ import { ThemeProvider } from './theme-provider';
 import { QueryProvider } from './query-provider';
 import { Toaster } from 'sonner';
 import { LazyMotion, domAnimation } from 'motion/react';
+import { ImageWarmupProvider } from '@/components/providers/image-warmup-provider';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     >
       <QueryProvider>
         <LazyMotion features={domAnimation}>
+          <ImageWarmupProvider />
           {children}
           <Toaster richColors position="top-right" />
         </LazyMotion>

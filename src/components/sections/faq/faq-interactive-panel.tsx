@@ -335,6 +335,8 @@ export function FaqInteractivePanel() {
               alt="Ramshad Ashraf, Managing Director at Takhlees"
               width={28}
               height={28}
+              loading="eager"
+              decoding="async"
               className="h-7 w-7 rounded-full border-2 border-[#FAF8F2] object-cover dark:border-[#0B1510]"
             />
             <Image
@@ -342,6 +344,8 @@ export function FaqInteractivePanel() {
               alt="Sadique Manalaya, CEO at Takhlees"
               width={28}
               height={28}
+              loading="eager"
+              decoding="async"
               className="h-7 w-7 rounded-full border-2 border-[#FAF8F2] object-cover dark:border-[#0B1510]"
             />
           </div>

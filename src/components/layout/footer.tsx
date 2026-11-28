@@ -157,7 +157,9 @@ export function Footer({ country = 'ae' }: FooterProps) {
             alt=""
             width={1920}
             height={320}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
+            unoptimized
             className="h-full w-full object-cover object-right-bottom opacity-80 sepia-[0.2] hue-rotate-[85deg] saturate-[1.15]"
           />
         </div>
@@ -233,6 +235,9 @@ export function Footer({ country = 'ae' }: FooterProps) {
                   alt="Takhlees Logo"
                   width={36}
                   height={36}
+                  loading="eager"
+                  decoding="async"
+                  unoptimized
                   className="h-9 w-9 object-contain drop-shadow-[0_2px_10px_rgba(214,182,108,0.24)] transition-transform duration-300 group-hover:scale-105"
                 />
               </div>

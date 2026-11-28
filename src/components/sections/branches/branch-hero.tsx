@@ -34,12 +34,12 @@ export function BranchHero() {
       {/* ================= FULL-BLEED ARCHITECTURAL PHOTOGRAPHY ================= */}
       <m.div
         aria-hidden="true"
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.01 }}
+        initial={prefersReducedMotion ? false : { opacity: 0.99, scale: 1.006 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={
           prefersReducedMotion
             ? { duration: 0 }
-            : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
         }
         className="pointer-events-none absolute inset-0 z-0 select-none"
       >
@@ -52,6 +52,7 @@ export function BranchHero() {
               fill
               priority
               loading="eager"
+              decoding="async"
               unoptimized
               fetchPriority="high"
               sizes="(min-width: 1280px) 84vw, (min-width: 1024px) 86vw, 92vw"
@@ -69,6 +70,7 @@ export function BranchHero() {
           fill
           priority
           loading="eager"
+          decoding="async"
           unoptimized
           fetchPriority="high"
           sizes="100vw"

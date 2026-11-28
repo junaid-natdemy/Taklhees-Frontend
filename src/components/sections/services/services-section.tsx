@@ -15,6 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useWarmImages } from '@/hooks/use-warm-images';
 import {
   UAE_SERVICES,
   type ServiceIconName,
@@ -224,7 +225,8 @@ function ServiceCard({
             width={service.imageWidth}
             height={service.imageHeight}
             sizes="(max-width: 639px) 100vw, 320px"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] dark:brightness-[0.88] dark:contrast-[1.05]"
           />
         </div>
@@ -297,6 +299,13 @@ export function ServicesSection() {
   const totalServices = UAE_SERVICES.length;
   const activeMobileService = UAE_SERVICES[mobileIndex] ?? UAE_SERVICES[0];
 
+  useWarmImages(
+    UAE_SERVICES.map((s) => ({
+      src: s.image,
+      sizes: '(max-width: 639px) 100vw, 320px',
+    }))
+  );
+
   const handleMobilePrev = () => {
     setMobileIndex((prev) => (prev - 1 + totalServices) % totalServices);
   };
@@ -360,7 +369,8 @@ export function ServicesSection() {
           alt=""
           width={1920}
           height={320}
-          loading="lazy"
+          loading="eager"
+          unoptimized
           className="block h-full w-full object-cover object-right-bottom"
         />
         {/* Seamless 4-Side Merge into Section Background */}

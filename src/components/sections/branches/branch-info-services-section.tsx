@@ -97,7 +97,7 @@ export function BranchInfoServicesSection({
   return (
     <section
       aria-labelledby="branch-info-services-heading"
-      className="relative isolate overflow-hidden bg-[#F7F3EA] pt-16 pb-16 [contain-intrinsic-size:auto_700px] [content-visibility:auto] sm:pt-20 sm:pb-20 dark:bg-[#05110B]"
+      className="relative isolate overflow-hidden bg-[#F7F3EA] pt-16 pb-16 [contain:layout_style] sm:pt-20 sm:pb-20 dark:bg-[#05110B]"
     >
       {/* ================= ARCHITECTURAL LIMESTONE BACKDROP ================= */}
       <div
@@ -350,7 +350,9 @@ export function BranchInfoServicesSection({
                   src={imageSrc}
                   alt={`Takhlees ${branch.name} Branch architectural exterior`}
                   fill
-                  unoptimized
+                  priority
+                  loading="eager"
+                  decoding="async"
                   sizes="(max-width: 1024px) 90vw, 29vw"
                   className="object-cover transition-transform duration-700 hover:scale-[1.03] dark:brightness-[0.95] dark:contrast-[1.03]"
                   style={{ objectPosition: imagePosition }}

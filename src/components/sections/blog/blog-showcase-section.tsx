@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useSectionInView } from '@/hooks/use-section-in-view';
+import { useWarmImages } from '@/hooks/use-warm-images';
 import {
   AnimatePresence,
   m,
@@ -148,7 +149,8 @@ function SupportingArticleCard({
               alt={article.imageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 340px"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.035]"
             />
             <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#085A30]/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-sm backdrop-blur-md">
@@ -206,6 +208,13 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
   const inView = useSectionInView(sectionRef);
   const shouldAnimate = !prefersReducedMotion && inView;
   const [requestedPage, setRequestedPage] = React.useState(1);
+
+  useWarmImages(
+    articles.map((a) => ({
+      src: a.image,
+      sizes: '(max-width: 768px) 100vw, 380px',
+    }))
+  );
   const [mobileIndex, setMobileIndex] = React.useState(0);
   const [direction, setDirection] = React.useState<1 | -1>(1);
   const [isTransitioning, setIsTransitioning] = React.useState(false);
@@ -301,7 +310,8 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
               alt=""
               fill
               sizes="100vw"
-              loading="lazy"
+              loading="eager"
+              unoptimized
               className="object-cover object-center"
             />
           </div>
@@ -618,7 +628,8 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                             alt={pagination.featured.imageAlt}
                             fill
                             sizes="(max-width: 1024px) 100vw, 440px"
-                            loading="lazy"
+                            loading="eager"
+                            decoding="async"
                             className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                           />
                           <div

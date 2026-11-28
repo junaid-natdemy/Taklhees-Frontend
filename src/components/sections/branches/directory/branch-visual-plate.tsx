@@ -35,8 +35,8 @@ export function BranchVisualPlate({
           src={image}
           alt={`Takhlees ${name} branch architectural view`}
           fill
-          loading="lazy"
-          unoptimized
+          loading="eager"
+          decoding="async"
           sizes={sizes}
           className="object-cover transition-transform duration-500 ease-out group-hover/branch:scale-[1.04]"
         />

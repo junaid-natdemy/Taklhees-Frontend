@@ -407,7 +407,8 @@ export function ConsultationPartnersSection() {
                   width={1376}
                   height={768}
                   sizes="(max-width: 1024px) 100vw, 580px"
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   className="h-full w-full object-cover object-center dark:brightness-[0.88] dark:contrast-[1.05]"
                 />
                 {/* Top edge seamless dissolve */}
@@ -531,7 +532,9 @@ export function ConsultationPartnersSection() {
                         alt={partner.name}
                         width={partner.width}
                         height={partner.height}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
+                        unoptimized
                         className="h-11 w-auto max-w-[140px] select-none object-contain sm:h-12 lg:h-[54px] dark:[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.72))]"
                       />
                     </div>
@@ -564,7 +567,9 @@ export function ConsultationPartnersSection() {
                           width={partner.width}
                           height={partner.height}
                           sizes="(max-width: 639px) 140px, 165px"
-                          loading="lazy"
+                          loading="eager"
+                          decoding="async"
+                          unoptimized
                           className="h-11 w-auto max-w-[145px] select-none object-contain sm:h-12 lg:h-[54px] lg:max-w-[165px] dark:[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.72))]"
                         />
                       </div>

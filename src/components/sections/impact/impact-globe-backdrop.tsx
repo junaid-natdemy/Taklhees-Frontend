@@ -170,7 +170,8 @@ export const ImpactGlobeBackdrop = React.memo(function ImpactGlobeBackdrop() {
               alt=""
               width={640}
               height={640}
-              loading="lazy"
+              loading="eager"
+              unoptimized
               sizes="(max-width: 639px) 440px, (max-width: 1023px) 540px, 620px"
               lightClassName="opacity-[0.76]"
               darkClassName="opacity-[0.95]"

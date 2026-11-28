@@ -33,6 +33,7 @@ export function WhatSetsUsApartSection() {
           alt=""
           fill
           loading="eager"
+          decoding="async"
           unoptimized
           sizes="100vw"
           className="object-cover object-center opacity-95 dark:hidden"
@@ -61,6 +62,7 @@ export function WhatSetsUsApartSection() {
           alt="Traditional UAE sandstone and mashrabiya archway opening onto the Burj Khalifa and Dubai skyline at golden hour"
           fill
           loading="eager"
+          decoding="async"
           unoptimized
           sizes="(min-width: 1280px) 28vw, 30vw"
           className="object-cover object-[48%_46%] dark:brightness-95"
@@ -266,6 +268,7 @@ export function WhatSetsUsApartSection() {
             alt="Traditional UAE sandstone archway overlooking Burj Khalifa at golden hour"
             fill
             loading="eager"
+            decoding="async"
             unoptimized
             sizes="94vw"
             className="object-cover object-[48%_44%]"

@@ -291,6 +291,9 @@ export function Header({ country = 'ae' }: HeaderProps) {
                 width={32}
                 height={32}
                 priority
+                loading="eager"
+                decoding="async"
+                unoptimized
                 className="h-6 w-6 sm:h-7 sm:w-7 xl:h-7.5 xl:w-7.5 object-contain transition-transform duration-300 group-hover:scale-105"
               />
               <div className="flex flex-col justify-center leading-none">

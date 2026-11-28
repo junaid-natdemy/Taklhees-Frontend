@@ -84,6 +84,7 @@ export function AboutHero() {
             fill
             priority
             loading="eager"
+            decoding="async"
             unoptimized
             fetchPriority="high"
             sizes="58vw"
@@ -265,6 +266,7 @@ export function AboutHero() {
               alt="Golden-hour view of the Dubai skyline, Burj Khalifa, waterfront, and palm trees framed through a UAE mashrabiya stone arch"
               fill
               loading="eager"
+              decoding="async"
               unoptimized
               sizes="96vw"
               className="object-cover object-[42%_50%] contrast-[1.03] saturate-[1.03]"

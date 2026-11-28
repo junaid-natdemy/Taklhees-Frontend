@@ -44,8 +44,8 @@ function GalleryVisualPanel({
           src={branch.image}
           alt={`Takhlees ${branch.name} branch architectural view`}
           fill
-          loading="lazy"
-          unoptimized
+          loading="eager"
+          decoding="async"
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover/branch:scale-[1.04]"
         />
@@ -105,6 +105,9 @@ function GalleryVisualPanel({
           alt=""
           width={24}
           height={24}
+          loading="eager"
+          decoding="async"
+          unoptimized
           aria-hidden="true"
           className={cn(
             'h-6 w-6 object-contain transition-opacity duration-300',

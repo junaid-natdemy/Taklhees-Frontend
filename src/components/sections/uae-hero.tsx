@@ -214,6 +214,8 @@ function DubaiSkylineSkeleton() {
         height={768}
         sizes="(max-width: 1024px) 92vw, 760px"
         priority
+        fetchPriority="high"
+        unoptimized
         lightClassName="opacity-[0.65] mix-blend-multiply"
         darkClassName="opacity-[0.82] mix-blend-screen"
         className="block h-full w-full object-cover object-left-bottom transition-opacity duration-300"

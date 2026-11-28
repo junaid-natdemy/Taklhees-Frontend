@@ -1742,29 +1742,143 @@ This document is the **single source of truth** for all architectural, database,
   - Upgraded `BranchDirectoryToolbar` with bespoke liquid-glass search (`backdrop-blur-xl`, optical meniscus inset shadows), liquid-glass filter pills (`All Locations (17)`, `Featured (5)`), and glass sort control (`Default Order`, `Name: A–Z`, `Name: Z–A`), synchronized across both modes.
   - Upgraded **Mode A (`BranchNavigator`)** to **V3 Architectural Liquid Glass**: asymmetrical flowing ribbon silhouettes with curved S-wave `clipPath` photo-to-glass boundaries, genuine translucent warm-ivory/smoked-emerald glass (`backdrop-blur-xl backdrop-saturate-150`, diagonal liquid sheen, 3D meniscus inset highlights), deep emerald translucent active ribbon, neutral travertine-and-bronze geometric fallback plates (`BranchVisualPlate`, zero logo-in-photo-box), curved champagne-gold vertical rail, glass medallions (`01`–`05`), circular liquid-glass bottom navigation arrows, editorial `01–05 OF 17 LOCATIONS` counter + progress bar, and 5-by-5 windowed replacement (`1–5` → `6–10` → `11–15` → `16–17`).
   - Upgraded **Mode B (`BranchCardGallery`)** with coordinated `AnimatePresence` mode transitions, `ALL BRANCH LOCATIONS` subheader, responsive 1/2/3/4-column architectural card grid displaying all matching branches immediately, `Show Less ↑` restoration, and organic top/bottom emerald & champagne waves over a subtle architectural gallery backdrop.
-* **Verification & Proof:** All Playwright V2 acceptance tests (5-by-5 replacement paging `01–05`→`06–10`→`01–05`, live search, empty state + reset, filter, sort, expand/collapse) passed with `overflowX: false` and zero console/page errors across `1440×900`, `1024×768`, and `390×844` Light & Dark modes; `npm run type-check`, `npm run lint`, and `npm run build` passed.
+* **Verification & Proof:** All Playwright V2 acceptance tests (5-by-5 replacement paging `01–05`→`06–10`→`01–05`, live search, empty state + reset, filter, sort, expand/collapse) passed with `overflowX: false` and zero console/page errors across `1440×900`, `1024×768`, and `390×844` Light & Dark modes; `npm run type-check`, `npm run lint`, and `npm run build` passed (`103feb4`).
 
 
 ---
 
-### Entry #077 — Featured Branch Experience (`FeaturedBranchExperience`, Section 02)
-* **Date & Time:** 2026-11-28 10:47 (IST)
-* **Scope:** `src/components/ui/polaroid-line-carousel.tsx`, `src/features/branches/featured-branches.ts`, `src/components/sections/branches/featured-branch-experience.tsx`, `src/components/sections/branches/index.ts`, `src/app/ae/branches/page.tsx`
-* **Changes Applied:**
-  - Integrated `PolaroidLineCarousel` into `src/components/ui/polaroid-line-carousel.tsx` with spring-damped rope-hang physics, curved champagne-gold rope, metallic gold clips, translucent liquid-glass Polaroid frames (`backdrop-filter: blur(16px) saturate(165%)`, optical meniscus inset shadows, upper-left specular glare), `IntersectionObserver` offscreen pause, `prefers-reduced-motion` support, keyboard `ArrowLeft`/`ArrowRight` navigation, and `initialIndex={2}` centering.
-  - Created `src/features/branches/featured-branches.ts` with a curated 5-branch subset (`Al Zahiyah`, `Khalidiya`, `Madina Zayed`, `Al Ain`, `MBZ 12`), 5 distinct optimized architectural branch photographs (`featured-*.webp`, `760×646`), and verified Google Maps search links (`mapUrl`).
-  - Implemented `FeaturedBranchExperience` with architectural gallery backdrops (`our-story-bg-light.webp` / `our-story-bg-dark.webp`), layered emerald & champagne-gold top and bottom waves, `Explore Our Key Branches` `<h2>` (with curved SVG underline), `LiquidButton` (`variant="glass"`, `size="icon"`) `< >` controls, clickable pagination indicators (`01/05`–`05/05`), and synchronized `View on Map` action on the active branch.
-* **Verification & Proof:** Verified Playwright Light & Dark Mode captures (`1440×900`, `1024×768`, `390×844`), `overflowX: false`, zero console/page errors; `npm run type-check`, `npm run lint`, and `npm run build` passed.
+### Entry #079 — Retrospective Backfill: Superseded About & Branches Experimental Iterations & Removed UI Elements
+* **Date & Time:** 2026-11-28 13:00 (IST) (covering 2026-11-27 09:30 – 2026-11-28 13:00 IST)
+* **Scope:** `src/components/sections/about/**`, `src/components/sections/branches/**`, `src/features/branches/**`, `public/images/branches/`
+* **Problem Description:** Several intermediate visual experiments, rejected layout drafts, and removed UI elements from the About and Branches build cycles were consolidated in `#072` and `#076–#078` instead of being explicitly logged in the audit trail.
+* **Changes Applied (Including Removed & Replaced Iterations):**
+  - **About Hero V1–V4 Revisions (Replaced by V5):** Iterated through 4 initial About Hero arch crops and top navbar overlap attempts (`dubai-arch-golden-hour.webp` merge/blend) before rebuilding cleanly in V5 with `UAE` tri-color flag word styling and lowered hairline Dubai skyline placement.
+  - **Our Story & Journey V1–V3 Drafts (Replaced by V4):** Replaced generic 4-column corporate timeline and diagonal stroke drafts with interactive chapter-driven V4 milestone showcase (`journey-2010`–`journey-today`) and original skyline artwork blending.
+  - **What Sets Us Apart Precision Passes:** Scaled overall section height, refined sloped glass pillar bottom geometry to seat flush along the sculpted emerald platform, and feathered left mashrabiya arch perimeter.
+  - **Trust & Recognition V1–V2 & Removed `View Document` Button:** Iterated through V1/V2 atelier concepts before settling on V3 Optical Liquid Glass Exhibition; explicitly **removed** the `View Document` preview modal button per user request (`no need View Document`), upgraded document filter tabs (`Certifications`, `Partnerships`, `Recognition`, `Client Trust`) and `< >` buttons to liquid-glass capsules, and reduced total vertical section height.
+  - **UAE Within Reach Map Rebuilds (Programmatic SVG & Three.js Removed):** Built and rejected early programmatic flat beige SVG UAE cutouts and Three.js 3D mesh map prototypes (`no Three.js`) in favor of bespoke limestone-and-gold 3D artwork (`uae-within-reach-3d.webp` & `uae-within-reach-3d-mobile.webp`), removed an unintended vertical white seam line, and tuned Emirate pin placement.
+  - **Rejected `BranchHero` V1–V2 Drafts:** Rejected initial `BranchHero` for echoing About Hero's right-arch composition and reusing raw photo (`branch-hero-takhlees.webp`), and rejected single-image color-graded dark reuse (`branch-hero-light.webp`), replacing both with distinct right-anchored travertine pavilion shots (`branch-hero-desktop.webp` & `branch-hero-mobile.webp`).
+  - **Featured Polaroid Iterative Cleanups:** Initially removed `View Branch Details` button and upgraded flat hover glass cards to true `LiquidButton` milky-frosted glass Polaroids, tightened `View on Map` capsule width/height and moved it beneath the branch title, and enlarged Polaroid frame proportions.
+  - **Branch Directory V1–V3 Cleanups & Removed Elements:** Replaced vertical expanding "Show More" append behavior with 5-by-5 windowed card replacement, **removed** Sparkle (`Sparkles`) AI-template icons site-wide in branches, replaced text `Clear Filters` with an inline red icon pill, **removed** asymmetric extra width from the 1st gallery card so all cards share uniform dimensions, replaced native HTML `<select>` popup with custom Takhlees Liquid-Glass sort listbox, and locked minimum 5-slot empty/coming-soon section height.
+* **Verification & Proof:** Final consolidated states committed in `00d58b6` and `103feb4`.
 
 
 ---
 
-### Entry #078 — Dual-Mode Branch Directory V3 (`BranchDirectorySection`, Section 03)
-* **Date & Time:** 2026-11-28 12:58 (IST)
-* **Scope:** `src/features/branches/branches-data.ts`, `src/components/sections/branches/directory/*`, `src/components/sections/branches/branch-directory-section.tsx`, `src/components/sections/branches/index.ts`, `src/app/ae/branches/page.tsx`
+### Entry #080 — Branch Detail Pages (`/ae/branches/[slug]`) & `BranchDetailHero` Architectural Implementation
+* **Date & Time:** 2026-11-28 16:45 (IST)
+* **Scope:** `src/app/ae/branches/[slug]/page.tsx`, `src/components/sections/branches/branch-detail-hero.tsx`, `src/features/branches/branches-data.ts`, `public/images/branches/detail-hero-bg-light.webp`, `public/images/branches/detail-hero-bg-dark.webp`, `public/images/branches/branch-detail-sample.webp`
+* **Problem Description:** Clicking any branch card or `View Branch` link needed dedicated editorial detail pages with branch-specific imagery, metadata, and visual consistency with the rest of `/ae`.
+* **Changes Applied (Including Removed & Adjusted Elements):**
+  - Created SSG route `/ae/branches/[slug]` via `generateStaticParams()` covering all 17 `BRANCHES` slugs in `branches-data.ts`, plus `branch-detail-sample.webp` fallback hero asset.
+  - Built `BranchDetailHero` with editorial split copy, navigation back link, Light/Dark architectural hero backdrops (`detail-hero-bg-light.webp`, `detail-hero-bg-dark.webp`), and an asymmetric clipped liquid-glass bezel photography aperture.
+  - Added and then **removed** a top wave divider and ambient running border animation inside the detail frame perimeter per user review; zoomed out framing slightly, restricted edge feathering strictly to border perimeter (preserving crisp center visuals), changed glass bezel contour from green to **champagne-gold**, fixed bug where `Al Ain` loaded the wrong fallback photo (`heroImage` slug wiring), and refined hover shimmer transitions across action CTAs.
+* **Verification & Proof:** Verified across Light & Dark captures on `/ae/branches/al-ain` and all 17 generated slugs; included in commit `ff31c12`.
+
+
+---
+
+### Entry #081 — `BranchInfoServicesSection` (Section 02 on Branch Detail) & CTA Consolidation
+* **Date & Time:** 2026-11-28 19:35 (IST)
+* **Scope:** `src/components/sections/branches/branch-info-services-section.tsx`, `public/images/branches/branch-info-bg-light.webp`
+* **Problem Description:** Individual branch detail pages needed an information and available-services section matching the corporate luxury aesthetic without duplicating primary enquiry CTAs.
+* **Changes Applied (Including Removed Elements):**
+  - Built 3-column `BranchInfoServicesSection`: left architectural branch photograph inside a sculpted glass aperture, middle translucent `Branch Details` card (location, phone, email, optional hours, `Enquire at [Branch]` CTA), and right dark-emerald `Services at This Branch` card with capsule-pill service links (`Business Setup`, `PRO Services`, `Document Clearing`, `Government Transactions`), internal bounded vertical scroll container, and hover capsule glow.
+  - Audited duplicate hero vs info CTA placement and **removed** redundant enquiry CTA button from `BranchDetailHero` while keeping the contextual `Enquire at [Branch]` CTA inside `Branch Details`.
+* **Verification & Proof:** Visually verified across desktop/mobile Light & Dark modes; included in commit `ff31c12`.
+
+
+---
+
+### Entry #082 — Doorway Arch Alignment Experiment in `BranchInfoServicesSection` (Tested & Reverted)
+* **Date & Time:** 2026-11-28 20:00 (IST)
+* **Scope:** `src/components/sections/branches/branch-info-services-section.tsx`
+* **Problem Description:** Explored placing the left branch photograph directly recessed *inside* the limestone hallway arch depicted in the earlier `branch-info-bg-light.webp` backdrop.
+* **Changes Applied (Later Reverted):**
+  - Adjusted background scaling, positioned left branch photo inside the doorway coordinates, tested perspective CSS 3D depth rotation (`perspective`/`rotateY` receding inner edge and pulled foreground edge), and incrementally reduced backdrop color saturation/opacity.
+  - User rejected the recessed doorway alignment (`not satisfied pazhe poole thanne akkikaalla`); **reverted** geometry cleanly back to the symmetric 3-column layout.
+* **Verification & Proof:** Visually inspected doorway alignment screenshots before clean reversion.
+
+
+---
+
+### Entry #083 — Non-Arch Luxury Travertine Backdrop, Home-Style Layered Waves & 360° Shiny Gold 3D Glass Bezel
+* **Date & Time:** 2026-11-28 20:45 (IST)
+* **Scope:** `public/images/branches/branch-info-bg-light.webp`, `src/components/sections/branches/branch-info-services-section.tsx`
+* **Problem Description:** Having background doorway arches behind an arched left photo frame created visual competition; left frame bezel needed authentic 3D `LiquidButton`-grade shiny gold glass thickness, and section transitions needed home-page layered waves.
 * **Changes Applied:**
-  - Created single canonical 17-branch dataset `BRANCHES` in `src/features/branches/branches-data.ts` preserving exact branch names (`1. MBZ 12` through `17. Khalidiya`), stable unique IDs, and detail routes (`/ae/branches/[slug]`) without inventing unverified addresses, hours, phone numbers, or emirate assignments.
-  - Upgraded `BranchDirectoryToolbar` with bespoke liquid-glass search (`backdrop-blur-xl`, optical meniscus inset shadows), liquid-glass filter pills (`All Locations (17)`, `Featured (5)`), and glass sort control (`Default Order`, `Name: A–Z`, `Name: Z–A`), synchronized across both modes.
-  - Upgraded **Mode A (`BranchNavigator`)** to **V3 Architectural Liquid Glass**: asymmetrical flowing ribbon silhouettes with curved S-wave `clipPath` photo-to-glass boundaries, genuine translucent warm-ivory/smoked-emerald glass (`backdrop-blur-xl backdrop-saturate-150`, diagonal liquid sheen, 3D meniscus inset highlights), deep emerald translucent active ribbon, neutral travertine-and-bronze geometric fallback plates (`BranchVisualPlate`, zero logo-in-photo-box), curved champagne-gold vertical rail, glass medallions (`01`–`05`), circular liquid-glass bottom navigation arrows, editorial `01–05 OF 17 LOCATIONS` counter + progress bar, and 5-by-5 windowed replacement (`1–5` → `6–10` → `11–15` → `16–17`).
-  - Upgraded **Mode B (`BranchCardGallery`)** with coordinated `AnimatePresence` mode transitions, `ALL BRANCH LOCATIONS` subheader, responsive 1/2/3/4-column architectural card grid displaying all matching branches immediately, `Show Less ↑` restoration, and organic top/bottom emerald & champagne waves over a subtle architectural gallery backdrop.
-* **Verification & Proof:** All Playwright V2 acceptance tests (5-by-5 replacement paging `01–05`→`06–10`→`01–05`, live search, empty state + reset, filter, sort, expand/collapse) passed with `overflowX: false` and zero console/page errors across `1440×900`, `1024×768`, and `390×844` Light & Dark modes; `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Generated bespoke non-arch UAE luxury travertine & champagne hallway backdrop replacing the arched background in `branch-info-bg-light.webp`.
+  - Added layered green, warm ivory/off-white, and champagne-gold top & bottom organic SVG waves matching Home sections.
+  - Upgraded left photo frame to a full 360° convex `LiquidButton` optical inset-shadow glass frame with shiny multi-stop champagne-gold rim contours (`branchInfoPhotoGoldRim`).
+* **Verification & Proof:** Visually verified in Light & Dark modes (`1440px` & `390px`); pushed in commit `ff31c12`.
+
+
+---
+
+### Entry #084 — `FeaturedBranchExperience` `View Branch` Action & In-Place 3D `rotateX` Card-Flip Pagination
+* **Date & Time:** 2026-11-28 20:58 (IST)
+* **Scope:** `src/components/sections/branches/featured-branch-experience.tsx`, `src/components/sections/branches/directory/branch-navigator.tsx`, `src/components/sections/branches/branch-directory-section.tsx`
+* **Problem Description:** Hanging featured branch Polaroid cards lacked a direct button to open the branch detail page; clicking down/up pagination arrows in `BranchNavigator` swapped rows bluntly instead of flipping cards in place, and Show All / Show Less transitions needed smoother motion.
+* **Changes Applied:**
+  - Added synchronized `View Branch` liquid-glass CTA alongside `View on Map` beneath the active branch title in `FeaturedBranchExperience`.
+  - Replaced `BranchNavigator` downward/upward list swap with **in-place 3D `rotateX` card-flip replacement** (`[perspective:1100px]`, `[transform-style:preserve-3d]`, direction-aware `rotateX`) so cards flip smoothly in place without leaving the viewport.
+  - Upgraded `Show All` / `Show Less` gallery transitions with smooth `AnimatePresence` crossfade and fixed toolbar text contrast (`BranchDirectoryToolbar`).
+* **Verification & Proof:** Pushed in commit `ff31c12`; Playwright verified `0` console errors and smooth transitions.
+
+
+---
+
+### Entry #085 — `TakhleesSplashLoader` Infinite Hang Fix, Center Glow Exit Fix & Strict `<= 2.0s` Cutoff
+* **Date & Time:** 2026-11-28 21:15 (IST)
+* **Scope:** `src/components/ui/3d-effect-loader.tsx`, `src/app/globals.css`, `src/app/layout.tsx`
+* **Problem Description:** Splash screen occasionally remained stuck loading until manual refresh, left a 1ms radial center circle glow flash visible over Hero during curtain split exit, and needed a strict 2-second maximum cap before opening the site.
+* **Changes Applied:**
+  - Anchored splash hold and unmount timers directly to `performance.now()` (`1400ms` exit trigger, `1960ms` hard kill -> unmounts strictly `< 2.0s` regardless of slow hydration), eliminated blocking wait conditions, and set `data-splash-seen="1"` synchronously under `prefers-reduced-motion` in `layout.tsx`.
+  - Unmounted inner cauldron/caustic radial glow and meniscus highlight immediately when `exiting === true` so zero glow flashes during the 3-way shard & curtain split exit.
+* **Verification & Proof:** Pushed in commit `ff31c12`; verified reload and forced unmount timings `< 2.0s`.
+
+
+---
+
+### Entry #086 — Branch Low-End Mobile Optimization & World-Class Structured SEO (`sitemap.ts`, `/ae/branches`, `/ae/branches/[slug]`)
+* **Date & Time:** 2026-11-28 22:10 (IST)
+* **Scope:** `src/app/sitemap.ts`, `src/app/ae/branches/page.tsx`, `src/app/ae/branches/[slug]/page.tsx`, `public/images/branches/branch-detail-sample.webp`, `src/components/ui/polaroid-line-carousel.tsx`, `src/components/sections/branches/**`
+* **Changes Applied:**
+  - **SEO & Sitemap:** Added all 17 `/ae/branches/[slug]` routes (`priority: 0.85` featured, `0.78` standard) and bumped `/ae/branches` to `0.9` in `sitemap.ts`; added canonical/hreflang, keywords, OpenGraph, Twitter, robots, and Schema.org `@graph` JSON-LD (`BreadcrumbList`, `CollectionPage`, `ItemList`) to `/ae/branches`, and dynamic `generateMetadata` + Schema.org `@graph` (`BreadcrumbList`, `LocalBusiness` + `ProfessionalService`, `PostalAddress`, optional `hasMap`/`openingHours`, `hasOfferCatalog`) to `/ae/branches/[slug]`.
+  - **Low-End Mobile Tuning:** Re-compressed `branch-detail-sample.webp` via Sharp (`217.6 KB -> 105.6 KB`, ~51% reduction); added `@media (hover:none),(pointer:coarse),(max-width:767px)` `6px` blur cap + intrinsic `width`/`height` + `loading="eager"` in `polaroid-line-carousel.tsx`; added `[contain:layout_style]` and scoped SVG `drop-shadow` filters to `md:` in `branch-navigator.tsx`; added temporary `[content-visibility:auto]` + `decoding="async"` on branch sections.
+* **Verification & Proof:** Pushed in commit `73daafd`; verified `npm run type-check`, `npm run lint` (`0` warnings), `npm run build` (`42/42` pages), `/sitemap.xml` (`17` `/ae/branches/` routes), and 4x-CPU-throttled Playwright mobile audit (`overflowX: false`, `brokenImgs: []`).
+
+
+---
+
+### Entry #087 — Zero-Delay Image Readiness V1: Global Preload Manifest, `decoding="sync"` & `sw.js` `v1` (Implemented & Later Replaced by V2)
+* **Date & Time:** 2026-11-28 22:26 (IST)
+* **Scope:** `src/lib/image-preload-manifest.ts` *(removed in `#088`)*, `src/lib/image-predecoder.ts`, `src/components/providers/image-warmup-provider.tsx`, `public/sw.js`, `src/components/ui/theme-image.tsx`, `src/app/globals.css`, `next.config.ts`, `src/providers/index.tsx`, `src/components/ui/3d-effect-loader.tsx`, `public/images/about/**`, all UAE section components
+* **Problem Description:** Below-the-fold images (`loading="lazy"` on ~28 components), conditional dark-mode swaps inside `ThemeImage`, `[content-visibility:auto]` off-screen raster skipping, initial hero `opacity: 0` fade delays, and cold `/_next/image` server transcoding could leave shaped/masked UI containers momentarily blank during fast scroll, theme switch, card flips, or soft navigation.
+* **Changes Applied (Including Steps Superseded in `#088`):**
+  - Re-compressed 5 heaviest `/images/about/*.webp` assets with Sharp (`uae-within-reach-3d.webp` `356.7KB -> 69.8KB`, `dubai-arch-golden-hour.webp` `275.4KB -> 117.8KB`, `journey-2010-beginning.webp` `161.5KB -> 80.7KB`, `journey-2015-growth.webp` `158.4KB -> 78.4KB`, `journey-2020-reach.webp` `136.1KB -> 68.5KB` — >673KB saved).
+  - Removed all `loading="lazy"` across all sections/components (`header`, `footer`, `uae-hero`, `impact`, `editorial-showcase`, `services`, `how-it-works`, `consultation`, `testimonials`, `leadership`, `blog`, `faq`, `contact`, `newsletter`, `about/*`, `branches/*`, `polaroid-line-carousel`, `drift-wall`), removed `[content-visibility:auto]` from branch sections (retaining `[contain:layout_style]`), and raised hero entrance initial opacity from `0` to `0.99` in `branch-hero.tsx` and `branch-detail-hero.tsx`.
+  - Upgraded `ThemeImage` (`theme-image.tsx`) + `globals.css` to render both Light and Dark images with deterministic `[data-theme-image="light"]` / `[data-theme-image="dark"]` CSS visibility toggling (`0ms` theme switch, zero dark hydration flash).
+  - *(Superseded in `#088`)* Created hardcoded 77-image `image-preload-manifest.ts` (`ALL_SITE_IMAGES`), enabled global `images: { unoptimized: true }` in `next.config.ts`, set `decoding="sync"` across rendered images, and added bulk `WARM_IMAGES` caching in `public/sw.js` (`takhlees-images-v1`), alongside permanent `Cache-Control: public, max-age=2592000, stale-while-revalidate=86400` headers for `/images/:path*` and `/icons/:path*` (`no-cache, no-store, must-revalidate` for `/sw.js`).
+* **Verification & Proof:** Audited live via Playwright across all Desktop `1440px` and 4x-CPU-throttled Mobile `390px` routes (`unloaded=[]`, `darkUnloaded=[]`, `77` manifest URLs HTTP `200`, `77` entries cached in `takhlees-images-v1`), followed by architectural review identifying scaling & 2GB-device memory risks leading immediately to `#088`.
+
+
+---
+
+### Entry #088 — Scalable S3-Ready Self-Warming Image Architecture, On-Demand LRU Service Worker & Low-End Memory Guard (`V2`)
+* **Date & Time:** 2026-11-28 23:10 (IST)
+* **Scope:** `src/lib/image-preload-manifest.ts` *(deleted)*, `src/lib/image-predecoder.ts`, `src/hooks/use-warm-images.ts` *(new)*, `src/components/providers/image-warmup-provider.tsx`, `public/sw.js` (`takhlees-images-v2`), `src/components/ui/3d-effect-loader.tsx`, `src/components/ui/theme-image.tsx`, `next.config.ts`, `src/components/sections/branches/**`, `src/components/sections/about/**`, `src/components/sections/**`, `src/components/ui/drift-wall.tsx`, `src/components/ui/polaroid-line-carousel.tsx`, `src/components/layout/**`
+* **Problem Description:** Architecture review of `#087` identified three scaling and low-end device blockers:
+  1. Hardcoding 77 static paths (`ALL_SITE_IMAGES`) wastes user bandwidth on unvisited portals (upcoming India `/in` & additional UAE pages) and would continue downloading obsolete `/public/` mocks after Admin Dashboard + AWS S3 integration (`branches`, `services`, `drift-wall`, `blogs`, `MD/CEO portraits`, `reviewer avatars`, `who-we-are`, `our-story`, `certificates`).
+  2. Global `images: { unoptimized: true }` would push raw multi-MB/4K S3 uploads directly to `390px` phones.
+  3. Retaining `decodedCache` indefinitely (`~179 MB` RGBA across routes) paired with `decoding="sync"` risks scroll stutter or out-of-memory tab reloads on 2GB RAM Android/iOS devices.
+* **Changes Applied:**
+  - **Removed Global Manifest (`image-preload-manifest.ts`):** Deleted `src/lib/image-preload-manifest.ts` completely and removed bulk `WARM_IMAGES` site dumping so zero unvisited portal/mock bytes are fetched.
+  - **Self-Warming Viewport-Aware DOM Pre-Decoder (`image-predecoder.ts`, `image-warmup-provider.tsx`, `3d-effect-loader.tsx`):** Rewrote `image-predecoder.ts` to scan mounted page `<img>` tags via `getClientRects()`: Splash (`critical`) waits only for visible Hero assets (`< 2.0s` strict ceiling), `full` warms active visible sections top-to-bottom (`concurrency: 4`) before deferring visible opposite-theme assets to idle (`concurrency: 2`), skips breakpoint-hidden (`hidden md:block` / `hidden lg:block`) duplicates on non-matching devices, and calls `clearRoutePinnedCache()` (`<= 75` cap) on every route transition.
+  - **Dynamic S3/Paginated Hook (`use-warm-images.ts`):** Added `useWarmImages` using `next/image` `getImageProps` to pre-decode exact DPR-matched `/_next/image` or direct URLs in `BranchDirectorySection` (Pages 2/3 & Show All), `ServicesSection` (mobile switcher), and `BlogShowcaseSection` (paginated articles) seamlessly for both current mock photos and future S3 uploads.
+  - **Hybrid `next.config.ts` & S3 `remotePatterns`:** Restored `images.unoptimized: process.env.NODE_ENV === 'development'`, added AWS S3/CloudFront `remotePatterns` (`*.s3.*.amazonaws.com`, `*.s3.amazonaws.com`, `*.cloudfront.net`), kept explicit `unoptimized` solely on pre-compressed local static architectural design assets (`0ms` CDN delivery), and removed `unoptimized` from dynamic CMS/S3 components (`drift-wall`, `who-we-are-section`, `our-story-arch-frame`, `branch-visual-plate`, `branch-card-gallery`, `branch-detail-hero` hero photo, `branch-info-services-section` branch photo) so production Next Image auto-resizes future S3 uploads.
+  - **Non-Blocking `decoding="async"` & On-Demand LRU `sw.js` (`takhlees-images-v2`):** Restored `decoding="async"` across all rendered `<Image>`/`<img>`/`ThemeImage` tags (`CLEAN_AUDIT`: zero `loading="lazy"`, zero `decoding="sync"`, zero `[content-visibility:auto]`), and upgraded `public/sw.js` to an on-demand Stale-While-Revalidate cache (`MAX_CACHED_IMAGES = 100`) covering visited `/images/*`, `/icons/*`, `/favicon.ico`, and `/_next/image`.
+* **Verification & Proof:**
+  - `grep -rnE 'loading="lazy"|decoding="sync"|content-visibility' src/` → `CLEAN_AUDIT`.
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`✔ No ESLint warnings or errors`, `42/42` static/SSG pages).
+  - Live `next start -p 3005` Playwright audit across Desktop `1440×900` (`/ae`, `/ae/about`, `/ae/branches`, `/ae/branches/al-ain`, `/ae/contact`, `/ae/blog`, `/in`) and 4x-CPU-throttled Mobile `390×844` confirmed `< 1.8s` splash completion, `visUnloaded=[]`, `darkUnloaded=[]` across Light↔Dark toggles, `Branch Page 2` & `Show All 17 Branches` `unloaded=[]`, hybrid `/_next/image` (`66` on `/ae`) + static (`63` on `/ae`) delivery, and active Service Worker `takhlees-images-v2` caching `92` on-demand entries.

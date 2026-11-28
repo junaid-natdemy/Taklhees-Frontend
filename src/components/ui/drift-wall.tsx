@@ -409,9 +409,9 @@ export function DriftWall({
             src={item.image}
             alt={item.title ?? 'TAKHLEES UAE'}
             fill
-            unoptimized
             loading="eager"
             decoding="async"
+            sizes="(max-width: 768px) 180px, 240px"
             draggable={false}
             className={cx(
               'block h-full w-full select-none object-cover',

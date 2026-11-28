@@ -227,7 +227,9 @@ export function HowItWorksSection() {
             alt=""
             fill
             sizes="100vw"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
+            unoptimized
             className="object-cover object-bottom dark:brightness-75 dark:contrast-110"
           />
           <div className="pointer-events-none absolute inset-x-0 top-12 bottom-10 bg-gradient-to-b from-transparent via-[#087A42]/[0.08] to-[#087A42]/[0.14] dark:via-[#16A05A]/[0.08] dark:to-[#16A05A]/[0.14]" />

@@ -226,7 +226,8 @@ export function BusinessBriefingSection() {
               alt=""
               width={1920}
               height={320}
-              loading="lazy"
+              loading="eager"
+              unoptimized
               className="block h-full w-full object-cover object-right-bottom"
             />
           </div>

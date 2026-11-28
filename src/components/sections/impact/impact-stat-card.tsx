@@ -121,6 +121,7 @@ export const ImpactStatCard = React.memo(function ImpactStatCard({
             fill
             loading="eager"
             decoding="async"
+            unoptimized
             sizes="(max-width: 767px) 92vw, 250px"
             style={{ objectPosition: metric.objectPosition }}
             className={cn(

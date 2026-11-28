@@ -479,7 +479,9 @@ export function ContactSection({
               alt=""
               fill
               sizes="100vw"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
+              unoptimized
               className="object-cover object-bottom dark:brightness-75 dark:contrast-110"
             />
           </div>
@@ -727,7 +729,9 @@ export function ContactSection({
                         alt=""
                         width={1920}
                         height={320}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
+                        unoptimized
                         className="h-full w-full object-cover object-right-bottom sepia-[0.28] saturate-[1.3]"
                       />
                     </div>

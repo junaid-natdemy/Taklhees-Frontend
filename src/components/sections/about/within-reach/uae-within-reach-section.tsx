@@ -268,6 +268,7 @@ export function UaeWithinReachSection() {
             fill
             quality={95}
             loading="eager"
+            decoding="async"
             unoptimized
             sizes="(min-width: 1536px) 1440px, (min-width: 1280px) 1250px, 1000px"
             className="object-cover object-center"
@@ -384,6 +385,7 @@ export function UaeWithinReachSection() {
                 fill
                 quality={85}
                 loading="eager"
+                decoding="async"
                 unoptimized
                 sizes="(max-width: 768px) 100vw, 680px"
                 className="object-cover object-center"

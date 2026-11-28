@@ -77,7 +77,8 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
               <AvatarImage
                 src={item.avatar}
                 alt={`${item.name} — ${item.role}`}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
             ) : null}
             <AvatarFallback className="bg-[#087A42]/10 text-xs font-semibold text-[#087A42] dark:bg-[#16A05A]/15 dark:text-[#2EB04B]">
@@ -197,7 +198,8 @@ export function TestimonialsSection() {
           alt=""
           fill
           sizes="100vw"
-          loading="lazy"
+          loading="eager"
+          unoptimized
           lightClassName="opacity-95 mix-blend-multiply"
           darkClassName="opacity-80 mix-blend-screen"
           className="block object-cover object-bottom"

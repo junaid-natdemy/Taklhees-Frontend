@@ -117,6 +117,8 @@ export function BlogArchiveClient({
                     src={article.image}
                     alt={article.imageAlt}
                     fill
+                    loading="eager"
+                    decoding="async"
                     sizes="(max-width: 768px) 100vw, 380px"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />

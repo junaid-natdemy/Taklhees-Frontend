@@ -124,7 +124,6 @@ export function OurStoryArchFrame({
   milestones,
   activeIndex,
   sizes,
-  shouldLoadAllSlides = true,
   className,
 }: OurStoryArchFrameProps) {
   const uid = useId().replace(/:/g, '');
@@ -187,7 +186,6 @@ export function OurStoryArchFrame({
         >
           {milestones.map((chapter, index) => {
             const isCurrent = activeIndex === index;
-            const isAdjacent = Math.abs(activeIndex - index) <= 1;
 
             return (
               <Image
@@ -195,12 +193,8 @@ export function OurStoryArchFrame({
                 src={chapter.imageSrc}
                 alt={chapter.imageAlt}
                 fill
-                loading={
-                  shouldLoadAllSlides && isAdjacent
-                    ? 'eager'
-                    : 'lazy'
-                }
-                unoptimized
+                loading="eager"
+                decoding="async"
                 sizes={sizes}
                 aria-hidden={!isCurrent}
                 className={cn(
@@ -309,7 +303,7 @@ export function OurStoryMobileArchImage({
             alt={milestone.imageAlt}
             fill
             loading="eager"
-            unoptimized
+            decoding="async"
             sizes="(max-width: 767px) 92vw, 520px"
             className={cn(
               'object-cover',

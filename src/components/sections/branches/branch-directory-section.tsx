@@ -17,6 +17,7 @@ import {
 import { BranchNavigator } from './directory/branch-navigator';
 import { BranchCardGallery } from './directory/branch-card-gallery';
 import { BranchEmptyState } from './directory/branch-empty-state';
+import { useWarmImages } from '@/hooks/use-warm-images';
 
 const PAGE_SIZE = 5;
 
@@ -95,6 +96,15 @@ export function BranchDirectorySection() {
   )
     ? selectedBranchId
     : (visibleBranches[0]?.id ?? sortedBranches[0]?.id ?? '');
+
+  useWarmImages(
+    sortedBranches
+      .filter((b): b is typeof b & { image: string } => Boolean(b.image))
+      .map((b) => ({
+        src: b.image,
+        sizes: '(max-width: 640px) 120px, 190px',
+      }))
+  );
 
   const hasActiveFilters =
     query.trim().length > 0 ||
@@ -182,7 +192,7 @@ export function BranchDirectorySection() {
       ref={sectionRef}
       id="branch-directory"
       aria-labelledby="branch-directory-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] pb-14 pt-12 transition-colors duration-300 [contain-intrinsic-size:auto_760px] [content-visibility:auto] dark:bg-[#050B08] md:pb-16 md:pt-14 lg:pb-20 lg:pt-16"
+      className="relative overflow-hidden bg-[#FAF9F5] pb-14 pt-12 transition-colors duration-300 [contain:layout_style] dark:bg-[#050B08] md:pb-16 md:pt-14 lg:pb-20 lg:pt-16"
     >
       {/* ================= LAYERED ARCHITECTURAL ENVIRONMENT ================= */}
       <div
@@ -200,7 +210,8 @@ export function BranchDirectorySection() {
             src="/images/dubai-skyline-hero-light.webp"
             alt=""
             fill
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             unoptimized
             sizes="100vw"
             className={
@@ -213,7 +224,8 @@ export function BranchDirectorySection() {
             src="/images/dubai-skyline-hero-dark.webp"
             alt=""
             fill
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             unoptimized
             sizes="100vw"
             className={

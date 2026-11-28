@@ -4,6 +4,7 @@ import * as React from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { ThemeImage } from '@/components/ui/theme-image';
+import { warmActiveDocumentImages } from '@/lib/image-predecoder';
 
 export interface Takhlees3DLoaderProps {
   className?: string;
@@ -275,9 +276,11 @@ export function TakhleesSplashLoader() {
       return;
     }
 
-    // Measure from navigation start so total splash time never exceeds 2.0s even on slow hydration
+    // Warm only critical above-the-fold visuals during splash, strictly under 2.0s total
+    const criticalReady = warmActiveDocumentImages('critical');
     const elapsedSinceNav = typeof performance !== 'undefined' ? performance.now() : 0;
-    const holdRemaining = Math.max(0, 1400 - elapsedSinceNav);
+    const minHoldRemaining = Math.max(0, 1250 - elapsedSinceNav);
+    const maxHoldRemaining = Math.max(0, 1440 - elapsedSinceNav);
     const hardRemaining = Math.max(0, 1960 - elapsedSinceNav);
 
     if (hardRemaining <= 0) {
@@ -285,20 +288,34 @@ export function TakhleesSplashLoader() {
       return;
     }
 
+    let cancelled = false;
     let exitStarted = false;
     let exitTimer: number | null = null;
 
     const triggerExit = () => {
-      if (exitStarted) return;
+      if (cancelled || exitStarted) return;
       exitStarted = true;
       setPhase((prev) => (prev === 'visible' ? 'exiting' : prev));
       exitTimer = window.setTimeout(finishSplash, 520);
     };
 
-    const holdTimer = window.setTimeout(triggerExit, holdRemaining);
+    const minDelay = new Promise<void>((res) =>
+      window.setTimeout(res, minHoldRemaining)
+    );
+    const maxDelay = new Promise<void>((res) =>
+      window.setTimeout(res, maxHoldRemaining)
+    );
+
+    void Promise.race([
+      Promise.all([minDelay, criticalReady]),
+      maxDelay,
+    ]).then(triggerExit);
+
+    const holdTimer = window.setTimeout(triggerExit, maxHoldRemaining);
     const hardKillTimer = window.setTimeout(finishSplash, hardRemaining);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(holdTimer);
       window.clearTimeout(hardKillTimer);
       if (exitTimer !== null) window.clearTimeout(exitTimer);

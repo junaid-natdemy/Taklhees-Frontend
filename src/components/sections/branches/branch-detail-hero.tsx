@@ -44,6 +44,8 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
           alt=""
           fill
           priority
+          loading="eager"
+          decoding="async"
           unoptimized
           sizes="100vw"
           className="object-cover object-left opacity-[0.88] dark:hidden"
@@ -53,6 +55,8 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
           alt=""
           fill
           priority
+          loading="eager"
+          decoding="async"
           unoptimized
           sizes="100vw"
           className="hidden object-cover object-left opacity-[0.92] dark:block"
@@ -103,12 +107,12 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
       {/* ================= DESKTOP & TABLET LIQUID-GLASS IMAGE FRAME (md+) ================= */}
       <m.div
         aria-hidden="true"
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.012 }}
+        initial={prefersReducedMotion ? false : { opacity: 0.99, scale: 1.006 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={
           prefersReducedMotion
             ? { duration: 0 }
-            : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
         }
         className="pointer-events-none absolute inset-0 z-0 hidden select-none md:block"
       >
@@ -136,7 +140,7 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
               fill
               priority
               loading="eager"
-              unoptimized
+              decoding="async"
               fetchPriority="high"
               sizes="(min-width: 1024px) 66vw, 68vw"
               style={{ objectPosition: heroPosition }}
@@ -359,12 +363,12 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
 
         {/* ================= MOBILE RESPONSIVE ARCHITECTURAL FRAME (< md) ================= */}
         <m.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          initial={prefersReducedMotion ? false : { opacity: 0.99, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
           }
           className="relative mt-8 md:hidden"
         >
@@ -378,7 +382,8 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
               fill
               priority
               loading="eager"
-              unoptimized
+              decoding="async"
+              fetchPriority="high"
               sizes="100vw"
               style={{ objectPosition: heroPosition }}
               className="object-cover"

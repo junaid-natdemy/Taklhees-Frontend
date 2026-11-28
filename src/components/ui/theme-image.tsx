@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Image, { type ImageProps } from 'next/image';
-import { useTheme } from 'next-themes';
 
 export interface ThemeImageProps extends Omit<ImageProps, 'src' | 'className'> {
   lightSrc: string;
@@ -13,8 +11,9 @@ export interface ThemeImageProps extends Omit<ImageProps, 'src' | 'className'> {
 }
 
 /**
- * Renders only the currently active theme's image so light and dark themes
- * never preload or eagerly download hidden duplicate backdrop assets.
+ * Renders both Light and Dark theme image variants with deterministic CSS
+ * visibility ([data-theme-image] in globals.css), keeping off-thread async
+ * decoding while pre-warming opposite-theme assets cleanly after mount.
  */
 export function ThemeImage({
   lightSrc,
@@ -25,24 +24,27 @@ export function ThemeImage({
   alt = '',
   ...props
 }: ThemeImageProps) {
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const isDark = mounted && resolvedTheme === 'dark';
-
   return (
-    <Image
-      src={isDark ? darkSrc : lightSrc}
-      alt={alt}
-      decoding="async"
-      className={[className, isDark ? darkClassName : lightClassName]
-        .filter(Boolean)
-        .join(' ')}
-      {...props}
-    />
+    <>
+      <Image
+        {...props}
+        src={lightSrc}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+        data-theme-image="light"
+        className={[className, lightClassName].filter(Boolean).join(' ')}
+      />
+      <Image
+        {...props}
+        src={darkSrc}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        data-theme-image="dark"
+        className={[className, darkClassName].filter(Boolean).join(' ')}
+      />
+    </>
   );
 }

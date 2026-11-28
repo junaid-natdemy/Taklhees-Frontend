@@ -24,6 +24,7 @@ export function EvidenceArchitecturalBackdrop() {
         alt=""
         fill
         loading="eager"
+        decoding="async"
         unoptimized
         sizes="100vw"
         className="object-cover object-center opacity-80 dark:hidden"

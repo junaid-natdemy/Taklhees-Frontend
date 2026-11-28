@@ -85,6 +85,8 @@ export default async function BlogArticleDetailPage({
             alt={article.imageAlt}
             fill
             priority
+            loading="eager"
+            decoding="async"
             sizes="(max-width: 768px) 100vw, 768px"
             className="object-cover"
           />

@@ -141,6 +141,7 @@ export function SampleCertificateSheet({
             width={22}
             height={22}
             loading="eager"
+            decoding="async"
             unoptimized
             className={cn('object-contain', isSecondary ? 'h-4 w-4' : 'h-5 w-5')}
           />

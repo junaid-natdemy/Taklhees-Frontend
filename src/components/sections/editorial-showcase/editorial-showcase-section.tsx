@@ -141,7 +141,8 @@ export function EditorialShowcaseSection() {
               alt=""
               width={1920}
               height={320}
-              loading="lazy"
+              loading="eager"
+              unoptimized
               className="block h-full w-full object-cover object-left-bottom"
             />
           </div>
@@ -367,7 +368,8 @@ export function EditorialShowcaseSection() {
                         width={1280}
                         height={800}
                         sizes="(max-width: 1024px) 100vw, 620px"
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                       />
                       {/* Subtle Emerald & Specular Glass Vignette */}

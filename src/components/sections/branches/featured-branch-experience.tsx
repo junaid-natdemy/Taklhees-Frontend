@@ -35,7 +35,7 @@ export function FeaturedBranchExperience() {
     <section
       id="featured-branches"
       aria-labelledby="featured-branches-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] pb-16 pt-14 transition-colors duration-300 [contain-intrinsic-size:auto_720px] [content-visibility:auto] dark:bg-[#06110C] md:pb-20 md:pt-16 lg:pb-24 lg:pt-20"
+      className="relative overflow-hidden bg-[#FAF9F5] pb-16 pt-14 transition-colors duration-300 [contain:layout_style] dark:bg-[#06110C] md:pb-20 md:pt-16 lg:pb-24 lg:pt-20"
     >
       {/* ================= ARCHITECTURAL GALLERY BACKDROP ================= */}
       <div

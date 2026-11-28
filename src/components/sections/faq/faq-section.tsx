@@ -113,7 +113,8 @@ export function FaqSection() {
             alt=""
             width={1920}
             height={720}
-            loading="lazy"
+            loading="eager"
+            unoptimized
             className="h-full w-full object-cover object-center contrast-[1.08]"
           />
         </div>
@@ -260,7 +261,9 @@ export function FaqSection() {
                     width={560}
                     height={504}
                     sizes="(max-width: 640px) 220px, 240px"
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
+                    unoptimized
                     className="h-full w-full object-cover object-center"
                   />
                   <div

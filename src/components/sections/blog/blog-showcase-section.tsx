@@ -744,7 +744,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                       type="button"
                       onClick={handleMobilePrev}
                       aria-label="Previous article"
-                      className={`group/prev inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[22px_14px_22px_16px/18px_14px_18px_16px] border border-[#C99726]/35 bg-white/80 px-4 text-[13px] font-semibold text-[#1C2A21] backdrop-blur-xl transition-all duration-200 active:scale-95 dark:border-white/15 dark:bg-[#101C16]/85 dark:text-white ${LIQUID_GLASS_BEVEL}`}
+                      className={`group/prev inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[22px_14px_22px_16px/18px_14px_18px_16px] border border-[#C99726]/35 bg-white/80 px-4 text-[13px] font-semibold text-[#1C2A21] backdrop-blur-sm md:backdrop-blur-xl transition-all duration-200 active:scale-95 dark:border-white/15 dark:bg-[#101C16]/85 dark:text-white ${LIQUID_GLASS_BEVEL}`}
                     >
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Previous</span>
@@ -752,7 +752,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
 
                     <span
                       aria-live="polite"
-                      className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-[16px_22px_16px_22px/18px_16px_18px_16px] border border-[#087A42]/20 bg-[linear-gradient(145deg,rgba(255,254,250,0.68)_0%,rgba(247,243,232,0.48)_100%)] px-3 text-center text-[12.5px] font-semibold tabular-nums text-[#1C1C1C] ring-1 ring-inset ring-white/70 backdrop-blur-xl dark:border-[#2EB04B]/25 dark:bg-[linear-gradient(145deg,rgba(16,32,24,0.64)_0%,rgba(10,22,16,0.48)_100%)] dark:text-white/90 dark:ring-white/10"
+                      className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-[16px_22px_16px_22px/18px_16px_18px_16px] border border-[#087A42]/20 bg-[linear-gradient(145deg,rgba(255,254,250,0.68)_0%,rgba(247,243,232,0.48)_100%)] px-3 text-center text-[12.5px] font-semibold tabular-nums text-[#1C1C1C] ring-1 ring-inset ring-white/70 backdrop-blur-sm md:backdrop-blur-xl dark:border-[#2EB04B]/25 dark:bg-[linear-gradient(145deg,rgba(16,32,24,0.64)_0%,rgba(10,22,16,0.48)_100%)] dark:text-white/90 dark:ring-white/10"
                     >
                       {safeMobileIndex + 1} of {totalMobileArticles}
                     </span>
@@ -761,7 +761,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                       type="button"
                       onClick={handleMobileNext}
                       aria-label="Next article"
-                      className={`group/next inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[14px_22px_16px_22px/16px_18px_16px_18px] border border-[#087A42]/45 bg-[linear-gradient(135deg,rgba(255,255,255,0.92)_0%,rgba(232,245,237,0.86)_100%)] px-4 text-[13px] font-semibold text-[#085A30] backdrop-blur-xl transition-all duration-200 active:scale-95 dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(135deg,rgba(16,32,24,0.92)_0%,rgba(11,26,18,0.88)_100%)] dark:text-[#6EE7A8] ${LIQUID_GLASS_BEVEL}`}
+                      className={`group/next inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[14px_22px_16px_22px/16px_18px_16px_18px] border border-[#087A42]/45 bg-[linear-gradient(135deg,rgba(255,255,255,0.92)_0%,rgba(232,245,237,0.86)_100%)] px-4 text-[13px] font-semibold text-[#085A30] backdrop-blur-sm md:backdrop-blur-xl transition-all duration-200 active:scale-95 dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(135deg,rgba(16,32,24,0.92)_0%,rgba(11,26,18,0.88)_100%)] dark:text-[#6EE7A8] ${LIQUID_GLASS_BEVEL}`}
                     >
                       <span>Next</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -793,7 +793,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                       onClick={handlePrevious}
                       disabled={isTransitioning || !pagination.hasPrevious}
                       aria-label="Previous articles page"
-                      className={`group/prev inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[22px_14px_22px_16px/18px_14px_18px_16px] border border-[#C99726]/35 bg-white/80 px-4 text-[13px] font-semibold text-[#1C2A21] backdrop-blur-xl transition-all duration-200 hover:border-[#087A42]/55 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#101C16]/85 dark:text-white dark:hover:border-[#2EB04B]/60 ${LIQUID_GLASS_BEVEL}`}
+                      className={`group/prev inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[22px_14px_22px_16px/18px_14px_18px_16px] border border-[#C99726]/35 bg-white/80 px-4 text-[13px] font-semibold text-[#1C2A21] backdrop-blur-sm md:backdrop-blur-xl transition-all duration-200 hover:border-[#087A42]/55 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-[#101C16]/85 dark:text-white dark:hover:border-[#2EB04B]/60 ${LIQUID_GLASS_BEVEL}`}
                     >
                       <ArrowLeft
                         className="h-3.5 w-3.5 transition-transform duration-200 group-hover/prev:-translate-x-0.5 group-disabled/prev:translate-x-0"
@@ -804,7 +804,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
 
                     <span
                       aria-live="polite"
-                      className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-[16px_22px_16px_22px/18px_16px_18px_16px] border border-[#087A42]/20 bg-[linear-gradient(145deg,rgba(255,254,250,0.68)_0%,rgba(247,243,232,0.48)_100%)] px-3 text-center text-[12.5px] font-semibold tabular-nums text-[#1C1C1C] ring-1 ring-inset ring-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_2px_8px_-2px_rgba(12,38,24,0.08)] backdrop-blur-xl backdrop-saturate-150 dark:border-[#2EB04B]/25 dark:bg-[linear-gradient(145deg,rgba(16,32,24,0.64)_0%,rgba(10,22,16,0.48)_100%)] dark:text-white/90 dark:ring-white/10 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_2px_10px_-2px_rgba(0,0,0,0.4)]"
+                      className="inline-flex h-9 min-w-[74px] items-center justify-center rounded-[16px_22px_16px_22px/18px_16px_18px_16px] border border-[#087A42]/20 bg-[linear-gradient(145deg,rgba(255,254,250,0.68)_0%,rgba(247,243,232,0.48)_100%)] px-3 text-center text-[12.5px] font-semibold tabular-nums text-[#1C1C1C] ring-1 ring-inset ring-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_2px_8px_-2px_rgba(12,38,24,0.08)] backdrop-blur-sm md:backdrop-blur-xl backdrop-saturate-150 dark:border-[#2EB04B]/25 dark:bg-[linear-gradient(145deg,rgba(16,32,24,0.64)_0%,rgba(10,22,16,0.48)_100%)] dark:text-white/90 dark:ring-white/10 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_2px_10px_-2px_rgba(0,0,0,0.4)]"
                     >
                       {pagination.currentPage} of {pagination.totalPages}
                     </span>
@@ -814,7 +814,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                       onClick={handleNext}
                       disabled={isTransitioning || !pagination.hasNext}
                       aria-label="Next articles page"
-                      className={`group/next inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[14px_22px_16px_22px/16px_18px_16px_18px] border border-[#087A42]/45 bg-[linear-gradient(135deg,rgba(255,255,255,0.92)_0%,rgba(232,245,237,0.86)_100%)] px-4 text-[13px] font-semibold text-[#085A30] backdrop-blur-xl transition-all duration-200 hover:border-[#087A42] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(135deg,rgba(16,32,24,0.92)_0%,rgba(11,26,18,0.88)_100%)] dark:text-[#6EE7A8] dark:hover:border-[#2EB04B] ${LIQUID_GLASS_BEVEL}`}
+                      className={`group/next inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[14px_22px_16px_22px/16px_18px_16px_18px] border border-[#087A42]/45 bg-[linear-gradient(135deg,rgba(255,255,255,0.92)_0%,rgba(232,245,237,0.86)_100%)] px-4 text-[13px] font-semibold text-[#085A30] backdrop-blur-sm md:backdrop-blur-xl transition-all duration-200 hover:border-[#087A42] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(135deg,rgba(16,32,24,0.92)_0%,rgba(11,26,18,0.88)_100%)] dark:text-[#6EE7A8] dark:hover:border-[#2EB04B] ${LIQUID_GLASS_BEVEL}`}
                     >
                       <span>Next</span>
                       <ArrowRight

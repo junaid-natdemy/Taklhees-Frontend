@@ -284,8 +284,8 @@ export function LeadershipInsightsSection() {
   }, []);
 
   const shouldAnimate = !prefersReducedMotion && inView;
-  const mdProfile = LEADERSHIP_PROFILES[0];
-  const ceoProfile = LEADERSHIP_PROFILES[1];
+  const ceoProfile = LEADERSHIP_PROFILES[0];
+  const mdProfile = LEADERSHIP_PROFILES[1];
 
   return (
     <section
@@ -293,7 +293,7 @@ export function LeadershipInsightsSection() {
       id="leadership"
       data-section-paused={!inView ? 'true' : undefined}
       aria-labelledby="leadership-heading"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#F8F7F2_0%,#F7F6F1_14%,#F7F6F1_100%)] pt-16 pb-10 transition-colors duration-300 dark:bg-[#050807] dark:bg-none sm:pt-20 sm:pb-12 lg:pt-22 lg:pb-10"
+      className="relative overflow-hidden bg-[#F8F7F2] pt-12 pb-10 transition-colors duration-300 dark:bg-[#050807] sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-10"
     >
         {/* Hidden SVG Glass Distortion Filter */}
         <LeadershipGlassFilter />
@@ -355,38 +355,6 @@ export function LeadershipInsightsSection() {
             height="240"
             fill="url(#islamic-geo-pattern)"
             mask="url(#islamic-mask)"
-          />
-        </svg>
-
-        {/* Deep Emerald Organic Shape Entering Upper-Left Corner (top edge softly merged into background) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 380 420"
-          fill="none"
-          className="pointer-events-none absolute -left-10 top-0 z-0 h-[260px] w-[220px] sm:h-[340px] sm:w-[290px]"
-          style={{
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 22%, #000 52%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 22%, #000 52%)',
-          }}
-        >
-          <defs>
-            <linearGradient id="lead-top-left-wave" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#043A1F" stopOpacity="1" />
-              <stop offset="55%" stopColor="#075A31" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#087A42" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 0 L240 0 C 145 75, 75 180, 35 320 C 18 375, 6 405, 0 420 Z"
-            fill="url(#lead-top-left-wave)"
-          />
-          <path
-            d="M236 2 C 142 78, 72 182, 32 322"
-            stroke="#D4AF37"
-            strokeWidth="1.6"
-            strokeOpacity="0.7"
           />
         </svg>
 
@@ -573,61 +541,28 @@ export function LeadershipInsightsSection() {
 
           {/* DESKTOP ASYMMETRIC EDITORIAL STAGE (>= 1024px) */}
           <div className="relative mt-10 hidden min-h-[455px] lg:block">
-            {/* Left Dominant Executive Portrait: Mr. Ramshad Ashraf */}
+            {/* Left Dominant Executive Portrait: Mr. Sadique Manalaya (CEO — Primary Priority) */}
             <m.div
               initial={prefersReducedMotion ? false : { opacity: 0.99, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute -bottom-10 left-0 z-10 h-[500px] w-[360px]"
+              className="pointer-events-none absolute -bottom-10 -left-6 z-10 h-[500px] w-[350px]"
             >
-              {/* Emerald radial glow behind portrait */}
+              {/* Emerald radial glow behind CEO portrait */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(8,122,66,0.14),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_50%_55%,rgba(22,160,90,0.12),transparent_65%)]"
+                className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_45%_52%,rgba(8,122,66,0.16),transparent_66%)] dark:bg-[radial-gradient(ellipse_at_45%_52%,rgba(22,160,90,0.15),transparent_66%)]"
               />
               <div
                 className="relative z-[1] h-full w-full"
                 style={{
                   maskImage:
-                    'linear-gradient(to bottom, #000 76%, rgba(0,0,0,0.4) 93%, transparent 100%)',
+                    'linear-gradient(to bottom, #000 76%, rgba(0,0,0,0.4) 93%, transparent 100%), linear-gradient(to right, #000 72%, rgba(0,0,0,0.5) 88%, transparent 100%)',
                   WebkitMaskImage:
-                    'linear-gradient(to bottom, #000 76%, rgba(0,0,0,0.4) 93%, transparent 100%)',
-                }}
-              >
-                <Image
-                  src={mdProfile.portrait}
-                  alt={mdProfile.portraitAlt}
-                  width={mdProfile.portraitWidth}
-                  height={mdProfile.portraitHeight}
-                  sizes="(max-width: 1024px) 220px, 345px"
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(4,42,23,0.22)]"
-                />
-              </div>
-            </m.div>
-
-            {/* Right Dominant Executive Portrait: Mr. Sadique Manalaya */}
-            <m.div
-              initial={prefersReducedMotion ? false : { opacity: 0.99, x: 16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute -bottom-10 -right-2 z-10 h-[400px] w-[345px]"
-            >
-              {/* Emerald radial glow behind portrait */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(8,122,66,0.12),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_50%_50%,rgba(22,160,90,0.1),transparent_60%)]"
-              />
-              <div
-                className="relative z-[1] h-full w-full"
-                style={{
-                  maskImage:
-                    'linear-gradient(to bottom, #000 74%, rgba(0,0,0,0.35) 92%, transparent 100%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, #000 74%, rgba(0,0,0,0.35) 92%, transparent 100%)',
+                    'linear-gradient(to bottom, #000 76%, rgba(0,0,0,0.4) 93%, transparent 100%), linear-gradient(to right, #000 72%, rgba(0,0,0,0.5) 88%, transparent 100%)',
+                  maskComposite: 'intersect',
+                  WebkitMaskComposite: 'source-in',
                 }}
               >
                 <Image
@@ -635,31 +570,66 @@ export function LeadershipInsightsSection() {
                   alt={ceoProfile.portraitAlt}
                   width={ceoProfile.portraitWidth}
                   height={ceoProfile.portraitHeight}
-                  sizes="(max-width: 1024px) 220px, 345px"
+                  sizes="(max-width: 1024px) 220px, 350px"
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover object-[35%_18%] drop-shadow-[0_18px_36px_rgba(4,42,23,0.22)]"
+                  className="h-full w-full object-cover object-[28%_16%] drop-shadow-[0_18px_36px_rgba(4,42,23,0.24)]"
                 />
               </div>
             </m.div>
 
-            {/* Center Asymmetric Staggered Floating Glass Quote Panels */}
+            {/* Right Executive Portrait: Mr. Ramshad Ashraf (MD) */}
+            <m.div
+              initial={prefersReducedMotion ? false : { opacity: 0.99, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute -bottom-10 right-0 z-10 h-[440px] w-[330px]"
+            >
+              {/* Emerald radial glow behind portrait */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(8,122,66,0.12),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_50%_55%,rgba(22,160,90,0.1),transparent_62%)]"
+              />
+              <div
+                className="relative z-[1] h-full w-full"
+                style={{
+                  maskImage:
+                    'linear-gradient(to bottom, #000 75%, rgba(0,0,0,0.38) 92%, transparent 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, #000 75%, rgba(0,0,0,0.38) 92%, transparent 100%)',
+                }}
+              >
+                <Image
+                  src={mdProfile.portrait}
+                  alt={mdProfile.portraitAlt}
+                  width={mdProfile.portraitWidth}
+                  height={mdProfile.portraitHeight}
+                  sizes="(max-width: 1024px) 220px, 330px"
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(4,42,23,0.2)]"
+                />
+              </div>
+            </m.div>
+
+            {/* Center Asymmetric Staggered Floating Glass Quote Panels (CEO Higher Left, MD Offset Right) */}
             <div className="relative z-20 mx-auto grid max-w-[770px] grid-cols-2 items-start gap-7 pt-4">
-              {/* Left-Center Panel (Higher, Beside MD) */}
+              {/* Left-Center Panel (Primary Higher Position — CEO) */}
               <FloatingQuotePanel
-                profile={mdProfile}
+                profile={ceoProfile}
                 index={0}
                 reducedMotion={prefersReducedMotion}
                 animateFloat={shouldAnimate}
               />
 
-              {/* Right-Center Panel (Lowered Offset, Beside CEO) */}
+              {/* Right-Center Panel (Secondary Staggered Offset — MD) */}
               <FloatingQuotePanel
-                profile={ceoProfile}
+                profile={mdProfile}
                 index={1}
                 reducedMotion={prefersReducedMotion}
                 animateFloat={shouldAnimate}
-                className="mt-16"
+                className="mt-14"
               />
             </div>
           </div>

@@ -1882,3 +1882,1627 @@ This document is the **single source of truth** for all architectural, database,
   - `grep -rnE 'loading="lazy"|decoding="sync"|content-visibility' src/` → `CLEAN_AUDIT`.
   - `npm run type-check && npm run lint && npm run build` exited `0` (`✔ No ESLint warnings or errors`, `42/42` static/SSG pages).
   - Live `next start -p 3005` Playwright audit across Desktop `1440×900` (`/ae`, `/ae/about`, `/ae/branches`, `/ae/branches/al-ain`, `/ae/contact`, `/ae/blog`, `/in`) and 4x-CPU-throttled Mobile `390×844` confirmed `< 1.8s` splash completion, `visUnloaded=[]`, `darkUnloaded=[]` across Light↔Dark toggles, `Branch Page 2` & `Show All 17 Branches` `unloaded=[]`, hybrid `/_next/image` (`66` on `/ae`) + static (`63` on `/ae`) delivery, and active Service Worker `takhlees-images-v2` caching `92` on-demand entries.
+
+
+---
+
+### Entry #089 — Redesigned Gallery Hero: Linear-to-Spatial Stack Spread (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 12:26 (IST)
+* **Scope:** `src/features/gallery/data.ts` *(new)*, `src/components/ui/stack-spread-stage.tsx` *(new)*, `src/components/sections/gallery/gallery-hero.tsx` *(new)*, `src/components/sections/gallery/index.ts` *(new)*, `src/app/ae/gallery/page.tsx` *(updated)*
+* **Problem Description:** Replaced the placeholder Gallery route with an art-directed, scroll-driven Linear-to-Spatial Stack Spread editorial hero tailored to Takhlees' visual identity, genuine photography, responsive layouts, accessibility, and light/dark theme parity.
+* **Changes Applied:**
+  - **Genuine Takhlees Gallery Data (`src/features/gallery/data.ts`):** Created typed `GalleryPhotoItem` and `TAKHLEES_GALLERY_HERO_ITEMS` with 8 verified genuine Takhlees images (`/images/consultation/uae-consultation.webp`, `/images/about/journey-2015-growth.webp`, `/images/branches/featured-al-ain.webp`, `/images/classroom-training.webp`, `/images/driftwall/meeting-partners.webp`, `/images/branches/featured-mbz-12.webp`, `/images/about/journey-2020-reach.webp`, `/images/branches/featured-al-zahiyah.webp`).
+  - **Reusable Scroll-Driven Stage (`src/components/ui/stack-spread-stage.tsx`):** Built `StackSpreadStage` (`StackSpreadCard`, `StackSpreadItem`, `StackSpreadStageProps`, `SpreadCard`) using `motion/react` (`useScroll`, `useTransform`, `useSpring`, `useReducedMotion`, `useMotionValue`, `useMotionValueEvent`) with zero per-frame React state updates, sticky `100dvh` stage (`340vh` desktop / `250vh` mobile), desktop pointer parallax, restrained hover lift & image zoom, responsive mobile staggered layout (with pointer parallax disabled), `SCROLL TO EXPLORE` fade-out, and static pre-expanded fallback for `prefers-reduced-motion`.
+  - **Takhlees Gallery Hero (`src/components/sections/gallery/gallery-hero.tsx`, `index.ts`):** Added art-directed 8-card `SPATIAL_CONSTELLATION`, `GalleryHeroBackdrop` (warm ivory `#F7F5F0` / dark forest-charcoal `#060D0A`, emerald ambient glow, subtle champagne-gold SVG architectural arcs), `GalleryHeroBottomWave` (ivory-to-emerald & champagne-gold bottom wave), and required editorial copy (`THE TAKHLEES JOURNAL`, `Moments That Shape Our Story`, `People, milestones and moments from across our journey.`).
+  - **Page Integration (`src/app/ae/gallery/page.tsx`):** Wired `GalleryHero` with SEO metadata (`title`, `description`, `canonical`).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` passed (`42/42` routes, `/ae/gallery` `9.26 kB`, `✔ No ESLint warnings or errors`).
+  - Live `next start -p 3005` Playwright verification across Desktop `1440×900` (Light & Dark modes, initial stack & expanded spatial state) and Mobile `390×844` confirmed `h1Count: 1`, `overflowX: False`, `brokenImgs: []`, and `Errors: none`.
+
+
+---
+
+### Entry #090 — Gallery Hero V2: Initial Intro Heading Crossfade & Bespoke Architectural Backdrops
+* **Date & Time:** 2026-11-30 12:38 (IST)
+* **Scope:** `src/components/ui/stack-spread-stage.tsx`, `src/components/sections/gallery/gallery-hero.tsx`, `public/images/gallery/gallery-hero-bg-light.webp` *(new)*, `public/images/gallery/gallery-hero-bg-dark.webp` *(new)*
+* **Problem Description:** The initial `scroll = 0` frame of `/ae/gallery` felt visually sparse above the horizontal stack before scrolling revealed the central headline.
+* **Changes Applied:**
+  - **Initial Intro Heading Crossfade (`stack-spread-stage.tsx`, `gallery-hero.tsx`):** Added `initialEyebrow`, `initialHeadline`, and `initialSubheadline` props to `StackSpreadStage` (`TAKHLEES GALLERY · UAE` / `Inside the World of Takhlees` / `A curated visual archive of our people, milestones, and landmark moments.`) positioned cleanly above the horizontal stack at `scroll = 0`, smoothly fading out (`progress` `0 → 0.22`) as the central `Moments That Shape Our Story` headline reveals.
+  - **Bespoke Light & Dark Architectural Backdrops (`public/images/gallery/`):** Generated and Sharp-optimized (`1920px` WebP, `11KB` light / `10KB` dark) museum-grade gallery backdrops (`gallery-hero-bg-light.webp` warm ivory travertine with arched alcoves & soft UAE palm-frond shadows; `gallery-hero-bg-dark.webp` deep forest-emerald & obsidian Venetian plaster with warm champagne-gold cove lighting) rendered via `ThemeImage` (`unoptimized` static design asset + subtle center radial legibility scrim).
+* **Verification & Proof:**
+  - `npm run build` exited `0` (`42/42` routes, `/ae/gallery` `9.74 kB`).
+  - Live `next start -p 3005` Playwright verification across Desktop `1440×900` (Light initial, Light expanded spatial, Dark initial) and Mobile `390×844` confirmed `imgCount: 13`, `brokenImgs: []`, `h1Count: 1`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `Errors: none`.
+
+
+---
+
+### Entry #091 — Seamless Navbar-to-Hero Top-Edge Background Blend (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 12:44 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-hero.tsx`, `src/components/ui/stack-spread-stage.tsx`
+* **Problem Description:** A visible horizontal seam appeared right below `<Header />` where the `UAELayout` background (`#F7F5F0` light / `#080909` dark) met the top edge of the Gallery Hero architectural backdrop image.
+* **Changes Applied:**
+  - Added a top-edge vertical fade scrim (`h-36 sm:h-44`, `from-[#F7F5F0] via-[#F7F5F0]/75 to-transparent` in light mode and `dark:from-[#080909] dark:via-[#080909]/80 dark:to-transparent` in dark mode) inside `GalleryHeroBackdrop` (`gallery-hero.tsx`).
+  - Matched `StackSpreadStage` dark base background to `dark:bg-[#080909]` (`stack-spread-stage.tsx`) to align identically with `UAELayout`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `9.79 kB`).
+  - Playwright live screenshots (`next start -p 3005`, `1440×900`) confirmed seamless top-edge blending under the navbar in both Light and Dark themes.
+
+
+---
+
+### Entry #092 — Takhlees Gallery Rebuild: Premium Interactive Digital Photo Album (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 14:38 (IST)
+* **Scope:** `src/features/gallery/data.ts`, `src/components/sections/gallery/gallery-hero.tsx`, `src/components/sections/gallery/album-category-selector.tsx` *(new)*, `src/components/sections/gallery/book-page-spread.tsx` *(new)*, `src/components/sections/gallery/open-photo-book.tsx` *(new)*, `src/components/sections/gallery/album-controls.tsx` *(new)*, `src/components/sections/gallery/album-overview-modal.tsx` *(new)*, `src/components/sections/gallery/album-grid-view.tsx` *(new)*, `src/components/sections/gallery/photo-lightbox.tsx` *(new)*, `src/components/sections/gallery/gallery-album-experience.tsx` *(new)*, `src/components/sections/gallery/index.ts`, `src/app/ae/gallery/page.tsx`
+* **Problem Description:** Rebuilt `/ae/gallery` from a scroll-only hero into a complete interactive physical-album photography experience matching the supplied luxury editorial reference.
+* **Changes Applied:**
+  - **Genuine Categorized Photo Data & Spread Pagination (`src/features/gallery/data.ts`):** Defined 5 real album categories (`All Moments`, `Our Team`, `Programmes & Events`, `Achievements`, `Happy Clients`) with 20 verified non-duplicated Takhlees images from `public/images/` and `paginateIntoSpreads(photos, 5)` (5 photos/page, 10 photos/spread, scaling cleanly to hundreds of photos).
+  - **Compact Editorial Hero & Ambient Atmosphere (`gallery-hero.tsx`):** Centered `THE TAKHLEES GALLERY` / `Our Journey in Pictures` heading with subtle Dubai skyline silhouette (`/images/about/dubai-skyline-about-light.webp` & `/images/testimonials/dubai-skyline-dark.webp`), seamless navbar top blend, and bottom emerald/gold wave transition.
+  - **5 Physical Hardcover Album Selectors (`album-category-selector.tsx`):** Hardcover spine binding, layered page edges, gold foil inner trim, active emerald leather state with bookmark ribbon, and horizontally scrollable mobile snap strip.
+  - **Open Physical Photography Book (`open-photo-book.tsx`, `book-page-spread.tsx`):** Deep forest emerald hardcover casing, multi-layered outer paper-sheaf edges, warm ivory printed pages preserved in both Light and Dark themes, realistic center spine shadow, magazine-style 5-photo left/right compositions (gracefully adapting for `< 5` photos without duplication), `motion/react` paper-turn animation with rapid-click lock and `prefers-reduced-motion` support, and single-page touch-swipe mode on mobile.
+  - **Liquid-Glass Controls, Overview, Grid & Lightbox (`album-controls.tsx`, `album-overview-modal.tsx`, `album-grid-view.tsx`, `photo-lightbox.tsx`):** Reused `LiquidButton` (`variant="glass"` / `variant="emerald"`), added portal-mounted `AlbumOverviewModal` spread jumper, optional `AlbumGridView`, and portal-mounted `PhotoLightbox` with keyboard (`ArrowLeft`, `ArrowRight`, `Escape`) and mobile swipe support.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `16.2 kB`).
+  - Live `next start -p 3005` Playwright audit verified all 5 categories, Prev/Next & first/last spread boundaries, `Album Overview` spread jump, `View in Grid` toggle, `PhotoLightbox` navigation & `Escape`, Light/Dark modes (`h1Count: 1`, `overflowX: False`, `brokenImgs: []`), and Mobile `390×844` single-page navigation (`MOBILE_PAGE_02_VISIBLE: True`, `MOBILE_OVERFLOW_X: False`).
+
+
+---
+
+### Entry #093 — Restored Stack Spread Hero Above Digital Photo Album (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 14:43 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-hero.tsx`, `src/components/sections/gallery/gallery-album-experience.tsx`, `src/app/ae/gallery/page.tsx`
+* **Problem Description:** Restored the Linear-to-Spatial Stack Spread hero (`GalleryHero`) as Section 1 of `/ae/gallery` and placed the Interactive Digital Photo Album (`GalleryAlbumExperience`) directly below it as Section 2.
+* **Changes Applied:**
+  - Restored `GalleryHero` (`StackSpreadStage` with `Inside the World of Takhlees` intro crossfade, `Moments That Shape Our Story` central headline, bespoke Light/Dark architectural backdrops, and emerald/gold bottom wave).
+  - Moved `AlbumSectionBackdrop`, the `THE TAKHLEES GALLERY` / `Our Journey in Pictures` (`<h2>`) header, and `AlbumSectionBottomWave` into `GalleryAlbumExperience` so the page retains a single `<h1>` in `GalleryHero` and flows seamlessly from Section 1 into Section 2.
+  - Updated `src/app/ae/gallery/page.tsx` to render `<GalleryHero />` followed by `<GalleryAlbumExperience />`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `23.2 kB`).
+  - Live `next start -p 3005` Playwright check confirmed `HERO: 1`, `ALBUM: 1`, `SPREAD2: True`, `h1Count: 1`, and `overflowX: False`.
+
+
+---
+
+### Entry #094 — Takhlees Gallery Section 2: Asymmetrical Editorial Exhibition (15 Photos/Page)
+* **Date & Time:** 2026-11-30 15:00 (IST)
+* **Scope:** `src/features/gallery/data.ts`, `src/components/sections/gallery/gallery-category-navigation.tsx` *(new)*, `src/components/sections/gallery/gallery-section-heading.tsx` *(new)*, `src/components/sections/gallery/gallery-image-item.tsx` *(new)*, `src/components/sections/gallery/asymmetric-gallery-grid.tsx` *(new)*, `src/components/sections/gallery/gallery-pagination.tsx` *(new)*, `src/components/sections/gallery/gallery-lightbox.tsx` *(new)*, `src/components/sections/gallery/gallery-exhibition-section.tsx` *(new)*, `src/components/sections/gallery/index.ts`, `src/app/ae/gallery/page.tsx` *(removed temporary book/album components)*
+* **Problem Description:** Replaced Section 2's book/album UI with an asymmetrical editorial photography exhibition below the preserved `GalleryHero` (Linear-to-Spatial Stack Spread), displaying 15 photographs per page with alternating editorial layouts.
+* **Changes Applied:**
+  - **30 Verified Genuine Photographs & 15-Per-Page Pagination (`src/features/gallery/data.ts`):** Expanded to 30 non-duplicated genuine Takhlees images from `public/images/` across 5 categories (`All Moments`, `Our Team`, `Programmes & Events`, `Achievements`, `Happy Clients`) with `paginateGallery(photos, page, 15)`.
+  - **Liquid-Glass Category Navigation & Editorial Heading (`gallery-category-navigation.tsx`, `gallery-section-heading.tsx`):** Built 5 liquid-glass category tabs with matching Lucide icons, active emerald glow, champagne-gold trim, horizontal mobile scroll, and compact category heading with description & total photo count.
+  - **Art-Directed Asymmetrical 15-Photo Grid (`asymmetric-gallery-grid.tsx`, `gallery-image-item.tsx`):** Implemented alternating 12-column CSS Grid editorial patterns (`EDITORIAL_PATTERN_A` / `EDITORIAL_PATTERN_B`) combining featured landscape, tall portrait, wide feature, medium, and supporting frames, adapting cleanly on tablet and 2-column mobile with `object-cover`, focal `objectPosition`, and restrained emerald/gold hover reveal.
+  - **Pagination & Fullscreen Dock Lightbox (`gallery-pagination.tsx`, `gallery-lightbox.tsx`, `gallery-exhibition-section.tsx`):** Added `Showing X–Y of Z photographs` / `Page X / Y` liquid-glass pagination (resetting to Page 1 on category change) and portal-mounted `GalleryLightbox` with keyboard (`ArrowLeft`, `ArrowRight`, `Escape`), touch swipe, and quick thumbnail dock.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.5 kB`).
+  - Live `next start -p 3005` Playwright audit confirmed `P1_COUNT: 15`, `P2_COUNT: 15`, all 5 categories reset to `Page 1`, `GalleryLightbox` keyboard navigation & `Escape`, Light & Dark themes (`h1Count: 1`, `overflowX: False`), and Mobile `390×844` (`MOBILE_OVERFLOW_X: False`).
+
+
+---
+
+### Entry #095 — Compacted "Our Journey in Pictures" Exhibition Section Proportions (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:12 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`, `src/components/sections/gallery/gallery-category-navigation.tsx`, `src/components/sections/gallery/gallery-section-heading.tsx`, `src/components/sections/gallery/gallery-pagination.tsx`, `src/components/sections/gallery/gallery-exhibition-section.tsx`
+* **Problem Description:** The `GalleryExhibitionSection` below `GalleryHero` appeared overly tall and wide on desktop.
+* **Changes Applied:**
+  - Narrowed container max-width from `1240px` to `1140px` across category navigation, section heading, asymmetrical grid, and pagination.
+  - Reduced grid row base heights (`auto-rows-[78px] sm:auto-rows-[90px] lg:auto-rows-[94px]`) and grid gaps (`gap-2.5 sm:gap-3`).
+  - Tightened section top padding (`pt-8 sm:pt-10`), header scale (`text-[28px] sm:text-[36px] lg:text-[40px]`), pagination margin (`mt-6 sm:mt-7`), and bottom wave spacing (`mt-8 sm:mt-10`).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.4 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) measured `EXHIBITION_SECTION_HEIGHT_PX: 1526` with balanced 15-photo asymmetrical proportions.
+
+
+---
+
+### Entry #096 — Gallery Lightbox Contrast & Tight Image Framing Fix (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:17 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-lightbox.tsx`
+* **Problem Description:** Invalid Tailwind opacity token `/92` caused a transparent lightbox overlay with low-contrast white text (`02 / 06`, title, `X` button), and a wide `w-full bg-black/40` image wrapper produced unwanted sidebars beside `object-contain` images.
+* **Changes Applied:**
+  - Replaced `bg-[#040A07]/92` with valid `bg-[#040A07]/[0.92]` and added high-contrast `bg-[#08150F]/85` pills for the counter, title, and `X` close button.
+  - Replaced the fixed-width `w-full bg-black/40` frame with tight `w-auto max-h-[68vh] max-w-full` `<Image>` framing so the border and shadow hug only the exact photograph with zero sidebars.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.5 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed dark backdrop, crisp counter/title/`X` visibility, and zero sidebars.
+
+
+---
+
+### Entry #097 — Leadership Portrait Aspect Framing & Removal of Shallow Grid Slits (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:27 (IST)
+* **Scope:** `src/features/gallery/data.ts`, `src/components/sections/gallery/asymmetric-gallery-grid.tsx`
+* **Problem Description:** Vertical leadership portraits (`ramshad-ashraf.webp`, `sadique-manalaya.webp`) appeared cropped when placed in shallow `3×1` horizontal grid strips.
+* **Changes Applied:**
+  - Eliminated all `row-span-1` shallow horizontal slits across `EDITORIAL_PATTERN_A`, `EDITORIAL_PATTERN_B`, and `COMPACT_SPANS` (`asymmetric-gallery-grid.tsx`), setting `lg:auto-rows-[82px]` with minimum `row-span-2` (`176px+`) heights and dedicated tall `3×3` portrait slots at indices `7` & `9`.
+  - Positioned `ramshad-ashraf.webp` and `sadique-manalaya.webp` at indices `7` & `9` in `TAKHLEES_GALLERY_ITEMS` (`data.ts`) with `objectPosition: '50% 18%'` so full portraits render naturally without face cropping.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.5 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed uncropped tall portrait framing for both leadership portraits.
+
+
+---
+
+### Entry #098 — Gallery Lightbox Frosted Glass Blur Backdrop (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:29 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-lightbox.tsx`
+* **Problem Description:** The `92%` opaque dark lightbox overlay hid the underlying gallery instead of showing a soft frosted blur.
+* **Changes Applied:**
+  - Updated the `GalleryLightbox` overlay to `bg-[#F7F5F0]/55 backdrop-blur-2xl dark:bg-[#060D0A]/60` while keeping crisp dark emerald-tinted pills (`bg-[#08150F]/85`) for the counter, title, `X` button, and Prev/Next arrows.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.5 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed the frosted blur backdrop and readable controls.
+
+
+---
+
+### Entry #099 — Unified 4:3 Standard Frame Editorial Grid (Option B) (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:42 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`, `src/components/sections/gallery/gallery-image-item.tsx`
+* **Problem Description:** Mixed card aspect ratios caused inconsistent cropping when preparing for a single Admin Dashboard image cropper.
+* **Changes Applied:**
+  - Standardized all `GalleryImageItem` frames to `aspect-[4/3]` (`gallery-image-item.tsx`) so future Admin Dashboard / S3 uploads require only one `4:3` crop ratio.
+  - Replaced variable-ratio grid spans with `EDITORIAL_4X3_PATTERN_A` & `EDITORIAL_4X3_PATTERN_B` on a 4-column desktop / 2-column mobile grid (`5 + 5 + 5 = 15` photos per page, alternating `2×2` featured `4:3` and `1×1` standard `4:3` frames).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.4 kB`).
+  - Playwright `next start -p 3005` (`1440×900` Page 1 & Page 2 + Mobile `390×844`) screenshots confirmed gap-free `4:3` featured + standard editorial bands.
+
+
+---
+
+### Entry #100 — 10 Photographs Per Page in 4:3 Editorial Grid (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:46 (IST)
+* **Scope:** `src/features/gallery/data.ts`, `src/components/sections/gallery/asymmetric-gallery-grid.tsx`
+* **Problem Description:** Adjusted per-page exhibition density from 15 to 10 photographs per page for tighter page height and faster visual scanning.
+* **Changes Applied:**
+  - Updated `GALLERY_PAGE_SIZE = 10` (`data.ts`) producing 3 pages (`Showing 1–10 of 30`, `Page 1 / 3`).
+  - Trimmed `EDITORIAL_4X3_PATTERN_A` and `EDITORIAL_4X3_PATTERN_B` (`asymmetric-gallery-grid.tsx`) to two balanced 5-item bands (`5 + 5 = 10` photos per page) with `useFullPattern = photos.length >= 10`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.4 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) confirmed `P1: 10 True` (`Page 1 / 3`) and `P2: 10 True` (`Page 2 / 3`).
+
+
+---
+
+### Entry #101 — Remove Hover Title Ellipsis Truncation in Gallery Cards (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:50 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-image-item.tsx`
+* **Problem Description:** `line-clamp-1` truncated longer photograph titles (e.g., `Corporate Milestones Across...`) with an ellipsis on hover.
+* **Changes Applied:**
+  - Removed `line-clamp-1` and aligned the hover bar with `items-end` and `leading-snug` so full photograph titles wrap naturally without `...` truncation.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` running cleanly.
+
+
+---
+
+### Entry #102 — Uniform Equal-Size 4:3 Cards (5×2 Grid, 10 Photos/Page) (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 15:54 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`
+* **Problem Description:** User requested all 10 cards per page to have the exact same standard `4:3` size rather than larger `2×2` featured cards.
+* **Changes Applied:**
+  - Replaced `EDITORIAL_4X3_PATTERN_A`/`B` with a uniform `grid-cols-2 sm:grid-cols-3 lg:grid-cols-5` grid (`5×2 = 10` equal `aspect-[4/3]` cards per page on desktop, `2×5` on mobile).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.2 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed clean `5×2` uniform `4:3` cards.
+
+
+---
+
+### Entry #103 — Centered Luxury Double-Matted 4:3 Gallery Without Bottom Wave (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:07 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`, `src/components/sections/gallery/gallery-image-item.tsx`, `src/components/sections/gallery/gallery-exhibition-section.tsx`
+* **Problem Description:** User requested removing the bottom wave, centering the exhibition layout, increasing card size slightly, and elevating the luxury feel.
+* **Changes Applied:**
+  - Updated `asymmetric-gallery-grid.tsx` to a centered `flex flex-wrap justify-center` 4-per-row layout (`max-w-[1160px]`), increasing each `4:3` card to `~270px` wide (`lg:w-[calc(25%-15px)]`) with balanced centered alignment for the final 2 cards of each 10-card page.
+  - Upgraded `GalleryImageItem` (`gallery-image-item.tsx`) with museum-grade double-matted champagne-gold framing (`p-[3px]`, `border-[#C99726]/30`, `ring-1 ring-inset ring-white/50`, `rounded-[18px]` outer / `rounded-[14px]` inner, and deep emerald elevation shadow).
+  - Removed `ExhibitionBottomWave` from `gallery-exhibition-section.tsx` and added clean `pb-12 sm:pb-16` bottom spacing.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.2 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed centered larger double-matted `4:3` cards and clean wave-free bottom spacing.
+
+
+---
+
+### Entry #104 — Strict 2-Row Pagination (8 Photographs Per Page) (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:11 (IST)
+* **Scope:** `src/features/gallery/data.ts`
+* **Problem Description:** User requested strictly 2 rows on desktop with the larger 4-per-row double-matted `4:3` cards.
+* **Changes Applied:**
+  - Updated `GALLERY_PAGE_SIZE = 8` (`data.ts`) so each desktop page renders exactly 2 rows of 4 cards (`Page 1 / 4` across 30 photos).
+* **Verification & Proof:**
+  - Verified via `npm run type-check && npm run lint && npm run build`.
+
+
+---
+
+### Entry #105 — Simplified Gallery Pagination to Previous & Next Only (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:15 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-pagination.tsx`
+* **Problem Description:** User requested removing the numbered page pills (`1, 2, 3, 4`) and keeping only `Previous` and `Next` buttons.
+* **Changes Applied:**
+  - Removed the numbered page button group from `GalleryPagination`, retaining `Showing X–Y of Z photographs`, `Previous` / `Next` liquid-glass buttons, and `Page X / Y`.
+* **Verification & Proof:**
+  - Verified via `npm run type-check && npm run lint && npm run build`.
+
+
+---
+
+### Entry #106 — Single-Viewport Fit for "THE TAKHLEES GALLERY" Section (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:24 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-exhibition-section.tsx`, `src/components/sections/gallery/gallery-category-navigation.tsx`, `src/components/sections/gallery/gallery-section-heading.tsx`, `src/components/sections/gallery/asymmetric-gallery-grid.tsx`, `src/components/sections/gallery/gallery-pagination.tsx`
+* **Problem Description:** User requested the entire `THE TAKHLEES GALLERY` section (header, category tabs, count, 2 rows of 4 cards, and Previous/Next pagination) to fit cleanly in one viewport without scrolling.
+* **Changes Applied:**
+  - Refined container max-width to `max-w-[980px]` and tightened vertical padding/margins (`py-6 sm:py-8`, header `pb-3 sm:pb-4`, heading `text-[26px] sm:text-[32px] lg:text-[36px]`, grid `gap-3 sm:gap-3.5 lg:gap-4`, pagination `mt-4 sm:mt-5`).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.1 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) measured `SECTION_HEIGHT_PX: 707` — entire section visible in one screen without scrolling.
+
+
+---
+
+### Entry #107 — Full-Width 5×2 Gallery Grid (10 Photos/Page) in Single Viewport (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:28 (IST)
+* **Scope:** `src/features/gallery/data.ts`, `src/components/sections/gallery/asymmetric-gallery-grid.tsx`, `src/components/sections/gallery/gallery-category-navigation.tsx`, `src/components/sections/gallery/gallery-section-heading.tsx`, `src/components/sections/gallery/gallery-pagination.tsx`
+* **Problem Description:** Narrow `max-w-[980px]` container left excess horizontal margin on `1440px` screens with 8 cards per page (`4+2` on final page).
+* **Changes Applied:**
+  - Widened container to `max-w-[1320px]` across navigation, heading, grid, and pagination.
+  - Set `GALLERY_PAGE_SIZE = 10` (`data.ts`) and 5-per-row desktop sizing (`lg:w-[calc(20%-13px)]` in `asymmetric-gallery-grid.tsx`) so every page displays two balanced full-width rows of 5 larger double-matted `4:3` cards (`Page 1 / 3` across 30 photos).
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.1 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) measured `SECTION_HEIGHT_PX: 738` with `CARDS: 10` fitting cleanly in one viewport.
+
+
+---
+
+### Entry #108 — True Horizontal Centering for Pagination Controls (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:29 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-pagination.tsx`
+* **Problem Description:** `justify-between` shifted the `Previous` / `Next` buttons slightly off-center due to asymmetric left (`Showing 1–10 of 30 photographs`) and right (`Page 1 / 3`) label widths.
+* **Changes Applied:**
+  - Switched the desktop pagination bar to `sm:grid sm:grid-cols-3 sm:items-center` with `sm:justify-self-start`, `sm:justify-self-center`, and `sm:justify-self-end` so `Previous` and `Next` sit mathematically centered horizontally.
+* **Verification & Proof:**
+  - Verified via `npm run type-check && npm run lint && npm run build`.
+
+
+---
+
+### Entry #109 — Seamless Emerald & Gold Wave Ribbon Merging Hero and Gallery Sections (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:33 (IST)
+* **Scope:** `src/components/sections/gallery/gallery-exhibition-section.tsx`
+* **Problem Description:** A flat horizontal edge separated `GalleryHeroBottomWave` from the top of `GalleryExhibitionSection`.
+* **Changes Applied:**
+  - Added `ExhibitionTopWave` (`-mt-[2px]`) at the top of `GalleryExhibitionSection` with matching `exhibition-top-emerald` and `exhibition-top-gold` curves so the bottom of `GalleryHero` and the top of `GalleryExhibitionSection` merge into one continuous flowing emerald-and-gold silk wave ribbon.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/gallery` `20.3 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) screenshot confirmed seamless ribbon merge between both sections.
+
+
+---
+
+### Entry #110 — Consistent Section Height Across 1-Row and 2-Row Categories (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:35 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`
+* **Problem Description:** Categories with 1 row of photos (e.g., `Our Team` with 4 photos) caused the gallery section height and pagination bar to jump upward compared to 2-row pages.
+* **Changes Applied:**
+  - Added `min-h-[320px] sm:min-h-[365px] lg:min-h-[395px]` and `content-start` on the grid flex container in `AsymmetricGalleryGrid` so 1-row and 2-row categories maintain identical section height and pagination alignment.
+* **Verification & Proof:**
+  - Verified via `npm run type-check && npm run lint && npm run build`.
+
+
+---
+
+### Entry #111 — Vertically Centered & Scaled Single-Row Exhibition Presentation (`/ae/gallery`)
+* **Date & Time:** 2026-11-30 16:40 (IST)
+* **Scope:** `src/components/sections/gallery/asymmetric-gallery-grid.tsx`
+* **Problem Description:** Single-row categories (`<= 5` photos, e.g., `Our Team`) left empty bottom space when top-aligned inside the fixed-height container.
+* **Changes Applied:**
+  - Automatically applies `content-center` and slightly larger `lg:w-[calc(24%-12px)]` (`~310px`) double-matted `4:3` cards when `photos.length <= 5`, keeping the exact same `lg:min-h-[395px]` section height with balanced vertical framing.
+* **Verification & Proof:**
+  - Verified via `npm run type-check && npm run lint && npm run build`.
+
+
+---
+
+### Entry #112 — Takhlees Blog Section 01: Editorial Unfold Hero (`/ae/blog`)
+* **Date & Time:** 2026-11-30 17:10 (IST)
+* **Scope:** `src/components/sections/blog/blog-editorial-hero.tsx` *(new)*, `src/components/sections/blog/blog-page-client.tsx` *(new)*, `src/components/sections/blog/blog-archive-client.tsx`, `src/app/ae/blog/page.tsx`
+* **Problem Description:** Replaced the generic centered Blog header with a bespoke editorial hero featuring live article search, real topic shortcuts, and a scroll-driven 3-card Editorial Unfold composition.
+* **Changes Applied:**
+  - **Editorial Hero (`blog-editorial-hero.tsx`):** Built a 2-column layout beneath `<Header />` with `TAKHLEES BLOG`, `UAE Business Insights & Updates` (`& Updates` italicized in champagne gold), supporting copy, live search bar with `LiquidButton` (`variant="emerald"`), and 4 real topic shortcuts (`Trade Licence`, `Business Setup`, `Visa & Residency` → `Visa Services`, `Compliance` → `CCTV Permit`).
+  - **Signature 3-Card Editorial Unfold (`blog-editorial-hero.tsx`):** Dynamically selects 3 real articles from `getBlogArticles()` and animates the left, center, and right article covers outward on scroll via `useScroll`, `useSpring`, and `useTransform` (with `useReducedMotion` static fallback and compact mobile layout), backed by a subtle Dubai skyline silhouette and sand/emerald/gold bottom wave.
+  - **Real Archive Integration (`blog-page-client.tsx`, `blog-archive-client.tsx`, `page.tsx`):** Connected hero search and topic shortcuts directly to `BlogArchiveClient` (`#blog-archive`) without altering the existing archive or footer.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/blog` `8.87 kB`).
+  - Live `next start -p 3005` Playwright audit verified Light & Dark modes, Mobile `390×844`, Hero search (`CCTV`), Topic shortcut (`Trade Licence`), `imgCount: 17`, `brokenImgs: []`, `h1Count: 1`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #113 — Blog Editorial Hero Refinement: Wing Separation, Light Bottom Transition & Typography (`/ae/blog`)
+* **Date & Time:** 2026-11-30 17:23 (IST)
+* **Scope:** `src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:** Refined the 3-card Editorial Unfold wing separation, removed the heavy dark-green bottom slab, and tightened headline/search proportions while leaving the global navbar untouched.
+* **Changes Applied:**
+  - **Differentiated 3-Card Unfold (`blog-editorial-hero.tsx`):** Increased initial wing separation (`leftX: -132 → -196`, `rightX: 132 → 196`) with staggered vertical offsets (`leftY: 10 → 2`, `rightY: -8 → 2`), focused bottom-half photo scrims (`h-[62%]`), and right/left metadata alignment so all 3 covers and titles read cleanly without clipping.
+  - **Refined Bottom Transition (`BlogHeroBottomTransition`):** Replaced the heavy dark-green wave slab with a light sand-contour transition (`#F7F3EA → #F8F7F2` light, `#080909 → #050807` dark) accented by a delicate champagne-gold and emerald architectural hairline.
+  - **Headline & Search Polish:** Balanced `lg:col-span-5` / `lg:col-span-7` proportions (`text-[34px] sm:text-[42px] lg:text-[48px]`), refined search focus ring, and compact Popular Topic pills.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/blog` `8.94 kB`).
+  - Playwright `next start -p 3005` (`1440×900`) verified Light & Dark modes (`imgCount: 17`, `brokenImgs: []`, `h1Count: 1`, `overflowX: False`).
+
+
+---
+
+### Entry #114 — Sticky Scroll Runway for Blog Editorial Unfold (`/ae/blog`)
+* **Date & Time:** 2026-11-30 17:27 (IST)
+* **Scope:** `src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:** Without a sticky scroll runway, scrolling immediately moved past the hero before the 3 article covers could unfold open.
+* **Changes Applied:**
+  - Added a balanced `md:h-[175vh]` sticky runway (`md:sticky md:top-0 md:min-h-[calc(100dvh-64px)]`, disabled on mobile and `prefers-reduced-motion`) with `offset: ['start start', 'end end']` so the 3 covers unfold smoothly outward (`0 → 0.85`) before scrolling naturally into `#blog-archive`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/blog` `9 kB`).
+  - Playwright `next start -p 3005` (`1440×900`, `SCROLL_Y: 580`) confirmed the sticky stage remains in view while all 3 article covers unfold cleanly.
+
+
+---
+
+### Entry #115 — Takhlees Blog Cinematic Scroll-to-Expand Editorial Hero (`/ae/blog`)
+* **Date & Time:** 2026-11-30 17:55 (IST)
+* **Scope:** `src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:** Upgraded Section 01 of `/ae/blog` into a Cinematic Scroll-to-Expand Editorial Hero matching the luxury UAE skyline reference without scroll-jacking or altering the global navbar.
+* **Changes Applied:**
+  - **Initial State:** Left editorial column (`TAKHLEES BLOG`, `UAE Business Insights & Updates`, search bar, 4 real Popular Topic pills) paired with a right-column UAE architectural skyline frame (`/images/about/journey-2020-reach.webp`) backed by subtle frosted wing plates and a `"Scroll to Explore Insights"` prompt.
+  - **Scroll-to-Expand Interaction (`useScroll`, `useSpring`, `useTransform`):** Within a natural `md:h-[210vh]` sticky stage (zero global wheel/touch interception or `window.scrollTo`), scrolling smoothly expands the single media frame from `46%` to `94%` width (`410px` to `520px` height, `24px` to `16px` radius) while revealing the real **Featured Insight** overlay (`Business Setup`, `How Foreign Entrepreneurs Can Start a Business in Abu Dhabi in 2026`, `Thu, May 21, 2026 · 8 min read`, and `Read Article` CTA linking to `/ae/blog/[slug]`).
+  - **Responsive & Accessible:** Disabled sticky runway on mobile (`< 768px`, stacked portrait-friendly `4:3` card with direct `Read Article` link) and under `prefers-reduced-motion: reduce`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/blog` `9.04 kB`).
+  - Live `next start -p 3005` Playwright audit verified Initial Light, Expanded Panoramic Light (`READ_CTA_VISIBLE: True`), Dark Mode (`1440×900`), Mobile (`390×844`), `imgCount: 15`, `brokenImgs: []`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #116 — 3-Card Stack-to-Featured-Insights Scroll-Expand Hero (`/ae/blog`)
+* **Date & Time:** 2026-11-30 19:45 (IST)
+* **Scope:** `src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:** Replaced the single-image scroll expansion with a 3-card stacked composition that expands into 3 side-by-side **Featured Insights** cards on scroll.
+* **Changes Applied:**
+  - **Initial 3-Card Stack (`blog-editorial-hero.tsx`):** Right column starts with 3 real `getBlogArticles()` cards (`Business Setup` front & center `z-30`, `Visa Services` peeking left `z-10`, `CCTV Permit` peeking right `z-10`, rotated `-5.5°` / `+5.5°`).
+  - **Scroll-to-Expand 3-Column Showcase (`0 → 0.84`):** Scrolling within the `md:h-[210vh]` sticky runway fades out the left intro and smoothly expands all 3 cards into equal `31.6%` × `455px` columns across `max-w-[1320px]`, revealing each card's `FEATURED INSIGHT` badge, Category pill, Title, Date, Reading Time, and **Read Article →** `<Link>`.
+  - **Mobile & Reduced Motion:** Horizontal snap 3-card Featured Insights strip on mobile (`< 768px`) and static 3-column grid under `prefers-reduced-motion: reduce`.
+* **Verification & Proof:**
+  - `npm run type-check && npm run lint && npm run build` exited `0` (`42/42` routes, `/ae/blog` `9.3 kB`).
+  - Playwright `next start -p 3005` (`1440×900` & `390×844`) verified `VISIBLE_READ_CTAS: 3`, `imgCount: 19`, `brokenImgs: []`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #117 — `/ae/blog` Section 01 Refinement: Clean Hero, Bespoke Dubai Backdrop & Framed Featured Insights Section
+* **Date & Time:** 2026-11-30 19:58 (IST)
+* **Scope:** Blog Editorial Hero (`BlogEditorialHero`, `BlogPageClient`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+* **Problem Description:**
+  1. Hero left column included a search bar and popular topic pills that duplicated the archive controls below.
+  2. Hero background needed richer UAE architectural visuals, and the expanded 3-card state needed to read as a complete distinct section with top and bottom waves, atmospheric background shift, and a section title.
+  3. Tailwind v3 opacity modifiers (`dark:from-[#080909]/92`, `dark:via-[#080909]/65`) were ungenerated, causing the light scrim to persist in dark mode.
+* **Changes Applied:**
+  - Removed the hero search input and popular topic shortcuts from `BlogEditorialHero` and simplified `BlogPageClient` to pass `onBrowseAll={scrollToArchive}`.
+  - Upgraded `BlogHeroBackdrop` with `/images/blog/dubai-journal-bg-light.webp` and `/images/blog/dubai-journal-bg-dark.webp` via `ThemeImage`, valid Tailwind v3 dark-mode legibility scrim (`dark:from-[#080909]/95 dark:via-[#080909]/70`), and an expanded radial atmospheric shift (`expandedBgOpacity`).
+  - Added `BlogExpandedTopWave` and a centered expanded section header (`CURATED SELECTION` / `Featured Insights` / subtitle) above the 3 expanded cards framed between top and bottom waves.
+  - Added `shrink-0 whitespace-nowrap` to the card `Read Article` CTA to prevent wrapping on narrow mobile viewports.
+* **Technical Rationale:** Keeps the initial hero focused and architectural while turning the scroll-expanded state into a cohesive `Featured Insights` section without touching the global navbar (`header.tsx`).
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark/expanded & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, `VISIBLE_READ_CTAS: 3`, and clean dark-mode contrast.
+
+---
+
+### Entry #118 — Glassy-Glow Card Upgrade for Hero Stack & Featured Insights Cards
+* **Date & Time:** 2026-11-30 20:03 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Both the initial 3-card hero stack and expanded Featured Insights cards used a flat dark border/overlay without Takhlees's signature liquid-glass bezel, ambient glow, and frosted-glass content dock.
+* **Changes Applied:**
+  - Wrapped `FeaturedInsightCardContent` in a frosted double-bezel glass frame (`border-white/55`, `p-[5px]`, `ring-1 ring-inset ring-white/30`, ambient emerald/gold glow shadows, hover gold glow boost).
+  - Added a top luminous glass highlight (`via-white/80`), diagonal specular sheen, and hover liquid-glass light-sweep glint.
+  - Replaced the plain bottom gradient overlay with a frosted-glass dark-emerald dock (`backdrop-blur-md`, `border-white/25`, `bg-[#052B23]/65`, inset top highlight) and upgraded `Read Article` to a glossy emerald gradient pill.
+* **Technical Rationale:** Ensures both the hero stack cards and expanded Featured Insights cards match the visual quality and glassy-glow language of the Takhlees web platform.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark/expanded & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #119 — Takhlees Logo-Theme Mixed-Color Gradient Border & Glow on Blog Hero & Featured Insights Cards
+* **Date & Time:** 2026-11-30 20:07 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Card borders used a neutral white/gold border instead of Takhlees's signature mixed logo-theme colors (Green, Gold, Red) with matching ambient glow.
+* **Changes Applied:**
+  - Updated `FeaturedInsightCardContent` outer wrapper to a `2px` Takhlees logo-theme gradient border (`#146736` / `#2EB04B` Green → `#C5A36A` / `#E5C158` Gold → `#C2242B` / `#E0313A` Red) around the frosted glass bezel (`bg-white/25 p-[3px] backdrop-blur-md dark:bg-[#061A14]/60`).
+  - Added multi-layered logo-theme ambient glow shadows (`rgba(20,103,54,0.46)`, `rgba(194,36,43,0.34)`, `rgba(197,163,106,0.3)`) with intensified hover glow across both light and dark modes.
+* **Technical Rationale:** Ties the hero stack and Featured Insights cards directly to Takhlees's official brand palette and navbar capsule aesthetic.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark/expanded & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #120 — Hero CTA Removal & Elevated Centre Card Hierarchy in Featured Insights
+* **Date & Time:** 2026-11-30 20:10 (IST)
+* **Scope:** `BlogEditorialHero` (`/ae/blog` Section 01 & Section 02)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - User requested removing the `Explore Articles` button from the hero section and giving the centre card in the Featured Insights 3-card showcase subtle visual priority.
+* **Changes Applied:**
+  - Removed the `Explore Articles` `LiquidButton` from both desktop and mobile hero views (and removed the unused `LiquidButton` import; made `onBrowseAll` optional on `BlogEditorialHeroProps`).
+  - Elevated the centre Featured Insights card (`33.2%` width, `396px` height, `y: 108`) above the two supporting side cards (`30.8%` width, `370px` height, `y: 124`).
+  - Added the `CURATED SELECTION` / `Featured Insights` header above the mobile horizontal snap card strip.
+* **Technical Rationale:** Keeps the hero focused on editorial typography and the scroll-to-expand 3-card experience while establishing clear editorial hierarchy in the expanded Featured Insights showcase.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial/expanded light & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #119 — Takhlees Logo-Theme Mixed-Color Gradient Border & Glow on Blog Hero & Featured Insights Cards
+* **Date & Time:** 2026-11-30 20:07 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Card borders used a neutral white/gold border instead of Takhlees's signature mixed logo-theme colors (Green, Gold, Red) with matching ambient glow.
+* **Changes Applied:**
+  - Updated `FeaturedInsightCardContent` outer wrapper to a `2px` Takhlees logo-theme gradient border (`#146736` / `#2EB04B` Green → `#C5A36A` / `#E5C158` Gold → `#C2242B` / `#E0313A` Red) around the frosted glass bezel (`bg-white/25 p-[3px] backdrop-blur-md dark:bg-[#061A14]/60`).
+  - Added multi-layered logo-theme ambient glow shadows (`rgba(20,103,54,0.46)`, `rgba(194,36,43,0.34)`, `rgba(197,163,106,0.3)`) with intensified hover glow across both light and dark modes.
+* **Technical Rationale:** Ties the hero stack and Featured Insights cards directly to Takhlees's official brand palette and navbar capsule aesthetic.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark/expanded & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #120 — Hero CTA Removal & Elevated Centre Card Hierarchy in Featured Insights
+* **Date & Time:** 2026-11-30 20:10 (IST)
+* **Scope:** `BlogEditorialHero` (`/ae/blog` Section 01 & Section 02)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - User requested removing the `Explore Articles` button from the hero section and giving the centre card in the Featured Insights 3-card showcase subtle visual priority.
+* **Changes Applied:**
+  - Removed the `Explore Articles` `LiquidButton` from both desktop and mobile hero views (and removed the unused `LiquidButton` import; made `onBrowseAll` optional on `BlogEditorialHeroProps`).
+  - Elevated the centre Featured Insights card (`33.2%` width, `396px` height, `y: 108`) above the two supporting side cards (`30.8%` width, `370px` height, `y: 124`).
+  - Added the `CURATED SELECTION` / `Featured Insights` header above the mobile horizontal snap card strip.
+* **Technical Rationale:** Keeps the hero focused on editorial typography and the scroll-to-expand 3-card experience while establishing clear editorial hierarchy in the expanded Featured Insights showcase.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial/expanded light & `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #121 — Featured Insights Section Refinement (Border System, Predictable Footers & Stacked Mobile)
+* **Date & Time:** 2026-11-30 20:27 (IST)
+* **Scope:** `FeaturedInsightCardContent` & Mobile Section 02 in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  1. Previous multicolour gradient card borders conflicted with the restrained emerald/champagne-gold editorial border hierarchy.
+  2. Card footers and mobile horizontal carousel needed more predictable metadata alignment and stacked mobile presentation.
+* **Changes Applied:**
+  - Replaced the multicolour gradient border with a `variant?: 'side' | 'center'` border system: subtle deep emerald borders (`border-[#073D30]/45`, `dark:border-[#2EB04B]/40`) on Left/Right cards and a slightly emphasized champagne-gold border (`border-[#C5A36A]/85`, `dark:border-[#E5C158]/75`) on the Centre card.
+  - Standardized the translucent deep emerald content panel (`bg-[#052B23]/80`, `backdrop-blur-md`, `p-3.5 sm:p-4`), serif title alignment (`min-h-[44px] lg:min-h-[48px]`, `leading-[1.3]`), and predictable footer layout (`whitespace-nowrap` metadata group + right-aligned `Read Article` CTA with arrow hover translation).
+  - Refined image focal point (`object-[50%_22%]`) and switched mobile from a horizontal snap carousel to clean vertical stacked cards (`flex flex-col gap-5`, `h-[375px]`).
+* **Technical Rationale:** Ensures all three Featured Insights cards read as one cohesive editorial collection with subtle gold priority on the centre card and zero text/subject clipping across viewports.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark, `1024×768` tablet, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `TABLET_OVERFLOW_X: False`, `MOBILE_OVERFLOW_X: False`, and `VISIBLE_READ_CTAS: 3`.
+
+---
+
+### Entry #122 — Featured Insights Liquid-Glass Wave Redesign (Curved Refraction & Circular Arrow Actions)
+* **Date & Time:** 2026-11-30 20:41 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Previous rectangular emerald box overlays obscured too much of the article photographs rather than emerging organically as integrated liquid-glass surfaces.
+* **Changes Applied:**
+  - Replaced the rectangular content dock with a fluid S-curved liquid-glass lower surface (`h-[50%] sm:h-[49%]`) masked with an inline SVG `LIQUID_WAVE_MASK` (`backdrop-blur-[10px] backdrop-saturate-150`, emerald gradient from `rgba(14,72,54,0.38)` to `rgba(4,28,21,0.9)`), paired with a matching champagne-gold curved rim SVG stroke.
+  - Updated card borders to match the mockup: restrained illuminated champagne-gold border (`border-[#E5C158]/80`) on the elevated centre card and softer glass/emerald borders (`border-white/70`, `dark:border-[#2EB04B]/35`) on the flanking cards.
+  - Replaced oversized pill buttons with circular arrow actions (`h-9 w-9` warm gold gradient on the centre card; `h-8 w-8` warm ivory on side cards) and `Featured Insight ✦` + category pills.
+* **Technical Rationale:** Uses CSS `maskImage` instead of `clipPath` so `backdrop-filter: blur()` clips cleanly to the fluid curve without rectangular blur bleed above the wave crest, keeping subjects' faces and Dubai landmarks clearly visible.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark, `1024×768` tablet, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `TABLET_OVERFLOW_X: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #123 — Organic Photo-Integrated Liquid-Glass Redesign for Featured Insights Cards
+* **Date & Time:** 2026-11-30 20:48 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - The previous SVG-masked `backdrop-blur-[10px]` + opaque emerald wave obscured too much of the lower half of the photographs and introduced a hard boundary + decorative gold line across the imagery.
+* **Changes Applied:**
+  - Removed the SVG wave clip/stroke and heavy `10px` blur box.
+  - Implemented a feathered asymmetric liquid-glass surface (`ORGANIC_GLASS_MASK`: `radial-gradient(135% 100% at 24% 100%, ...)`), pairing a restrained `backdrop-blur-[4px] backdrop-saturate-[1.35] backdrop-contrast-[1.03]` glass refraction layer with a smooth radial emerald contrast falloff so the underlying photography (water, architecture, foreground subjects) remains clearly visible through the glass.
+  - Preserved restrained card borders (champagne-gold on the elevated centre card, soft emerald/neutral on side cards), `Featured Insight ✦` + category pills, serif titles, and circular arrow actions.
+* **Technical Rationale:** Uses optical transparency, subtle saturation/contrast, and an organic radial falloff instead of a heavy blur rectangle so each card reads as one unified photographic object.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` light/dark, `1024×768` tablet, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `TABLET_OVERFLOW_X: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #124 — Eliminate Hover Compositor Green Flash on Featured Insights Cards
+* **Date & Time:** 2026-11-30 20:51 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Hovering a Featured Insights card could briefly flash emerald green for one frame due to transitioning `opacity` on the `backdrop-blur-[4px]` + `maskImage` layer alongside `transition-all` on the `bg-[#052B23]` card container.
+* **Changes Applied:**
+  - Removed `transition-opacity duration-500 group-hover:opacity-95` from the `backdrop-blur-[4px]` masked layer.
+  - Replaced `transition-all` on the outer `<Link>` with `transition-[transform,border-color,box-shadow]`, changed base `bg-[#052B23]` to `bg-[#1B221F]`, and added `transform-gpu will-change-transform` to `<Image>`.
+* **Technical Rationale:** Prevents Chromium GPU compositor re-layering flicker when `backdrop-filter` + `mask-image` and `transform` animate simultaneously.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+
+---
+
+### Entry #125 — Remove `backdrop-filter` / `maskImage` Hover Compositor Conflict on Featured Insights Cards
+* **Date & Time:** 2026-11-30 21:09 (IST)
+* **Scope:** `FeaturedInsightCardContent` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - In Chromium, combining `backdrop-blur` + `maskImage` inside a card whose `<Link>` and `<Image>` animate `transform` on hover still caused a transparent green background artifact during hover transitions.
+* **Changes Applied:**
+  - Removed `backdrop-blur-[4px]` + `ORGANIC_GLASS_MASK` (and `backdrop-blur-sm` on the inner badge) from `FeaturedInsightCardContent`, keeping the pure-CSS asymmetric radial emerald contrast falloff (`radial-gradient(135% 100% at 24% 100%, ...)`).
+* **Technical Rationale:** Eliminates all `backdrop-filter` + `transform` GPU compositor re-layering glitches on hover while keeping the photography crisp and the text legible.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+
+---
+
+### Entry #126 — Contemporary UAE Architectural Luxury Background Art Direction (Hero & Featured Insights)
+* **Date & Time:** 2026-11-30 21:21 (IST)
+* **Scope:** `BlogHeroBackdrop`, `BlogExpandedTopWave`, and `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Both sections used flat cream backdrops separated by thick dark-green wave strips that broke visual continuity.
+* **Changes Applied:**
+  - Upgraded `BlogHeroBackdrop` with a warm limestone-ivory / deep-charcoal architectural surface (`#FBF9F4` → `#EFE6D5` light; `#080B0A` → `#0B1612` dark), soft directional daylight illumination, and subtle travertine architectural panel hairlines + contour curve.
+  - Added a distinct grounded champagne-sand editorial atmosphere (`#F4EDE0` → `#EAE0CC` light; `#07110D` → `#0A1A14` dark) for the expanded Featured Insights state with centered ambient daylight and fine architectural framing lines.
+  - Replaced the thick green wave separators in `BlogExpandedTopWave` and `BlogHeroBottomWave` with gradual tonal fades and delicate 1px champagne-gold hairline transitions.
+* **Technical Rationale:** Creates a cohesive, museum-grade UAE architectural environment across both sections without modifying any card layouts, overlays, typography, animations, or the global navbar.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #127 — Visible 5-Layer UAE Limestone Architectural Background & Dubai Skyline Linework
+* **Date & Time:** 2026-11-30 21:29 (IST)
+* **Scope:** `BlogHeroBackdrop` in `BlogEditorialHero` + Bespoke Limestone Texture Assets
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+  - `frontend-takhlees/public/images/blog/limestone-arch-bg-light.webp` (new)
+  - `frontend-takhlees/public/images/blog/limestone-arch-bg-dark.webp` (new)
+* **Problem Description:**
+  - The previous background scrims (`95%` opacity) obscured the architectural texture and daylight shadows, making the hero look like a flat cream gradient.
+* **Changes Applied:**
+  - Generated bespoke 16:9 travertine/limestone architectural wall textures with diagonal window-frame sunlight & shadows for light (`limestone-arch-bg-light.webp`) and dark (`limestone-arch-bg-dark.webp`) modes.
+  - Lowered left-side scrim opacity (`from-[#F7F3EA]/45` light, `from-[#080B0A]/55` dark) so limestone grain and diagonal window-frame shadows remain clearly visible behind the headline.
+  - Added visible 3D curved limestone contour layers (`Layer D`), upper-right warm architectural daylight (`Layer E`), and fine champagne-gold Dubai skyline linework (`Layer C`: DIFC/Marina on lower-left; Burj Khalifa, Museum of the Future & Emirates Towers on lower-right).
+  - Kept the expanded Featured Insights champagne-sand overlay translucent (`0.72–0.82`) so the architectural environment carries through seamlessly.
+* **Technical Rationale:** Delivers visible UAE architectural materiality, natural daylight shadows, and dimensional depth at normal desktop viewing scale without modifying card layouts, typography, animations, or the global navbar.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #128 — Clean Warm Off-White Background Alignment with Takhlees Gallery Hero
+* **Date & Time:** 2026-11-30 21:36 (IST)
+* **Scope:** `BlogHeroBackdrop` & section base surface in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - The limestone/travertine background introduced sandstone, beige, and brown tones that diverged from the clean, bright warm off-white identity of the Takhlees Gallery Hero.
+* **Changes Applied:**
+  - Replaced the sandstone texture and heavy skyline/wall contours in `BlogHeroBackdrop` with the clean warm off-white surface family (`#F8F8F5` → `#F3F4EF` with `#FFFFFF` ambient highlights and `#E8D9B9`/`#146736` subtle flowing curves) in light mode, and preserved the deep charcoal/emerald system (`#080909` → `#0A130F`) in dark mode.
+  - Updated `<section>` base background to `bg-[#F8F8F5] dark:bg-[#080909]` and aligned the expanded Featured Insights environment (`#F8F8F5` → `#F4F5F0` → `#F3F4EF`) for seamless visual continuity.
+* **Technical Rationale:** Ensures `/ae/blog` clearly belongs to the same bright, minimal, luxury Takhlees design family as `/ae/gallery` while keeping all cards, typography, animations, and navigation untouched.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #129 — Rebuild Blog Hero & Featured Insights Background Using Approved Gallery Hero Design System
+* **Date & Time:** 2026-11-30 21:44 (IST)
+* **Scope:** `BlogHeroBackdrop` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Custom CSS-only off-white gradients did not match the proven architectural depth and brand identity of the Takhlees Gallery Hero.
+* **Changes Applied:**
+  - Rebuilt `BlogHeroBackdrop` using the exact `GalleryHeroBackdrop` system from `gallery-hero.tsx`: `ThemeImage` with `/images/gallery/gallery-hero-bg-light.webp` & `/images/gallery/gallery-hero-bg-dark.webp`, matching radial legibility scrims, `#F7F5F0`/`#080909` top navbar blend, and the `gallery-arch-arc` champagne-to-emerald SVG curves.
+  - Added a subtle `expandedBgOpacity` center clarification layer in the same visual family for seamless continuity into Featured Insights.
+* **Technical Rationale:** Ensures `/ae/blog` and `/ae/gallery` share the exact same proven Takhlees visual identity across light, dark, and mobile viewports without modifying any foreground cards, typography, animations, or navigation.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Side-by-side Playwright verification of `/ae/gallery` and `/ae/blog` (`1440×900` initial & expanded light/dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and complete visual consistency.
+
+---
+
+### Entry #130 — Gold Accent Underlines (`& Updates`, `Insights`) & Layered Golden Bottom Wave
+* **Date & Time:** 2026-11-30 21:49 (IST)
+* **Scope:** `GoldAccentUnderline` & `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - User requested curved golden underlines under `& Updates` in the hero and `Insights` in Featured Insights, plus a golden wave transition at the bottom of Featured Insights.
+* **Changes Applied:**
+  - Added `GoldAccentUnderline` SVG (`#C5A36A` → `#E5C158` → `#F5DDA0`) under `& Updates` (hero headline) and `Insights` (Featured Insights heading) on both desktop and mobile.
+  - Upgraded `BlogHeroBottomWave` to a layered translucent champagne-gold wave with dual luminous gold rim strokes blending cleanly into `#F7F5F0` / `#080909`.
+* **Technical Rationale:** Adds refined typographic emphasis and a cohesive golden transition into the archive without reintroducing a heavy dark-green separator bar.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light, and `390×844` mobile) confirmed clean underlines, bottom golden waves, and zero layout issues.
+
+---
+
+### Entry #131 — Taller, Full-Height 3-Layer Champagne-Gold Bottom Wave
+* **Date & Time:** 2026-11-30 21:52 (IST)
+* **Scope:** `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - The previous bottom wave was too short (`46px–68px`) and filled its lower portion with `#F7F5F0`, leaving an empty white gap at the bottom edge.
+* **Changes Applied:**
+  - Increased `BlogHeroBottomWave` height (`h-[82px] sm:h-[100px] lg:h-[116px]`, `viewBox="0 0 1440 120"`) and layered three sculpted champagne-gold waves (`blog-gold-wave-back`, `blog-gold-wave-mid`, `blog-gold-wave-front`) with luminous gold crest highlights (`blog-gold-wave-rim`) filling cleanly down to the bottom edge.
+* **Technical Rationale:** Eliminates the bottom white gap while giving the Hero and Featured Insights a rich, sculpted champagne-gold wave footer.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark) confirmed the full-height golden waves render cleanly with zero bottom gap.
+
+---
+
+### Entry #129 — Rebuild Blog Hero & Featured Insights Background Using Approved Gallery Hero Design System
+* **Date & Time:** 2026-11-30 21:44 (IST)
+* **Scope:** `BlogHeroBackdrop` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Custom CSS-only off-white gradients did not match the proven architectural depth and brand identity of the Takhlees Gallery Hero.
+* **Changes Applied:**
+  - Rebuilt `BlogHeroBackdrop` using the exact `GalleryHeroBackdrop` system from `gallery-hero.tsx`: `ThemeImage` with `/images/gallery/gallery-hero-bg-light.webp` & `/images/gallery/gallery-hero-bg-dark.webp`, matching radial legibility scrims, `#F7F5F0`/`#080909` top navbar blend, and the `gallery-arch-arc` champagne-to-emerald SVG curves.
+  - Added a subtle `expandedBgOpacity` center clarification layer in the same visual family for seamless continuity into Featured Insights.
+* **Technical Rationale:** Ensures `/ae/blog` and `/ae/gallery` share the exact same proven Takhlees visual identity across light, dark, and mobile viewports without modifying any foreground cards, typography, animations, or navigation.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Side-by-side Playwright verification of `/ae/gallery` and `/ae/blog` (`1440×900` initial & expanded light/dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and complete visual consistency.
+
+---
+
+### Entry #130 — Gold Accent Underlines (`& Updates`, `Insights`) & Layered Golden Bottom Wave
+* **Date & Time:** 2026-11-30 21:49 (IST)
+* **Scope:** `GoldAccentUnderline` & `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - User requested curved golden underlines under `& Updates` in the hero and `Insights` in Featured Insights, plus a golden wave transition at the bottom of Featured Insights.
+* **Changes Applied:**
+  - Added `GoldAccentUnderline` SVG (`#C5A36A` → `#E5C158` → `#F5DDA0`) under `& Updates` (hero headline) and `Insights` (Featured Insights heading) on both desktop and mobile.
+  - Upgraded `BlogHeroBottomWave` to a layered translucent champagne-gold wave with dual luminous gold rim strokes blending cleanly into `#F7F5F0` / `#080909`.
+* **Technical Rationale:** Adds refined typographic emphasis and a cohesive golden transition into the archive without reintroducing a heavy dark-green separator bar.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light, and `390×844` mobile) confirmed clean underlines, bottom golden waves, and zero layout issues.
+
+---
+
+### Entry #131 — Taller, Full-Height 3-Layer Champagne-Gold Bottom Wave
+* **Date & Time:** 2026-11-30 21:52 (IST)
+* **Scope:** `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - The previous bottom wave was too short (`46px–68px`) and filled its lower portion with `#F7F5F0`, leaving an empty white gap at the bottom edge.
+* **Changes Applied:**
+  - Increased `BlogHeroBottomWave` height (`h-[82px] sm:h-[100px] lg:h-[116px]`, `viewBox="0 0 1440 120"`) and layered three sculpted champagne-gold waves (`blog-gold-wave-back`, `blog-gold-wave-mid`, `blog-gold-wave-front`) with luminous gold crest highlights (`blog-gold-wave-rim`) filling cleanly down to the bottom edge.
+* **Technical Rationale:** Eliminates the bottom white gap while giving the Hero and Featured Insights a rich, sculpted champagne-gold wave footer.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark) confirmed the full-height golden waves render cleanly with zero bottom gap.
+
+---
+
+### Entry #132 — Takhlees Logo-Theme Color Palette Applied to Bottom Wave
+* **Date & Time:** 2026-11-30 21:57 (IST)
+* **Scope:** `BlogHeroBottomWave` in `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  - Bottom wave used an all-gold fill rather than Takhlees's signature logo-theme color palette (Green, Gold, Red).
+* **Changes Applied:**
+  - Updated `BlogHeroBottomWave` gradients (`blog-logo-wave-back`, `blog-logo-wave-mid`, `blog-logo-wave-front`, `blog-logo-wave-rim`) to Takhlees's official logo-theme colors (`#052B23` / `#146736` Emerald → `#C5A36A` Gold → `#C2242B` Red) while retaining the taller 3-layer full-bottom geometry.
+* **Technical Rationale:** Ties the bottom wave transition directly to Takhlees's official brand identity in both light and dark modes.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog` (`1440×900` initial & expanded light/dark) confirmed the logo-theme waves render cleanly with zero bottom gap.
+
+---
+
+### Entry #133 — Takhlees Business Journal 5-Article Editorial Listing Redesign
+* **Date & Time:** 2026-11-30 22:16 (IST)
+* **Scope:** `BlogArchiveClient` & `BlogPageClient` (`/ae/blog` Article Listing)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+* **Problem Description:**
+  - The previous listing rendered a generic 6-card uniform grid rather than a curated 5-article editorial business journal composition.
+* **Changes Applied:**
+  - Rebuilt `BlogArchiveClient` with `EDITORIAL_PAGE_SIZE = 5` and `selectEditorialSlots` into a 3-column desktop composition: 2 vertically stacked articles on the left, 1 dominant `FEATURED REPORT` article in the centre (with `Read Full Guide →` CTA, author, date, reading time), and 2 vertically stacked articles on the right, separated by thin champagne-gold dividers.
+  - Added responsive Tablet (featured spanning top + 2-column supporting below) and Mobile (single-column feed with featured first) layouts.
+  - Updated pagination to centered `Previous | 1..N | Next` controls with a 5-page dynamic window (`getVisiblePageWindow`), active emerald pill styling, and automatic reset to page 1 on search/category change.
+  - Aligned `#blog-archive` background (`bg-[#F7F5F0] dark:bg-[#080909]`) and container width (`max-w-[1320px]`) in `BlogPageClient`.
+* **Technical Rationale:** Delivers an authentic UAE business journal layout using 100% real `BlogArticle` data and routes, keeping images prominent and unobstructed in both light and dark themes.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` confirmed `DESKTOP_ARTICLES_PAGE1: 5`, `DESKTOP_ARTICLES_PAGE2: 3`, `brokenImgs: []`, `overflowX: False`, `TABLET_OVERFLOW_X: False`, and `MOBILE_OVERFLOW_X: False`.
+
+---
+
+### Entry #134 — Compact Proportions for Business Journal Editorial Listing
+* **Date & Time:** 2026-11-30 22:21 (IST)
+* **Scope:** `BlogArchiveClient` & `BlogPageClient`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+* **Problem Description:**
+  - The 5-article editorial section and pagination exceeded a single desktop viewport height and felt oversized.
+* **Changes Applied:**
+  - Narrowed container to `max-w-[1160px]` with `py-8 sm:py-10` in `BlogPageClient`.
+  - Scaled down filter bar, side article images (`aspect-[16/8.8]`), side headlines (`15px`/`15.5px`), centre featured image (`aspect-[16/9]`), featured headline (`20px–24px`), excerpt (`line-clamp-2`, `13px`), CTA/pagination buttons (`h-8`), and vertical spacing (`space-y-5`, `gap-4`).
+* **Technical Rationale:** Fits the complete 5-article editorial composition, filter bar, and centered pagination comfortably inside a `1440×900` desktop viewport.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` (`1440×900`) confirmed the entire section and pagination fit cleanly in one viewport.
+
+---
+
+### Entry #135 — Add Business Journal Publication Masthead Above Category Navigation
+* **Date & Time:** 2026-11-30 22:29 (IST)
+* **Scope:** `BusinessJournalMasthead` in `BlogArchiveClient`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+* **Problem Description:**
+  - The Business Journal article listing lacked the 3-part publication masthead above the category navigation.
+* **Changes Applied:**
+  - Added `BusinessJournalMasthead` directly above the category navigation bar:
+    - **Left**: `THE TAKHLEES BUSINESS PUBLICATION` + italic serif `Insights for Doing Business in the UAE`.
+    - **Center**: Official Takhlees logo (`ThemeImage` with `takhlees-logo-dark.png` / `takhlees-logo-white.png`), flanked `Business Journal` serif title (`Business` emerald + `Journal` champagne-gold italic), and `UAE BUSINESS INSIGHTS · REGULATIONS · LICENSING · COMPLIANCE` subtitle.
+    - **Right**: `ISSUE NO. 24` / `JUN 2026` with a subtle champagne-gold Dubai skyline silhouette behind the block.
+* **Technical Rationale:** Completes the editorial publication identity above the approved 5-article listing without modifying any existing cards, filters, or pagination.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` (`1440×900` light & dark, and `390×844` mobile) confirmed `brokenImgs: []`, `overflowX: False`, `MOBILE_OVERFLOW_X: False`, and clean responsive masthead alignment.
+
+---
+
+### Entry #136 — Remove `ISSUE NO. 24` and `JUN 2026` from Business Journal Masthead
+* **Date & Time:** 2026-11-30 22:37 (IST)
+* **Scope:** `BusinessJournalMasthead` in `BlogArchiveClient`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+* **Problem Description:**
+  - User requested removing `ISSUE NO. 24` and `JUN 2026` from the right block of the Business Journal masthead.
+* **Changes Applied:**
+  - Removed `ISSUE NO. 24` and `JUN 2026` text from `BusinessJournalMasthead`, retaining the subtle Dubai skyline silhouette on the right to keep the 3-column masthead balanced.
+* **Technical Rationale:** Keeps the masthead clean without hardcoded issue/month labels.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+
+---
+
+### Entry #137 — Adaptive Editorial Layouts for 1–4 Article States in Business Journal
+* **Date & Time:** 2026-11-30 22:45 (IST)
+* **Scope:** `BlogArchiveClient` (`HorizontalFeatureArticle`, `SideEditorialArticle`, `FeaturedEditorialArticle`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+* **Problem Description:**
+  - Filtering by category or viewing Page 2 with 1–4 articles left empty side columns in the 3-column desktop grid.
+* **Changes Applied:**
+  - Added `HorizontalFeatureArticle` for 1-article states (full-width `1.15fr / 1fr` image-and-copy editorial split).
+  - Added a balanced 2-column editorial spread (`1.2fr / 1fr` with champagne-gold divider) for 2-article states (`isPrimary={false}` category pill on the second article).
+  - Added `showExcerpt` support on `SideEditorialArticle` when a side column holds only 1 article (3–4 article states), keeping both sides visually balanced with the centre feature.
+* **Technical Rationale:** Ensures every filtered or paginated view (1, 2, 3, 4, or 5 articles) feels intentionally composed with zero empty columns.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` (`CCTV Permit` 1 article, `Business Setup` 2 articles, and Page 2 3 articles) confirmed balanced layouts with zero empty columns.
+
+---
+
+### Entry #138 — Single-Viewport Fit (`749px`), Matched Side/Centre Heights & Equal 2-Card Layout
+* **Date & Time:** 2026-11-30 22:51 (IST)
+* **Scope:** `BlogArchiveClient` & `BlogPageClient`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+* **Problem Description:**
+  1. The Business Journal masthead + 5-article section was taller than a standard laptop viewport, requiring scrolling to see both the title and pagination.
+  2. The 2 stacked side-column articles were taller than the centre featured article, leaving empty space below the centre column.
+  3. The 2-article filtered layout (`md:grid-cols-[1.2fr_1fr]`) rendered the two cards at unequal sizes.
+* **Changes Applied:**
+  - Compacted `BlogPageClient` padding (`py-5 sm:py-6`), `BusinessJournalMasthead` (`pb-2.5`, title `text-[26px] sm:text-[32px] lg:text-[36px]`), filter bar (`py-2`), and pagination (`pt-3.5`).
+  - Set `lg:items-stretch` on the 3-column grid, compact side image height (`lg:h-[114px]`), and `lg:flex-1` on `FeaturedEditorialArticle` image so 2 stacked side articles match the exact height of the centre featured article.
+  - Changed the 2-article layout from `md:grid-cols-[1.2fr_1fr]` to `md:grid-cols-2 md:items-stretch` so both cards are equal in width and height.
+* **Technical Rationale:** Ensures the entire Business Journal section (masthead, filters, all 5 articles, and pagination) fits comfortably in a single `1440×820` viewport (`ARCHIVE_HEIGHT_PX: 749`).
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` (`1440×820`) confirmed `ARCHIVE_HEIGHT_PX: 749`, matched column heights, and equal-sized 2-card layout.
+
+---
+
+### Entry #139 — Business Journal Top & Bottom Logo-Theme Waves + Right-Aligned Editorial Tagline
+* **Date & Time:** 2026-12-01 09:20 (IST)
+* **Scope:** `BlogPageClient` & `BusinessJournalMasthead` in `BlogArchiveClient`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+* **Problem Description:**
+  - User requested top and bottom waves framing the Business Journal section, and moving `Insights for Doing Business in the UAE` to the right masthead block in place of the building silhouette.
+* **Changes Applied:**
+  - Added `JournalSectionWave` (`position="top"` and `position="bottom"`) in `BlogPageClient` using Takhlees's logo-theme gradient (`#052B23` / `#146736` Emerald → `#C5A36A` Gold → `#C2242B` Red).
+  - Removed the right-side Dubai skyline SVG from `BusinessJournalMasthead` and moved `Insights for Doing Business in the UAE` to the right masthead block (`md:items-end md:text-right`).
+* **Technical Rationale:** Frames the Business Journal section cleanly between top and bottom Takhlees brand waves while balancing the left and right masthead copy.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog#blog-archive` (`1440×860`) confirmed top & bottom waves, balanced masthead, and single-viewport fit.
+
+
+---
+
+### Entry #140 — Cross-Page Seamless Header/Section Transitions & Leadership Top Wave Polish
+* **Date & Time:** 2026-12-01 09:42 (IST)
+* **Scope:** `BlogPageClient`, `AboutHero`, `BranchHero`, `ImpactSection`, and `LeadershipInsightsSection` (`/ae`, `/ae/about`, `/ae/branches`, `/ae/blog`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+  - `frontend-takhlees/src/components/sections/about/hero/about-hero.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-hero.tsx`
+  - `frontend-takhlees/src/components/sections/impact/impact-section.tsx`
+  - `frontend-takhlees/src/components/sections/leadership/leadership-insights-section.tsx`
+* **Problem Description:**
+  1. `JournalSectionWave position="top"` used `rotate-180`, reversing the horizontal gradient relative to `BlogHeroBottomWave` and appearing as a separate wave above Business Journal.
+  2. `AboutHero` (`#FCFBF8`/`#F7F5EF`) and `BranchHero` (`#FAF9F5`) had slight color differences from `UAELayout` (`#F7F5F0` light / `#080909` dark), creating a visible background seam below the header.
+  3. `ImpactSection` had a `h-px` top divider line that appeared as a faint horizontal line beneath the Home Hero bottom wave.
+  4. `LeadershipInsightsSection` (`Voices That Drive Takhlees`) lacked a top wave transition, and its upper-left deep emerald corner piece had a top transparency mask (`transparent 0%` → `#000 52%`) that pushed its visible edge down.
+* **Changes Applied:**
+  - **`BlogPageClient`**: Rebuilt `JournalSectionWave position="top"` as a direct continuation of `BlogHeroBottomWave` (`#052B23` → `#073D30` → `#146736` → `#8A1A20`) carved from below by `#F7F5F0` / `#080909` with a gold-emerald-crimson rim, fusing both waves into one seamless ribbon.
+  - **`AboutHero` & `BranchHero`**: Aligned top gradients and top-edge fade overlays to `UAELayout`'s `#F7F5F0` (light) and `#080909` (dark) background tokens.
+  - **`ImpactSection`**: Removed the `h-px` top border seam so the Home Hero wave blends cleanly into `#impact`.
+  - **`LeadershipInsightsSection`**: Added a sculpted logo-theme top wave (`#052B23` → `#146736` → `#8A1A20` with gold rim) and anchored the upper-left deep emerald corner piece directly to `-left-6 -top-2 z-10` without top fade-out.
+* **Technical Rationale:** Eliminates visible horizontal/color seams across all four pages while unifying wave transitions with Takhlees's official logo-theme design language.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification (`1440×900` light & dark) across `/ae/blog`, `/ae/about`, `/ae/branches`, and `/ae` confirmed seamless wave merging, zero header/hero seams, zero bottom hero line, and anchored top-left corner geometry in `#leadership`.
+
+
+---
+
+### Entry #140 — Cross-Page Seamless Header/Section Transitions & Leadership Top Wave Polish
+* **Date & Time:** 2026-12-01 09:42 (IST)
+* **Scope:** `BlogPageClient`, `AboutHero`, `BranchHero`, `ImpactSection`, and `LeadershipInsightsSection` (`/ae`, `/ae/about`, `/ae/branches`, `/ae/blog`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+  - `frontend-takhlees/src/components/sections/about/hero/about-hero.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-hero.tsx`
+  - `frontend-takhlees/src/components/sections/impact/impact-section.tsx`
+  - `frontend-takhlees/src/components/sections/leadership/leadership-insights-section.tsx`
+* **Problem Description:**
+  1. `JournalSectionWave position="top"` used `rotate-180`, reversing the horizontal gradient relative to `BlogHeroBottomWave` and appearing as a separate wave above Business Journal.
+  2. `AboutHero` (`#FCFBF8`/`#F7F5EF`) and `BranchHero` (`#FAF9F5`) had slight color differences from `UAELayout` (`#F7F5F0` light / `#080909` dark), creating a visible background seam below the header.
+  3. `ImpactSection` had a `h-px` top divider line that appeared as a faint horizontal line beneath the Home Hero bottom wave.
+  4. `LeadershipInsightsSection` (`Voices That Drive Takhlees`) lacked a top wave transition, and its upper-left deep emerald corner piece had a top transparency mask (`transparent 0%` → `#000 52%`) that pushed its visible edge down.
+* **Changes Applied:**
+  - **`BlogPageClient`**: Rebuilt `JournalSectionWave position="top"` as a direct continuation of `BlogHeroBottomWave` (`#052B23` → `#073D30` → `#146736` → `#8A1A20`) carved from below by `#F7F5F0` / `#080909` with a gold-emerald-crimson rim, fusing both waves into one seamless ribbon.
+  - **`AboutHero` & `BranchHero`**: Aligned top gradients and top-edge fade overlays to `UAELayout`'s `#F7F5F0` (light) and `#080909` (dark) background tokens.
+  - **`ImpactSection`**: Removed the `h-px` top border seam so the Home Hero wave blends cleanly into `#impact`.
+  - **`LeadershipInsightsSection`**: Added a sculpted logo-theme top wave (`#052B23` → `#146736` → `#8A1A20` with gold rim) and anchored the upper-left deep emerald corner piece directly to `-left-6 -top-2 z-10` without top fade-out.
+* **Technical Rationale:** Eliminates visible horizontal/color seams across all four pages while unifying wave transitions with Takhlees's official logo-theme design language.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification (`1440×900` light & dark) across `/ae/blog`, `/ae/about`, `/ae/branches`, and `/ae` confirmed seamless wave merging, zero header/hero seams, zero bottom hero line, and anchored top-left corner geometry in `#leadership`.
+
+
+---
+
+### Entry #141 — Blog Detail Page Section 01: SEO-First Article Introduction, Quick Overview & Sticky TOC
+* **Date & Time:** 2026-12-01 10:56 (IST)
+* **Scope:** `BlogArticleDetailPage` (`/ae/blog/[slug]`) — Section 01 below article hero/featured image
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/section-01-data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-introduction.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quick-overview.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - The Blog Detail Page lacked a structured, SEO-first editorial introduction, quick-reference regulatory panel, and Table of Contents immediately below the article header/featured image.
+* **Changes Applied:**
+  - Added reusable Server Components `ArticleIntroduction`, `ArticleQuickOverview`, and `ArticleTableOfContents` using Takhlees's warm ivory (`#F7F5F0` / `#080909`), deep forest-green (`#063D30` / `#146736`), and champagne-gold (`#C9A45C`) editorial design system.
+  - Populated structured Section 01 content for `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` covering UAE trade licence legal purpose, ADDED (Abu Dhabi) vs DET (Dubai) mainland and Free Zone differences, descriptive internal links (`/ae/services`, `/ae/branches`), the `"UAE Trade Licence at a Glance"` `<dl>` panel (with an official-authority verification note and zero invented fees/timelines), and the 7-section (+ 2 sub-section) Table of Contents.
+  - Configured a 2-column desktop layout with sticky TOC (`lg:sticky lg:top-28`) and an accessible single-column mobile flow, while preserving the existing hero/header, featured image, article body, and footer CTA.
+* **Technical Rationale:** Delivers immediate SEO answerability, semantic `H1`→`H2` hierarchy, 100% SSR crawlable content, and luxury business-journal typography without adding client-side bundle overhead.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` (`1440×900` light & dark, `390×844` mobile) confirmed `h1Count: 1`, `tocCount: 9`, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #142 — Widen Blog Detail Page Editorial Container (`1240px`) & Two-Column Proportions
+* **Date & Time:** 2026-12-01 11:25 (IST)
+* **Scope:** `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Modified:**
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - The header, featured image, and article body used a narrow `max-w-3xl` (`768px`) container, creating excessive left and right whitespace on desktop viewports.
+* **Changes Applied:**
+  - Unified the page outer container to `w-full max-w-[1240px] px-5 sm:px-6 lg:px-8`.
+  - Expanded the featured image to span the full `1240px` editorial container (`aspect-[16/9]`, `sizes="(max-width: 1280px) 100vw, 1240px"`) without cropping.
+  - Configured the desktop two-column grid to `lg:grid-cols-[minmax(0,820px)_272px] lg:justify-between lg:gap-10 xl:gap-12`, placing the entire main reading column (`ArticleIntroduction`, `ArticleQuickOverview`, article body, and `ArticleConsultationFooter`) in the `820px` column alongside the sticky `272px` TOC sidebar.
+* **Technical Rationale:** Eliminates excessive horizontal whitespace on desktop while keeping long-form reading line lengths comfortable (`820px`) and preserving full mobile (`20px` padding) and tablet responsiveness.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` confirmed `containerWidth: 1240`, `featuredImgWidth: 1176`, `mainColWidth: 820`, `tocWidth: 272`, `overflowX: False` (`1440×900` light & dark), `TABLET_OVERFLOW_X: False` (`1024×900`), and `MOBILE_OVERFLOW_X: False` (`390×844`).
+
+
+---
+
+### Entry #143 — Reusable Editorial Article Hero Section for Blog Detail Pages (`/ae/blog/[slug]`)
+* **Date & Time:** 2026-12-01 12:21 (IST)
+* **Scope:** `ArticleEditorialHero` & `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - The Blog Detail Page used a basic back-link, plain header, and rectangular featured image rather than an editorial two-column hero matching the Takhlees brand identity and architectural reference.
+* **Changes Applied:**
+  - Created reusable Server Component `ArticleEditorialHero` (`src/components/sections/blog/detail/article-editorial-hero.tsx`) positioned directly below the existing untouched floating navbar (`header.tsx` untouched).
+  - Left column: semantic `Breadcrumb` (`Home > Blog > {article.category}`), deep emerald category pill (`#063D30`), single `<h1>` editorial serif title, CMS `excerpt` description, and accessible metadata (Takhlees emblem + author, `publishedAt` `<time>`, reading time, and optional `updatedAt`).
+  - Right column: dynamic `article.image` inside an asymmetric architectural arch `clipPath` extending to the right edge, softly feathered into `#F7F5F0` / `#080909` with a subtle champagne-gold (`#C9A45C`) accent curve and a gentle curved lower transition; stacks cleanly below the copy on tablet/mobile.
+  - Added optional `updatedAt?: string` to `BlogArticle` in `types.ts` and integrated `ArticleEditorialHero` at the top of `BlogArticleDetailPage`.
+* **Technical Rationale:** Provides a luxury UAE editorial hero that dynamically adapts to every article's real CMS data across light/dark themes and all viewports without duplicating `H1` tags or touching the global navbar.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` (`1440×900` light & dark, `1024×900` tablet, `390×844` mobile) and `/ae/blog/cctv-permit-abu-dhabi-admcc-2026-guide` (`1440×900`) confirmed `h1Count: 1`, semantic breadcrumb, dynamic per-article photography, `overflowX: False`, `TABLET_OVERFLOW_X: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #144 — Blog Detail Page Section 02: Dynamic Executive Overview, Key Takeaway, Quick Facts & Scroll-Spy TOC
+* **Date & Time:** 2026-12-01 12:36 (IST)
+* **Scope:** `BlogArticleDetailPage` (`/ae/blog/[slug]`) — Section 02 below `ArticleEditorialHero`
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/content-parser.ts`
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-executive-overview.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-key-takeaway.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quick-facts.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Needed a reusable, fully data-driven Section 02 (`Executive Overview` + automatic `IN THIS GUIDE` TOC) for all blog detail pages that gracefully hides optional blocks (`KeyTakeaway`, `QuickFacts`, and `TOC`) when absent in CMS data.
+* **Changes Applied:**
+  - Added optional `overviewHeading`, `introduction`, `keyTakeaway`, `quickFacts`, and `sections` fields to `BlogArticle` in `types.ts` for full backward compatibility.
+  - Created `content-parser.ts` (`getNormalizedArticleSections`, `extractArticleHeadings`) to automatically extract unique, stable `H2`/`H3` anchor IDs from structured `sections` or markdown/HTML headings in `content`.
+  - Built reusable components `ArticleExecutiveOverview`, `ArticleKeyTakeaway` (soft emerald tint, hidden if empty), `ArticleQuickFacts` (4-column responsive grid, hidden if empty), and `ArticleTableOfContents` (`IntersectionObserver` scroll-spy, connected dot rail, emerald active state, desktop sticky `lg:sticky lg:top-28`, mobile collapsible `<details>`, and auto-hidden when 0 headings exist).
+  - Updated `BlogArticleDetailPage` to use the `max-w-[1120px]` editorial two-column layout (`740px` main + `260px` sticky TOC) and populated 3 test scenarios in `data.ts` (full overview + facts + nested H2/H3; medium overview + H2s without takeaway/facts; short article with no optional overview/headings).
+* **Technical Rationale:** Ensures every article renders only verified CMS data with zero empty boxes, zero duplicated intro text, single `H1`, and automatic scroll-synced navigation.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across all 3 scenarios (`1440×900` light & dark, `390×844` mobile) confirmed `h1Count: 1`, `ACTIVE_AFTER_CLICK: #mainland-vs-free-zone`, hidden takeaway/facts in Scenario 2, auto-hidden TOC in Scenario 3, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #145 — Blog Detail Page Section 03: Dynamic Main Article Content Renderer
+* **Date & Time:** 2026-12-01 12:57 (IST)
+* **Scope:** `ArticleContentRenderer` & reusable editorial blocks (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/content-parser.ts`
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-heading.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-paragraph.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-image.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-steps.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-list.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-notice.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quote.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-inline-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-content-renderer.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-executive-overview.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Needed a reusable, CMS-ready dynamic article renderer for Section 03 supporting headings, rich paragraphs, images, comparison tables, numbered steps, lists, notices, quotes, inline CTAs, and legacy HTML sanitization.
+* **Changes Applied:**
+  - Added discriminated union `ArticleContentBlock` and optional `blocks` field on `BlogArticle` in `types.ts`.
+  - Upgraded `content-parser.ts` with `sanitizeRichTextHtml`, `getNormalizedArticleBlocks`, and unified `extractArticleHeadings` supporting structured `blocks`, `sections`, markdown headings, and legacy rich-text HTML.
+  - Created 10 reusable Server Components (`ArticleContentRenderer`, `ArticleHeading`, `ArticleParagraph`, `ArticleImage`, `ArticleTable`, `ArticleSteps`, `ArticleList`, `ArticleNotice`, `ArticleQuote`, `ArticleInlineCTA`) styled to Takhlees's warm ivory, forest emerald, and champagne-gold system.
+  - Updated `ArticleExecutiveOverview` to render sanitized HTML paragraphs cleanly when falling back from legacy `content`.
+  - Wired `ArticleContentRenderer` into `BlogArticleDetailPage` in the `740px` reading column alongside the existing sticky `260px` TOC.
+* **Technical Rationale:** Decouples future Admin CMS / legacy rich-text parsing from presentation while keeping all article content 100% SSR crawlable, accessible, and responsive.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across Scenario 1 (`uae-trade-licence-2026-abu-dhabi-dubai-guide`), Scenario 4 (`uae-corporate-tax-vat-filing-compliance-2026` legacy HTML), and Scenario 5 (`doh-license-abu-dhabi-healthcare-professionals-2026` no-TOC) confirmed `h1Count: 1`, working TOC anchor scroll & active state (`#3-mainland-vs-free-zone-key-differences`), table/steps/quote rendering, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #146 — Blog Detail Page Section 04: Dynamic Conclusion, Consultation CTA & Author/Sharing
+* **Date & Time:** 2026-12-01 13:04 (IST)
+* **Scope:** `ArticleConclusion`, `ArticleConsultationCTA`, `ArticleAuthorAndShare` (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-conclusion.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-consultation-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Needed a minimal, conversion-focused Section 04 ending every dynamic blog article with an optional editorial conclusion + key takeaways, a forest-green consultation CTA banner, and an author + article-sharing row.
+* **Changes Applied:**
+  - Extended `BlogArticle` in `types.ts` with optional `conclusionHeading`, `conclusionContent`, `keyTakeaways`, `conclusionImage`, `conclusionImageAlt`, and `author` fields (`image`, `bio`, `profileUrl`, `type`).
+  - Built `ArticleConclusion` (hidden when `conclusionContent` is absent; optional `Key Takeaways` horizontal grid adapting to any item count; optional supporting image).
+  - Built `ArticleConsultationCTA` (deep forest-green `#063D30` banner with architectural right texture, champagne-gold accent line, configurable copy, and `Request a Free Proposal →` link to `/ae/contact`).
+  - Built `ArticleAuthorAndShare` (supports portrait, initials fallback for individual authors, or Takhlees emblem for editorial teams; LinkedIn & WhatsApp share links using canonical article URL; Copy Link button with `Copied!` clipboard feedback).
+  - Integrated Section 04 into `BlogArticleDetailPage` and removed the old temporary `ArticleConsultationFooter`.
+* **Technical Rationale:** Completes the 4-section editorial Blog Detail Page architecture cleanly without adding unrequested related-articles or newsletter clutter.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across Scenario 1 (`uae-trade-licence-2026-abu-dhabi-dubai-guide`), Scenario 2 (`cctv-permit-abu-dhabi-admcc-2026-guide`), and Scenario 3 (`doh-license-abu-dhabi-healthcare-professionals-2026`) confirmed conditional conclusion/takeaways/image rendering, initials fallback (`TA`), `Copied!` feedback, valid canonical LinkedIn/WhatsApp URLs, `overflowX: False` (`1440×900` light & dark), and `MOBILE_OVERFLOW_X: False` (`390×844`).
+
+
+---
+
+### Entry #145 — Blog Detail Page Section 03: Dynamic Main Article Content Renderer
+* **Date & Time:** 2026-12-01 12:57 (IST)
+* **Scope:** `ArticleContentRenderer` & reusable editorial blocks (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/content-parser.ts`
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-heading.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-paragraph.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-image.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-steps.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-list.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-notice.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quote.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-inline-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-content-renderer.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-executive-overview.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Needed a reusable, CMS-ready dynamic article renderer for Section 03 supporting headings, rich paragraphs, images, comparison tables, numbered steps, lists, notices, quotes, inline CTAs, and legacy HTML sanitization.
+* **Changes Applied:**
+  - Added discriminated union `ArticleContentBlock` and optional `blocks` field on `BlogArticle` in `types.ts`.
+  - Upgraded `content-parser.ts` with `sanitizeRichTextHtml`, `getNormalizedArticleBlocks`, and unified `extractArticleHeadings` supporting structured `blocks`, `sections`, markdown headings, and legacy rich-text HTML.
+  - Created 10 reusable Server Components (`ArticleContentRenderer`, `ArticleHeading`, `ArticleParagraph`, `ArticleImage`, `ArticleTable`, `ArticleSteps`, `ArticleList`, `ArticleNotice`, `ArticleQuote`, `ArticleInlineCTA`) styled to Takhlees's warm ivory, forest emerald, and champagne-gold system.
+  - Updated `ArticleExecutiveOverview` to render sanitized HTML paragraphs cleanly when falling back from legacy `content`.
+  - Wired `ArticleContentRenderer` into `BlogArticleDetailPage` in the `740px` reading column alongside the existing sticky `260px` TOC.
+* **Technical Rationale:** Decouples future Admin CMS / legacy rich-text parsing from presentation while keeping all article content 100% SSR crawlable, accessible, and responsive.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across Scenario 1 (`uae-trade-licence-2026-abu-dhabi-dubai-guide`), Scenario 4 (`uae-corporate-tax-vat-filing-compliance-2026` legacy HTML), and Scenario 5 (`doh-license-abu-dhabi-healthcare-professionals-2026` no-TOC) confirmed `h1Count: 1`, working TOC anchor scroll & active state (`#3-mainland-vs-free-zone-key-differences`), table/steps/quote rendering, `overflowX: False`, and `MOBILE_OVERFLOW_X: False`.
+
+
+---
+
+### Entry #146 — Blog Detail Page Section 04: Dynamic Conclusion, Consultation CTA & Author/Sharing
+* **Date & Time:** 2026-12-01 13:04 (IST)
+* **Scope:** `ArticleConclusion`, `ArticleConsultationCTA`, `ArticleAuthorAndShare` (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-conclusion.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-consultation-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Needed a minimal, conversion-focused Section 04 ending every dynamic blog article with an optional editorial conclusion + key takeaways, a forest-green consultation CTA banner, and an author + article-sharing row.
+* **Changes Applied:**
+  - Extended `BlogArticle` in `types.ts` with optional `conclusionHeading`, `conclusionContent`, `keyTakeaways`, `conclusionImage`, `conclusionImageAlt`, and `author` fields (`image`, `bio`, `profileUrl`, `type`).
+  - Built `ArticleConclusion` (hidden when `conclusionContent` is absent; optional `Key Takeaways` horizontal grid adapting to any item count; optional supporting image).
+  - Built `ArticleConsultationCTA` (deep forest-green `#063D30` banner with architectural right texture, champagne-gold accent line, configurable copy, and `Request a Free Proposal →` link to `/ae/contact`).
+  - Built `ArticleAuthorAndShare` (supports portrait, initials fallback for individual authors, or Takhlees emblem for editorial teams; LinkedIn & WhatsApp share links using canonical article URL; Copy Link button with `Copied!` clipboard feedback).
+  - Integrated Section 04 into `BlogArticleDetailPage` and removed the old temporary `ArticleConsultationFooter`.
+* **Technical Rationale:** Completes the 4-section editorial Blog Detail Page architecture cleanly without adding unrequested related-articles or newsletter clutter.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification across Scenario 1 (`uae-trade-licence-2026-abu-dhabi-dubai-guide`), Scenario 2 (`cctv-permit-abu-dhabi-admcc-2026-guide`), and Scenario 3 (`doh-license-abu-dhabi-healthcare-professionals-2026`) confirmed conditional conclusion/takeaways/image rendering, initials fallback (`TA`), `Copied!` feedback, valid canonical LinkedIn/WhatsApp URLs, `overflowX: False` (`1440×900` light & dark), and `MOBILE_OVERFLOW_X: False` (`390×844`).
+
+
+---
+
+### Entry #147 — Compact Section 04 Proportions for Single-Viewport Fit (`608px`)
+* **Date & Time:** 2026-12-01 13:41 (IST)
+* **Scope:** `ArticleConclusion`, `ArticleConsultationCTA`, `ArticleAuthorAndShare`, and `BlogArticleDetailPage`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-conclusion.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-consultation-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - Section 04 (Conclusion, Key Takeaways, Consultation CTA, and Author/Sharing) was taller than a single desktop viewport and required scrolling to view in full.
+* **Changes Applied:**
+  - Compacted vertical padding, gaps, and font scales across `ArticleConclusion` (`pt-6`, `240px` image column, `text-[22px] sm:text-[26px]`, tighter `Key Takeaways` box), `ArticleConsultationCTA` (`py-5 sm:py-6`, `text-xl sm:text-[24px]`, `px-5 py-2.5` button), `ArticleAuthorAndShare` (`pt-5`, `h-11 w-11` avatar, `py-1.5` share pills), and `page.tsx` (`mt-8 space-y-5 sm:space-y-6`).
+* **Technical Rationale:** Ensures the entire Section 04 block fits comfortably inside a single `1440×820` desktop viewport without scrolling.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` (`1440×820` light & dark) confirmed `section04Height: 607.78125`, `fitsIn820Viewport: True`, and `overflowX: False`.
+
+
+---
+
+### Entry #148 — Show Primary `H2` Section Titles Only in `IN THIS GUIDE` TOC
+* **Date & Time:** 2026-12-01 14:32 (IST)
+* **Scope:** `extractArticleHeadings` in `content-parser.ts`
+* **Files Modified:**
+  - `frontend-takhlees/src/features/blog/content-parser.ts`
+* **Problem Description:**
+  - Nested `H3` sub-headings (`Abu Dhabi — ADDED`, `Dubai — DET`) were appearing inside the `IN THIS GUIDE` Table of Contents, whereas the user requested only the primary section titles (`1.`–`5.`).
+* **Changes Applied:**
+  - Updated `extractArticleHeadings` to extract only `level === 2` headings for the Table of Contents while keeping `H3` headings rendered inside the main article body.
+* **Technical Rationale:** Keeps the `IN THIS GUIDE` navigation concise and scannable across all articles.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #149 — Apply Takhlees Iconic Liquid Glass Surfaces Across All Blog Detail Page Sections
+* **Date & Time:** 2026-12-01 14:40 (IST)
+* **Scope:** All Blog Detail Page components (`/ae/blog/[slug]`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-key-takeaway.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quick-facts.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-notice.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-quote.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-inline-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-image.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-conclusion.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-consultation-cta.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+* **Problem Description:**
+  - Blog detail page cards, panels, and interactive controls used flat opaque fills rather than Takhlees's signature translucent Liquid Glass bevels and specular highlights.
+* **Changes Applied:**
+  - Applied Takhlees's Liquid Glass surface tokens (`backdrop-blur-xl backdrop-saturate-150`, translucent warm-ivory/emerald/obsidian gradients, `ring-1 ring-inset ring-white/85 dark:ring-white/10`, optical top specular sheen, and subtle emerald shadows) across the Hero badge, TOC panel, Key Takeaway, Quick Facts, Comparison Table, Notice, Quote, Inline CTA, Image frames, Conclusion Takeaways, Consultation CTA banner, and Share controls.
+* **Technical Rationale:** Unifies the Blog Detail Page with the exact tactile Liquid Glass visual language used across Takhlees's flagship sections in both light and dark modes.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` (`1440×860` light & dark) confirmed all 4 sections render with Liquid Glass surfaces, clean contrast, and zero layout issues.
+
+
+---
+
+### Entry #150 — Fix `Trade Licence` Category Badge Visibility in Light Mode
+* **Date & Time:** 2026-12-01 14:44 (IST)
+* **Scope:** `ArticleEditorialHero` (`article-editorial-hero.tsx`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+* **Problem Description:**
+  - `bg-[#063D30]/92` used a non-standard Tailwind opacity modifier (`/92`), causing no background fill to be emitted in light mode and making the white `Trade Licence` badge text invisible against the warm ivory background.
+* **Changes Applied:**
+  - Replaced `bg-[#063D30]/92` and `dark:bg-[#0B4A38]/90` with `bg-[#063D30]` and `dark:bg-[#0B4A38]`, preserving the liquid-glass border, specular inner highlight, and drop shadow.
+* **Technical Rationale:** Ensures full WCAG AA contrast for the category badge across both light and dark modes.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #151 — Floating Right-Edge `IN THIS GUIDE` Liquid Glass Drawer (`Option A`)
+* **Date & Time:** 2026-12-01 14:59 (IST)
+* **Scope:** `ArticleTableOfContents` & `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - User requested a right-edge vertically centered `IN THIS GUIDE` trigger button that opens the TOC on click without reflowing or narrowing the article content when closed.
+* **Changes Applied:**
+  - Centered Section 02 & Section 03 inside a comfortable `max-w-[860px]` reading column so content width stays fixed (`zeroReflow: True`) whether the TOC is open or closed.
+  - Added `variant?: 'desktop' | 'mobile' | 'responsive'` to `ArticleTableOfContents` so desktop and mobile render cleanly without duplicate DOM controls.
+  - Built a vertical Liquid Glass trigger pill (`fixed top-1/2 right-0 -translate-y-1/2`) that opens a floating Liquid Glass `IN THIS GUIDE` drawer (`fixed top-1/2 right-5 -translate-y-1/2 w-[272px]`) with a close (`×`) button and `Escape` key support.
+* **Technical Rationale:** Maximizes reading comfort and eliminates layout jump on TOC toggle while keeping the Liquid Glass navigation one click away.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide` (`1440×860` light & dark) confirmed `badgeBg: rgb(6, 61, 48)`, `closedWidth: 860`, `openWidth: 860`, `zeroReflow: True`, and `drawerVisible: True`.
+
+
+---
+
+### Entry #152 — Scope `IN THIS GUIDE` Floating Trigger & Drawer to Section 03
+* **Date & Time:** 2026-12-01 15:15 (IST)
+* **Scope:** `ArticleTableOfContents` & `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - The right-edge `IN THIS GUIDE` Liquid Glass trigger button appeared in the Hero, Executive Overview, and Conclusion sections rather than only when Section 03 (`1. What Is a UAE Trade Licence?`) begins.
+* **Changes Applied:**
+  - Added `id="article-section-03"` to the Section 03 wrapper in `page.tsx`.
+  - Added a `targetSectionId = 'article-section-03'` viewport-tracking listener in `ArticleTableOfContents` so the right-edge trigger button and floating drawer appear only while reading Section 03 and automatically hide in the Hero, Section 02, and Section 04.
+* **Technical Rationale:** Keeps the Hero, Executive Overview, and Conclusion completely unobstructed while keeping `IN THIS GUIDE` one click away throughout the main article body.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification confirmed `heroTriggerCount: 0`, `s02TriggerCount: 0`, `s03TriggerCount: 1`, `drawerOpenInS03: True`, `s04TriggerCount: 0`, and `s04DrawerCount: 0`.
+
+
+---
+
+### Entry #153 — Shift Content Left & Render Sticky Right-Column `IN THIS GUIDE` When Opened
+* **Date & Time:** 2026-12-01 15:26 (IST)
+* **Scope:** `ArticleBodyWithToc`, `ArticleTableOfContents`, and `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Created / Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-body-with-toc.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-table-of-contents.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - On `1280px` desktop/laptop screens, the fixed floating `IN THIS GUIDE` drawer overlapped the right edge of the centered article content when opened.
+* **Changes Applied:**
+  - Created `ArticleBodyWithToc` (`article-body-with-toc.tsx`) wrapping Section 02 & Section 03 SSR content:
+    - **Closed (default)**: Content sits centered at `max-w-[860px]`; once Section 03 (`#article-section-03`) enters view, the vertical right-edge `IN THIS GUIDE` Liquid Glass trigger button appears.
+    - **Open (clicked)**: Layout switches to the `max-w-[1120px]` two-column grid (`740px` left reading column + `260px` right column), placing `ArticleTableOfContents` (`variant="inline"`) inside a `lg:sticky lg:top-28` `<aside>` so it scrolls smoothly alongside the reader with zero overlap on images or tables, plus a close (`×`) button and `Escape` key support.
+* **Technical Rationale:** Combines distraction-free centered reading by default with the exact non-overlapping sticky two-column TOC behavior when opened.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification at `1280×800` confirmed `leftWidth: 740`, `overflowX: False`, zero image/table overlap, and sticky scroll tracking (`1.` → `2.`).
+
+
+---
+
+### Entry #154 — Smooth Cubic-Bezier & `motion/react` Open/Close Animations for `IN THIS GUIDE`
+* **Date & Time:** 2026-12-01 15:30 (IST)
+* **Scope:** `ArticleBodyWithToc` (`article-body-with-toc.tsx`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-body-with-toc.tsx`
+* **Problem Description:**
+  - Opening and closing `IN THIS GUIDE` snapped abruptly between the centered `860px` column and the `740px + 260px` two-column layout.
+* **Changes Applied:**
+  - Replaced the instant grid swap with a smooth flex layout transitioning `margin-left`, `max-width`, and `width` over `300ms` using `cubic-bezier(0.22, 1, 0.36, 1)` (`motion-reduce:transition-none`).
+  - Added `motion/react` `AnimatePresence` + `m.div` / `m.button` entrance and exit animations (`opacity`, `x`, `scale`, respecting `useReducedMotion`) for both the right-edge trigger pill and the sticky Liquid Glass `IN THIS GUIDE` panel.
+* **Technical Rationale:** Delivers a fluid, luxury editorial transition when toggling `IN THIS GUIDE` while respecting reduced-motion preferences.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #155 — Eliminate Reflow Jitter with Constant `760px` Column Glide & Sticky Right Overlay Track
+* **Date & Time:** 2026-12-01 15:34 (IST)
+* **Scope:** `ArticleBodyWithToc` (`article-body-with-toc.tsx`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-body-with-toc.tsx`
+* **Problem Description:**
+  - Changing `max-width` (`860px` ↔ `740px`) and toggling `ml-auto` during the open/close transition caused per-frame text re-wrapping and an abrupt snap instead of a smooth glide.
+* **Changes Applied:**
+  - Fixed the main reading column width to `max-w-[760px]` in both closed and open states, smoothly transitioning `margin-left` between `calc((100% - 760px) / 2)` (centered) and `0px` (left-aligned) over `500ms` (`cubic-bezier(0.22, 1, 0.36, 1)`).
+  - Positioned the sticky `260px` `<aside>` track at `lg:absolute lg:inset-y-0 lg:right-0` so its `sticky top-28` `m.div` slides and fades in (`duration: 0.42s`) without triggering text reflow.
+* **Technical Rationale:** Ensures zero text re-wrapping, zero vertical jump, and silky-smooth 60fps open/close transitions.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #156 — Widen Blog Detail Container (`1220px`) & Reading Column (`1040px` ↔ `840px`)
+* **Date & Time:** 2026-12-01 15:40 (IST)
+* **Scope:** `ArticleBodyWithToc`, `ArticleEditorialHero`, and `BlogArticleDetailPage` (`/ae/blog/[slug]`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-body-with-toc.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+* **Problem Description:**
+  - The `760px` reading column inside `1120px` left overly wide empty margins on both sides on desktop viewports.
+* **Changes Applied:**
+  - Widened the unified Blog Detail Page container (`ArticleEditorialHero`, `ArticleBodyWithToc`, and Section 04) from `max-w-[1120px]` to `max-w-[1220px]`.
+  - Updated `ArticleBodyWithToc` so the reading column spans `max-w-[1040px]` centered when closed and glides smoothly (`duration-500 cubic-bezier(0.22, 1, 0.36, 1)`) to `max-w-[840px]` left-aligned alongside the `260px` sticky `IN THIS GUIDE` panel when opened.
+* **Technical Rationale:** Eliminates excessive side whitespace while keeping long-form reading proportions balanced and non-overlapping when the TOC is open.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #157 — Compact Inline `ArticleImage` Size (`max-w-[700px]`, `16/8.5`)
+* **Date & Time:** 2026-12-01 15:42 (IST)
+* **Scope:** `ArticleImage` (`article-image.tsx`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-image.tsx`
+* **Problem Description:**
+  - Inside the wider `1040px` reading column, `ArticleImage` rendered too tall and oversized (`1040 × 585px`).
+* **Changes Applied:**
+  - Constrained `ArticleImage` to `mx-auto w-full max-w-[700px]` with `aspect-[16/8.5]`, keeping the Liquid Glass frame and caption compact and proportional.
+* **Technical Rationale:** Prevents inline article images from dominating the viewport while keeping the wider editorial text and table layout intact.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #158 — Keep WhatsApp & Copy Link Only (Exact Article URL)
+* **Date & Time:** 2026-12-01 15:53 (IST)
+* **Scope:** `ArticleAuthorAndShare` (`article-author-share.tsx`)
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+* **Problem Description:**
+  - User requested removing the LinkedIn share button, keeping only WhatsApp and Copy Link, and ensuring Copy Link copies the exact clean blog detail page URL without section anchor hashes.
+* **Changes Applied:**
+  - Removed the LinkedIn share button and unused `Share2` import.
+  - Updated `exactArticleUrl` to `${window.location.origin}/ae/blog/${article.slug}` (with canonical SSR fallback) so both WhatsApp sharing and Copy Link always use the exact blog detail page URL without `#...` hashes.
+* **Technical Rationale:** Ensures shared and copied links always point cleanly to the exact article detail route.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+
+---
+
+### Entry #159 — Fix Hydration Mismatch, Align Hero Gold Arch, Scope Trigger & Blog Card/Link Behaviour
+* **Date & Time:** 2026-12-01 16:07 (IST)
+* **Scope:** `ArticleAuthorAndShare`, `ArticleEditorialHero`, `ArticleBodyWithToc`, `BlogPageClient`, `BlogEditorialHero`
+* **Files Modified:**
+  - `frontend-takhlees/src/components/sections/blog/detail/article-author-share.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-body-with-toc.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+* **Problem Description:**
+  1. Reading `window.location.origin` during client first render in `ArticleAuthorAndShare` caused a React hydration mismatch on `whatsAppHref`.
+  2. The champagne-gold arch curve in `ArticleEditorialHero` used a full-width coordinate space (`1440×600`) that did not match the `56%` right-side `clipPath` arch edge.
+  3. On shorter articles, the `IN THIS GUIDE` trigger stayed visible when scrolled into Section 04 Conclusion.
+  4. Clicking the `Blog` breadcrumb on a detail page navigated to the `/ae/blog` Hero instead of `#blog-archive`.
+  5. Clicking the stacked hero cards at the top of `/ae/blog` navigated to detail pages before reaching `Featured Insights`.
+* **Changes Applied:**
+  - Deferred `window.location.origin` resolution to `useEffect` in `ArticleAuthorAndShare` so SSR and initial hydration match 100%.
+  - Moved the champagne-gold SVG curve inside the `w-[56%]` arch container in `ArticleEditorialHero` using the exact Bezier coordinates (`M 56 0 C 34 24, 16 62, 4 100`) as `#article-hero-arch-clip`.
+  - Updated `ArticleBodyWithToc` to hide the `IN THIS GUIDE` trigger as soon as `#article-section-04` enters the viewport (`s04Top <= window.innerHeight * 0.72`).
+  - Updated the `Blog` breadcrumb link to `/ae/blog#blog-archive` and added `scroll-mt-24` to `#blog-archive`.
+  - Disabled link navigation on the stacked hero cards in `BlogEditorialHero` while `smoothProgress < 0.5`, enabling navigation once expanded into `Featured Insights`.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+  - Playwright verification confirmed zero hydration errors, aligned arch curve in light/dark, `conclusionTriggerCount: 0`, `breadcrumbHref: '/ae/blog#blog-archive'`, and `urlAfterHeroCardClick: 'http://localhost:3000/ae/blog'`.
+
+
+---
+
+### Entry #160 — Remove Duplicate Inline Consultation CTA at End of Section 03
+* **Date & Time:** 2026-12-01 16:31 (IST)
+* **Scope:** `UAE_BLOG_ARTICLES` (`src/features/blog/data.ts`)
+* **Files Modified:**
+  - `frontend-takhlees/src/features/blog/data.ts`
+* **Problem Description:**
+  - `uae-trade-licence-2026-abu-dhabi-dubai-guide` rendered an `inline-cta` (`Speak with an Advisor`) at the end of Section 03 right before the Section 04 forest-green `Request a Free Proposal` CTA banner, creating duplicate consultation CTAs.
+* **Changes Applied:**
+  - Removed the `inline-cta` block from `uae-trade-licence-2026-abu-dhabi-dubai-guide` in `data.ts` and verified no other dynamic blog articles contain `inline-cta` blocks, while preserving all contextual inline paragraph links (`/ae/services`, `/ae/branches`).
+* **Technical Rationale:** Ensures a clean conversion flow (`Main Article Content → Conclusion → One Premium Consultation CTA → Author & Sharing → Footer`).
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint`, and `npm run build` (42/42 static pages) passed with zero errors or warnings.
+
+---
+
+## Entry #161 — Blog Detail Page Luxury Backdrop, Atmospheric Canvas & Logo-Theme Waves
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `src/app/ae/blog/[slug]/page.tsx`
+- **Summary**:
+  - Upgraded `ArticleEditorialHero` with the Takhlees Gallery architectural backdrop (`/images/gallery/gallery-hero-bg-light.webp` & `/images/gallery/gallery-hero-bg-dark.webp`), a radial legibility scrim, and a sculpted Takhlees logo-theme bottom wave (`#052B23` → `#073D30` → `#146736` → `#8A1A20` with gold-emerald-crimson rim).
+  - Added ambient atmospheric depth (zero-blur emerald & champagne-gold radial glows + champagne-gold architectural margin curves) behind Sections 02–04 in `BlogArticleDetailPage`, plus a matching Takhlees logo-theme bottom wave transitioning seamlessly into the global Footer.
+- **Verification**:
+  - `npm run type-check`: Passed.
+  - `npm run lint`: Passed (no warnings or errors).
+  - `npm run build`: Passed (42/42 static pages generated).
+  - Playwright (`1440×860` light & dark on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide`): Verified `overflowX=False`, `consoleErrors=0`, and visual inspection of hero, atmospheric reading canvas, and bottom wave into Footer.
+
+---
+
+## Entry #161 — Blog Detail Page Luxury Backdrop, Atmospheric Canvas & Logo-Theme Waves
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `src/app/ae/blog/[slug]/page.tsx`
+- **Summary**:
+  - Upgraded `ArticleEditorialHero` with the Takhlees Gallery architectural backdrop (`/images/gallery/gallery-hero-bg-light.webp` & `/images/gallery/gallery-hero-bg-dark.webp`), a radial legibility scrim, and a sculpted Takhlees logo-theme bottom wave (`#052B23` → `#073D30` → `#146736` → `#8A1A20` with gold-emerald-crimson rim).
+  - Added ambient atmospheric depth (zero-blur emerald & champagne-gold radial glows + champagne-gold architectural margin curves) behind Sections 02–04 in `BlogArticleDetailPage`, plus a matching Takhlees logo-theme bottom wave transitioning seamlessly into the global Footer.
+- **Verification**:
+  - `npm run type-check`: Passed.
+  - `npm run lint`: Passed (no warnings or errors).
+  - `npm run build`: Passed (42/42 static pages generated).
+  - Playwright (`1440×860` light & dark on `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide`): Verified `overflowX=False`, `consoleErrors=0`, and visual inspection of hero, atmospheric reading canvas, and bottom wave into Footer.
+
+---
+
+## Entry #162 — Contact Page Signature Architectural Animated Hero (`/ae/contact`)
+- **Date**: 2026-12-01
+- **Files Created**:
+  - `src/components/sections/contact/contact-hero-blueprint.tsx`
+  - `src/components/sections/contact/contact-hero.tsx`
+  - `public/images/contact/uae-architectural-gateway.webp`
+- **Files Modified**:
+  - `src/app/ae/contact/page.tsx`
+- **Summary**:
+  - Built an editorial, architectural Contact Hero immediately beneath the untouched global navbar, pairing warm ivory `#F7F5F0` (and `#080909` dark mode) with an integrated contemporary UAE limestone-and-glass commercial building photograph.
+  - Added `ContactHeroBlueprint` with progressive SVG `pathLength` architectural contour lines, a left-to-right champagne-gold plaza route path, and an entrance location marker with a single entrance pulse.
+  - Implemented SplitText-inspired word-level headline reveal (`"Let’s make your next move in the UAE."` in `Playfair Display` with deep emerald italic `"next move"` and animated champagne-gold underline), smooth scroll CTA (`#contact`), desktop-only subtle pointer depth (`useMotionValue` + `useSpring`), full `useReducedMotion()` support, and the secondary bottom editorial strip (`UAE BUSINESS SETUP · CORPORATE SERVICES · PRO SUPPORT` / `01 / CONNECT`).
+  - Updated `/ae/contact` to render `<ContactHero />` above `<ContactSection />` (keeping a single `<h1>` on the page).
+- **Verification**:
+  - `npm run type-check`: Passed.
+  - `npm run lint`: Passed (no ESLint warnings or errors).
+  - `npm run build`: Passed (42/42 static pages generated; `/ae/contact` `4.88 kB`).
+  - Playwright (`/ae/contact`): Verified desktop (`1440×860` light & dark), tablet (`834×1024`), mobile (`390×844`), `prefers-reduced-motion: reduce`, CTA smooth-scroll (`0 → 750`), `h1Count=1`, `overflowX=False`, and `404+ responses: []`.
+
+---
+
+## Entry #163 — Contact Hero Compact Height & Typography Scale
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/contact/contact-hero.tsx`
+- **Summary**:
+  - Reduced the Contact Hero section height (`min-h-[520px] sm:min-h-[540px] lg:min-h-[580px]`), tightened vertical padding/margins, and scaled the headline (`text-[2rem] sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem]`) so the hero is more compact and the Contact Form section peeks naturally below on desktop and mobile.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Playwright confirmed `heroHeight=580px` (desktop `1440×860`), `heroHeight=681px` (mobile `390×844`), and `overflowX=False`.
+
+---
+
+## Entry #164 — Contact Page Section 02 Editorial Index (`02 / ENQUIRE`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/contact/contact-section.tsx`
+  - `src/app/ae/contact/page.tsx`
+- **Summary**:
+  - Added an optional `eyebrowLabel` prop (defaulting to `'GET IN TOUCH'`) to `ContactSection` so the Home Page (`/ae`) remains completely unchanged.
+  - Passed `eyebrowLabel="02 / ENQUIRE"` on `/ae/contact` to continue the editorial sequence from Section 01 (`01 / CONNECT`) → Section 02 (`02 / ENQUIRE`).
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright confirmed `02 / ENQUIRE` renders on `/ae/contact` and `GET IN TOUCH` remains unchanged on `/ae`.
+
+---
+
+## Entry #165 — Seamless Testimonials → Leadership Insights Horizon Merge (`/ae`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/leadership/leadership-insights-section.tsx`
+- **Summary**:
+  - Replaced the flat-topped dark ribbon at `y=0` of `LeadershipInsightsSection` with a feathered, floating emerald-gold-crimson horizon wave (`linear-gradient(to bottom, transparent 0%, ...)` mask) and feathered the upper-left emerald organic shape so `#testimonials` and `#leadership` merge seamlessly on `#F8F7F2` / `#050807` with zero hard horizontal cut.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright screenshots on `/ae` verified the seamless transition in both light and dark modes.
+
+---
+
+## Entry #166 — Remove Upper-Left Emerald Corner Piece in Leadership Insights (`/ae`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/leadership/leadership-insights-section.tsx`
+- **Summary**:
+  - Removed the `lead-top-left-wave` corner SVG from `LeadershipInsightsSection` so the `#testimonials` → `#leadership` transition flows cleanly across the full width with zero left-corner cutout.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright screenshot on `/ae` verified the clean full-width transition.
+
+---
+
+## Entry #167 — Remove Horizontal Divider & Golden Line Between Testimonials and Leadership Insights (`/ae`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/testimonials/testimonials-section.tsx`
+  - `src/components/sections/leadership/leadership-insights-section.tsx`
+- **Summary**:
+  - Added a seamless bottom dissolve (`bg-gradient-to-b from-transparent via-[#F8F7F2]/78 to-[#F8F7F2]` / dark `#050807`) over the bottom of `TestimonialsSection`'s Dubai skyline wave, matching `ConsultationPartnersSection`.
+  - Removed the separate horizontal top wave and golden stroke from `LeadershipInsightsSection`, unifying both sections on `#F8F7F2` / `#050807` with a gentle radial emerald top mist so there is no visible seam or horizontal divider line.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright screenshots on `/ae` verified the seamless merge in both light and dark modes.
+
+---
+
+## Entry #168 — Pixel-Exact Color Unification Across Testimonials → Leadership Boundary (`/ae`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/testimonials/testimonials-section.tsx`
+  - `src/components/sections/leadership/leadership-insights-section.tsx`
+- **Summary**:
+  - Moved `TestimonialsSection`'s bottom dissolve overlay outside its masked image wrapper so the solid `#F8F7F2` / `#050807` fade sits cleanly over both the skyline image and the full-section emerald radial gradient.
+  - Removed the separate top radial mist from `LeadershipInsightsSection` so both sides of the boundary render the exact same `#F8F7F2` (`248, 247, 242`) / `#050807` (`5, 8, 7`) pixel values with zero color step.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright + PIL RGB sampling verified identical edge pixels above and below `seam_y=360` (`(248, 247, 242)` in light mode, `(5, 8, 7)` in dark mode).
+
+---
+
+## Entry #169 — Seamless Navbar → Hero Color Blend on Branch Detail Page (`/ae/branches/[slug]`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/sections/branches/branch-detail-hero.tsx`
+- **Summary**:
+  - Updated `#branch-detail-hero` background to start from `UAELayout`'s `#F7F5F0` (light) / `#080909` (dark) tokens instead of `#FAF9F5` / `#050B08`.
+  - Added a smooth multi-stop top-edge blend overlay (`z-[2]`, `h-40 md:h-48`) above both the architectural backdrop and the top edge of the arched branch photo frame, plus feathered the top of the left architectural contour line, eliminating the visible two-tone band beneath the navbar.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright + PIL RGB sampling on `/ae/branches/mbz-12` verified unified navbar/hero edge colors in both light and dark modes.
+
+---
+
+## Entry #170 — DriftWall Always-Visible Service Showcase Cards (Option 1, `/ae`)
+- **Date**: 2026-12-01
+- **Files Modified**:
+  - `src/components/ui/drift-wall.tsx`
+- **Summary**:
+  - Replaced placeholder `DEFAULT_ITEMS` titles with Takhlees's 12 real UAE corporate & PRO services (`Company Formation UAE`, `DOH Medical Licensing`, `Corporate PRO Support`, `VAT & Corporate Tax`, `Business Setup`, `PRO Clearing`, `Trade Licence`, `MOFA Attestation`, `ADMCC & Civil Defence`, `Family & Golden Visa`, `ICV & ISO Certified`, `Ejari & Tawtheeq`).
+  - Replaced the hover-only dark box with an always-visible **Emerald–Gold Architectural Scrim Overlay** (`#031F12` → `#063A21` → transparent), tonal gradient accent bars (`emerald` / `gold` / `crimson`), champagne-gold category eyebrows on the wide center showcase column, and hover border/scale illumination without tile click navigation.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed (42/42 static pages generated).
+  - Playwright verified desktop (`1440×860` light & dark) and mobile (`390×844`) with `overflowX=False`, `tileLinks=0`, and `consoleErrors=0`.
+
+---
+
+## Entry #171 — Prioritize CEO (Mr. Sadique Manalaya) First in Leadership Insights (`/ae`)
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `src/components/sections/leadership/leadership-data.ts`
+  - `src/components/sections/leadership/leadership-insights-section.tsx`
+- **Summary**:
+  - Reordered `LEADERSHIP_PROFILES` so **Mr. Sadique Manalaya — Chief Executive Officer (CEO)** renders first (`[0]`) across desktop, tablet, and mobile layouts, with **Mr. Ramshad Ashraf — Managing Director (MD)** second (`[1]`).
+  - Positioned the CEO portrait and quote card in the primary left & higher-elevated slot on desktop (`h-[500px]`, `mt-0`, softly feathered right edge behind the quote panel) while stepping the MD portrait (`h-[440px]`) and quote card (`mt-14`) into the secondary right slot.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+  - Playwright screenshots on `/ae` verified the updated CEO-first visual hierarchy in light, dark, and mobile viewports.
+
+---
+
+## Entry #172 — Low-End Device Performance & Image-Readiness Pass: Gallery, Blog & Contact
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `src/components/sections/contact/contact-hero-blueprint.tsx`
+  - `src/components/sections/contact/contact-hero.tsx`
+  - `src/components/sections/contact/contact-section.tsx`
+  - `src/components/sections/blog/blog-archive-client.tsx`
+  - `src/components/sections/blog/blog-showcase-section.tsx`
+  - `src/components/sections/blog/detail/article-image.tsx`
+  - `src/components/sections/blog/detail/article-conclusion.tsx`
+  - `src/components/sections/blog/detail/article-author-share.tsx`
+  - `src/components/sections/blog/detail/article-consultation-cta.tsx`
+  - `src/components/sections/blog/detail/article-key-takeaway.tsx`
+  - `src/components/sections/blog/detail/article-body-with-toc.tsx`
+  - `src/app/ae/blog/[slug]/page.tsx`
+  - `src/components/sections/gallery/gallery-image-item.tsx`
+  - `src/components/sections/gallery/gallery-lightbox.tsx`
+  - `src/components/sections/gallery/gallery-exhibition-section.tsx`
+- **Summary**:
+  - **Contact (`/ae/contact`)**: Migrated `ContactHero` and `ContactHeroBlueprint` from full `motion` to `LazyMotion` `m` (trimming `/ae/contact` First Load JS from `208 kB` to `204 kB`), skipped mounting desktop architectural contour SVG paths inside the mobile hero frame (`includeDesktopContours={false}`), added `fetchPriority="high"` + `decoding="async"` + `[contain:layout_style]`, and capped `ContactSection` country listbox blur on mobile (`backdrop-blur-sm md:backdrop-blur-xl`).
+  - **Blog (`/ae/blog` & `/ae/blog/[slug]`)**: Eliminated all remaining `loading="lazy"` attributes across blog detail components (`article-image.tsx`, `article-conclusion.tsx`, `article-author-share.tsx`, `article-consultation-cta.tsx`), wired `useWarmImages` in `BlogArchiveClient` for next-page cover pre-decoding at device DPR, added `[contain:layout_style]` containment, and capped heavy `backdrop-blur-xl` on mobile (`backdrop-blur-sm md:backdrop-blur-xl`, trimming `/ae/blog` & `/ae/blog/[slug]` First Load JS to `170 kB`).
+  - **Gallery (`/ae/gallery`)**: Replaced conditional `'lazy'` loading in `GalleryImageItem` with eager + `decoding="async"` + `[contain:layout_style]`, wired `useWarmImages` in `GalleryExhibitionSection` for next pagination pages and adjacent prev/next lightbox frames, and swapped full-screen `backdrop-blur-2xl` in `GalleryLightbox` on mobile to high-opacity scrim + `backdrop-blur-sm md:backdrop-blur-2xl` (trimming `/ae/gallery` First Load JS from `184 kB` to `182 kB`).
+- **Verification**:
+  - Clean audit (`'lazy'|"lazy"|decoding="sync"|content-visibility` and full `motion` imports): `CLEAN_AUDIT`, `NO_FULL_MOTION_IMPORTS`.
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed (`42/42` static/SSG pages).
+  - 4x-CPU-throttled Playwright Mobile (`390×844`) audit across `/ae/gallery`, `/ae/blog`, `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide`, and `/ae/contact` confirmed `overflowX=False`, `brokenImgs=[]`, `consoleErrors=0`, and working Gallery lightbox.

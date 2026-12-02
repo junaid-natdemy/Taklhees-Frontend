@@ -15,6 +15,8 @@ import {
 export interface DriftWallItem {
   image: string;
   title?: string;
+  category?: string;
+  tone?: 'emerald' | 'gold' | 'crimson';
   href?: string;
   featured?: boolean;
 }
@@ -54,59 +56,90 @@ interface ColumnMeta {
 }
 
 const DEFAULT_ITEMS: DriftWallItem[] = [
-  // Column 1 (Left): Dubai Skyline, Strategic Advisory, Corporate Typing & Partner Relations
+  // Column 1 (Left — compact 125px cards): Core Licensing & PRO Services
   {
-    image: '/images/driftwall/skyline-sunset.webp',
-    title: 'Dubai Business Hub',
-  },
-  {
-    image: '/images/driftwall/team-consultation.webp',
-    title: 'Executive Advisory & Strategy',
+    image: '/images/driftwall/business-handshake.webp',
+    title: 'Business Setup',
+    category: 'MAINLAND & FZ',
+    tone: 'emerald',
   },
   {
     image: '/images/driftwall/document-signing.webp',
-    title: 'Corporate PRO & Typing Clearing',
-  },
-  {
-    image: '/images/driftwall/meeting-partners.webp',
-    title: 'Government Relations & Licensing',
-  },
-  // Column 2 (Center Hero): Modern Towers, TAKHLEES Training Center, Highway & Infrastructure
-  {
-    image: '/images/driftwall/corporate-towers.webp',
-    title: 'Corporate Headquarters UAE',
-  },
-  {
-    image: '/images/driftwall/classroom-training.webp',
-    title: 'TAKHLEES Executive Training Center',
-    featured: true,
-  },
-  {
-    image: '/images/driftwall/dubai-highway-night.webp',
-    title: 'Dubai Financial District',
-  },
-  {
-    image: '/images/driftwall/construction-crane.webp',
-    title: 'UAE Infrastructure & Development',
-  },
-  // Column 3 (Right): Partnership Handshake, Industrial Freezone, Sheikh Zayed Rd & Certifications
-  {
-    image: '/images/driftwall/business-handshake.webp',
-    title: 'Business Setup Partnership',
-  },
-  {
-    image: '/images/driftwall/construction-crane.webp',
-    title: 'Industrial & Freezone Licensing',
-  },
-  {
-    image: '/images/driftwall/skyline-sunset.webp',
-    title: 'Sheikh Zayed Road Business Center',
+    title: 'PRO Clearing',
+    category: 'GOVERNMENT',
+    tone: 'gold',
   },
   {
     image: '/images/driftwall/team-consultation.webp',
-    title: 'ICV & ISO Certification Experts',
+    title: 'Trade Licence',
+    category: 'DED & ADDED',
+    tone: 'emerald',
+  },
+  {
+    image: '/images/driftwall/meeting-partners.webp',
+    title: 'MOFA Attestation',
+    category: 'LEGALISATION',
+    tone: 'crimson',
+  },
+  // Column 2 (Center Hero — wide 245px showcase cards): Flagship Takhlees Offerings
+  {
+    image: '/images/driftwall/corporate-towers.webp',
+    title: 'Company Formation UAE',
+    category: 'MAINLAND & FREE ZONE',
+    tone: 'emerald',
+    featured: true,
+  },
+  {
+    image: '/images/driftwall/classroom-training.webp',
+    title: 'DOH Medical Licensing',
+    category: 'HEALTHCARE & CLINICS',
+    tone: 'gold',
+    featured: true,
+  },
+  {
+    image: '/images/driftwall/skyline-sunset.webp',
+    title: 'Corporate PRO Support',
+    category: 'TASHEEL & TAWJEEH',
+    tone: 'emerald',
+  },
+  {
+    image: '/images/driftwall/dubai-highway-night.webp',
+    title: 'VAT & Corporate Tax',
+    category: 'FTA COMPLIANCE',
+    tone: 'gold',
+  },
+  // Column 3 (Right — compact 125px cards): Visas, Permits & Certifications
+  {
+    image: '/images/driftwall/construction-crane.webp',
+    title: 'ADMCC & Civil Defence',
+    category: 'PERMITS',
+    tone: 'crimson',
+  },
+  {
+    image: '/images/driftwall/team-consultation.webp',
+    title: 'Family & Golden Visa',
+    category: 'RESIDENCY',
+    tone: 'emerald',
+  },
+  {
+    image: '/images/driftwall/corporate-towers.webp',
+    title: 'ICV & ISO Certified',
+    category: 'ADVISORY',
+    tone: 'gold',
+  },
+  {
+    image: '/images/driftwall/document-signing.webp',
+    title: 'Ejari & Tawtheeq',
+    category: 'LEASING',
+    tone: 'emerald',
   },
 ];
+
+const TONE_BAR_CLASS: Record<'emerald' | 'gold' | 'crimson', string> = {
+  emerald: 'from-[#34D399] to-[#E5C158]/80',
+  gold: 'from-[#F5DDA0] to-[#C99726]/85',
+  crimson: 'from-[#F87171] to-[#E5C158]/80',
+};
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
 
@@ -374,7 +407,10 @@ export function DriftWall({
 
   const renderTile = (item: DriftWallItem, id: string, colIndex: number, isPrimaryCopy: boolean) => {
     const colH = columnHeights?.[colIndex] ?? tileHeight;
+    const colW = columnWidths?.[colIndex] ?? tileWidth;
+    const isWideCol = colW >= 200;
     const isFeatured = item.featured;
+    const toneBar = TONE_BAR_CLASS[item.tone ?? 'gold'];
 
     return (
       <div
@@ -398,11 +434,11 @@ export function DriftWall({
           className={cx(
             'pointer-events-none absolute inset-0 block overflow-hidden',
             isFeatured
-              ? 'border-2 border-white/60 dark:border-white/20 shadow-[0_14px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.6)]'
-              : 'border border-white/50 dark:border-white/10 shadow-[0_8px_22px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)]',
+              ? 'border-2 border-[#E5C158]/45 dark:border-[#E5C158]/35 shadow-[0_14px_32px_rgba(4,42,23,0.18)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.65)]'
+              : 'border border-white/55 dark:border-white/15 shadow-[0_8px_22px_rgba(4,42,23,0.12)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.5)]',
             'opacity-[var(--dw-dim)] [backface-visibility:hidden]',
             !useCssDrift &&
-              'transition-[transform,opacity,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:opacity-100 group-[.is-active]/tile:[transform:translateZ(var(--dw-lift))] group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(0,0,0,0.3)] dark:group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(0,0,0,0.8)]'
+              'transition-[transform,opacity,box-shadow,border-color] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:opacity-100 group-[.is-active]/tile:border-[#E5C158]/75 group-[.is-active]/tile:[transform:translateZ(var(--dw-lift))] group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(4,42,23,0.38)] dark:group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(0,0,0,0.85)]'
           )}
         >
           <Image
@@ -414,22 +450,60 @@ export function DriftWall({
             sizes="(max-width: 768px) 180px, 240px"
             draggable={false}
             className={cx(
-              'block h-full w-full select-none object-cover',
+              'block h-full w-full select-none object-cover transition-transform duration-500 ease-out group-[.is-active]/tile:scale-[1.04]',
               grayscale &&
-                '[filter:grayscale(var(--dw-gray))_saturate(1.05)] transition-[filter] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.15)]'
+                '[filter:grayscale(var(--dw-gray))_saturate(1.05)] transition-[filter,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.15)]'
             )}
           />
 
           {/* Glossy Bevel Reflection Highlight */}
           <span
-            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-70"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60"
             aria-hidden="true"
           />
 
-          {/* Refined Label Tag on Hover */}
+          {/* Option 1: Emerald-Gold Architectural Scrim Overlay (always legible, zero boxes) */}
+          <span
+            aria-hidden="true"
+            className={cx(
+              'pointer-events-none absolute inset-x-0 bottom-0',
+              isWideCol
+                ? 'h-[64%] bg-gradient-to-t from-[#031F12]/[0.94] via-[#063A21]/[0.72] to-transparent'
+                : 'h-[72%] bg-gradient-to-t from-[#031F12]/[0.95] via-[#063A21]/[0.76] to-transparent'
+            )}
+          />
+
+          {/* Always-Visible Service Title Overlay */}
           {item.title && (
-            <span className="absolute bottom-2 left-2 right-2 text-[10px] font-bold text-white truncate bg-neutral-900/90 px-2.5 py-1 rounded-md opacity-0 group-[.is-active]/tile:opacity-100 transition-opacity">
-              {item.title}
+            <span
+              className={cx(
+                'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end',
+                isWideCol ? 'px-3.5 pb-3' : 'px-2.5 pb-2'
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cx(
+                  'mb-1 h-[2px] rounded-full bg-gradient-to-r transition-all duration-300',
+                  toneBar,
+                  isWideCol ? 'w-5 group-[.is-active]/tile:w-8' : 'w-3.5 group-[.is-active]/tile:w-6'
+                )}
+              />
+              {isWideCol && item.category && (
+                <span className="mb-0.5 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#F5DDA0]/95">
+                  {item.category}
+                </span>
+              )}
+              <span
+                className={cx(
+                  'block font-semibold text-[#FAF8F2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]',
+                  isWideCol
+                    ? 'text-[12.5px] font-bold leading-snug tracking-[-0.01em]'
+                    : 'text-[10px] leading-[1.2] tracking-[-0.005em]'
+                )}
+              >
+                {item.title}
+              </span>
             </span>
           )}
         </span>
@@ -452,7 +526,7 @@ export function DriftWall({
     >
       <div
         ref={planeRef}
-        className="absolute left-1/2 top-1/2 flex h-0 cursor-pointer flex-row items-start [transform-style:preserve-3d] [transform-origin:50%_50%] will-change-transform"
+        className="absolute left-1/2 top-1/2 flex h-0 cursor-default flex-row items-start [transform-style:preserve-3d] [transform-origin:50%_50%] will-change-transform"
         style={{
           transform: `translate(-50%, -50%) rotateX(${tilt}deg) rotateY(${turn}deg) rotateZ(${roll}deg) translateZ(${-depth}px)`,
         }}

@@ -29,7 +29,7 @@ export function BranchHero() {
     <section
       id="branch-hero"
       aria-labelledby="branch-hero-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] transition-colors duration-300 dark:bg-[#050B08]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F5F0_26%,#FAF9F5_100%)] transition-colors duration-300 dark:bg-[linear-gradient(180deg,#080909_0%,#080909_28%,#050B08_100%)]"
     >
       {/* ================= FULL-BLEED ARCHITECTURAL PHOTOGRAPHY ================= */}
       <m.div
@@ -85,8 +85,8 @@ export function BranchHero() {
         <div className="absolute inset-x-0 top-0 hidden h-[64%] bg-gradient-to-b from-[#050B08] via-[#061810]/85 to-transparent dark:block md:hidden" />
         <div className="absolute inset-0 hidden bg-[linear-gradient(108deg,#050B08_0%,rgba(5,11,8,0.90)_28%,rgba(6,22,15,0.48)_48%,rgba(5,11,8,0.12)_72%,transparent_100%)] dark:md:block" />
 
-        {/* Seamless Top Edge Blend With Page Background (No Visible Image Top Seam) */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FAF9F5] via-[#FAF9F5]/80 to-transparent dark:from-[#050B08] dark:via-[#050B08]/85 md:h-36" />
+        {/* Seamless Top Edge Blend With Page & Header Background (#F7F5F0 / #080909) */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F7F5F0] via-[#F7F5F0]/80 to-transparent dark:from-[#080909] dark:via-[#080909]/85 md:h-36" />
         <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF9F5]/35 to-transparent dark:h-16 dark:from-[#050B08]/75" />
       </m.div>
 

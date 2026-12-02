@@ -120,12 +120,6 @@ export function ImpactSection() {
       aria-labelledby="impact-section-heading"
       className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F6F1_18%,#F7F6F1_100%)] py-16 sm:py-20 lg:py-24 dark:bg-[linear-gradient(180deg,#080909_0%,#050807_18%,#050807_100%)] transition-colors duration-300"
     >
-      {/* Subtle Top Transition Seam Separating Hero & Impact */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent dark:via-white/[0.08]"
-      />
-
       {/* Code-Constructed Dotted Globe, Orbital Rings, Floating Particles & Dubai Skyline */}
       <ImpactGlobeBackdrop />
 

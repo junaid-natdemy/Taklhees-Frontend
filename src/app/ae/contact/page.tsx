@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ContactHero } from '@/components/sections/contact/contact-hero';
 import { ContactSection } from '@/components/sections/contact/contact-section';
 
 export const metadata: Metadata = {
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactSection asPageHeading />;
+  return (
+    <>
+      <ContactHero />
+      <ContactSection eyebrowLabel="02 / ENQUIRE" />
+    </>
+  );
 }

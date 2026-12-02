@@ -259,8 +259,10 @@ function OrganicGlassRim({
 
 export function ContactSection({
   asPageHeading = false,
+  eyebrowLabel = 'GET IN TOUCH',
 }: {
   asPageHeading?: boolean;
+  eyebrowLabel?: string;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -621,7 +623,7 @@ export function ContactSection({
                 className="h-px w-8 bg-gradient-to-r from-transparent to-[#C99726] dark:to-[#E0B13A]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#2B332E] dark:text-white/85">
-                GET IN TOUCH
+                {eyebrowLabel}
               </span>
               <span
                 aria-hidden="true"
@@ -1217,7 +1219,7 @@ export function ContactSection({
                               <ul
                                 role="listbox"
                                 aria-label="Select country"
-                                className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-black/10 bg-[#FAF8F3]/95 p-1 shadow-[0_14px_30px_rgba(6,42,23,0.16)] backdrop-blur-xl dark:border-white/15 dark:bg-[#0D1A13]/95 dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)]"
+                                className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-black/10 bg-[#FAF8F3]/95 p-1 shadow-[0_14px_30px_rgba(6,42,23,0.16)] backdrop-blur-sm md:backdrop-blur-xl dark:border-white/15 dark:bg-[#0D1A13]/95 dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)]"
                               >
                                 {COUNTRY_OPTIONS.map((opt) => {
                                   const isSelected =

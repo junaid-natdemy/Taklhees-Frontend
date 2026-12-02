@@ -28,9 +28,42 @@ export const UAE_BLOG_ARTICLES: BlogArticle[] = [
     image: '/images/corporate-towers.jpg',
     imageAlt: 'Commercial towers in Abu Dhabi requiring ADMCC CCTV permit compliance',
     author: {
-      name: 'Takhlees Regulatory Desk',
-      role: 'Compliance & Licensing Advisory',
+      name: 'Tariq Al Mansoori',
+      role: 'Senior Compliance Advisor',
+      type: 'person',
+      bio: 'Advises commercial establishments in Abu Dhabi on ADMCC surveillance standards and municipality clearances.',
     },
+    conclusionHeading: 'Final Takeaway: Abu Dhabi CCTV Permit',
+    conclusionContent:
+      'Obtaining an ADMCC CCTV permit is a mandatory compliance milestone for commercial premises in Abu Dhabi. Engaging an approved contractor early keeps your trade licence issuance and renewal on schedule.',
+    overviewHeading: 'At a Glance: Abu Dhabi CCTV Permit',
+    introduction: [
+      'Commercial premises across Abu Dhabi mainland and designated economic zones must obtain an ADMCC-certified surveillance clearance before opening to the public or completing annual trade licence renewals.',
+      'Below, we outline how ADMCC technical standards, contractor certification, and municipality inspection scheduling fit together so your approval proceeds without delays.',
+    ],
+    sections: [
+      {
+        heading: 'Who Needs an ADMCC CCTV Permit?',
+        level: 2,
+        paragraphs: [
+          'Commercial establishments operating across Abu Dhabi mainland and designated economic zones are required to maintain compliant surveillance systems certified by the Abu Dhabi Monitoring and Control Center (ADMCC).',
+        ],
+      },
+      {
+        heading: 'Approved Contractor & Technical Standards',
+        level: 2,
+        paragraphs: [
+          'Before applying for a new trade licence or completing an annual renewal, businesses must engage an ADMCC-registered security contractor to design camera coverage, retention capacity, and network specifications.',
+        ],
+      },
+      {
+        heading: 'Inspection & Final Clearance',
+        level: 2,
+        paragraphs: [
+          'Once installation is verified, Takhlees Business coordinates the technical submission, inspection scheduling, and final clearance certificate so your municipality approval proceeds without delays.',
+        ],
+      },
+    ],
   },
   {
     id: 'uae-trade-licence-2026-guide',
@@ -54,7 +87,168 @@ export const UAE_BLOG_ARTICLES: BlogArticle[] = [
     author: {
       name: 'Takhlees Corporate Setup Team',
       role: 'Business Formation Specialists',
+      type: 'organization',
+      bio: 'A team of UAE business setup specialists and regulatory researchers sharing practical guidance on company formation, licensing, and compliance across the Emirates.',
     },
+    conclusionHeading: 'Final Takeaway: UAE Trade Licence',
+    conclusionContent:
+      'Obtaining a UAE trade licence is a structured process when you align your business activities, jurisdiction, and tenancy documentation early. With the right guidance, you can establish and operate your business in the UAE with full regulatory compliance and long-term stability.',
+    keyTakeaways: [
+      'Choose the right jurisdiction (Mainland or Free Zone) for your market access.',
+      'Keep your constitutional and tenancy documents complete and verified.',
+      'Plan ahead for annual renewal and authority-specific clearances.',
+    ],
+    conclusionImage: '/images/services/pro-service.webp',
+    conclusionImageAlt: 'Takhlees corporate trade licence advisory and documentation review',
+    overviewHeading: 'At a Glance: UAE Trade Licence',
+    introduction: [
+      'A UAE trade licence is an official approval that allows you to legally operate a business in the Emirates. It defines your permitted business activities, legal structure, and the jurisdiction where you can operate—such as Abu Dhabi, Dubai, or a UAE free zone.',
+      'In this guide, we break down the types of trade licences, key differences between mainland and free zone setups, the application process in Abu Dhabi and Dubai, required documents, cost factors, and renewal obligations so you can make an informed decision.',
+    ],
+    keyTakeaway: {
+      body: 'Your trade licence is the foundation of a compliant and successful business in the UAE. Selecting the right licence category and jurisdiction early helps avoid costly amendments, licensing delays, and operational restrictions.',
+    },
+    quickFacts: [
+      {
+        label: 'Licence Types',
+        value: 'Commercial, Professional & Industrial',
+        icon: 'briefcase',
+      },
+      {
+        label: 'Jurisdictions',
+        value: 'Abu Dhabi, Dubai & Free Zones',
+        icon: 'map-pin',
+      },
+      {
+        label: 'Authorities',
+        value: 'ADDED, DET & Free Zone Authorities',
+        icon: 'building',
+      },
+      {
+        label: 'Renewal Cycle',
+        value: 'Annual, subject to issuing authority',
+        icon: 'clock',
+      },
+    ],
+    blocks: [
+      {
+        type: 'heading',
+        level: 2,
+        text: '1. What Is a UAE Trade Licence?',
+      },
+      {
+        type: 'paragraph',
+        text: 'A **UAE trade licence** is an official permit issued by an emirate economic department or free zone authority that authorises your business to operate legally. It defines your permitted commercial activities, legal structure, and jurisdiction.',
+      },
+      {
+        type: 'image',
+        src: '/images/consultation/uae-consultation.webp',
+        alt: 'Business setup specialists reviewing UAE trade licence requirements in Abu Dhabi',
+        caption: 'Strategic licence structuring aligns permitted activities, tenancy registration, and ministry approvals from day one.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '2. Types of Trade Licences in the UAE',
+      },
+      {
+        type: 'paragraph',
+        text: 'The UAE offers distinct trade licence categories based on the nature of your business activities:',
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            text: 'Commercial Licence — For trading, importing, exporting, and selling goods.',
+          },
+          {
+            text: 'Professional Licence — For consultancy, advisory, technical, and service-based firms.',
+          },
+          {
+            text: 'Industrial Licence — For manufacturing, assembly, packaging, and industrial production.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '3. Mainland vs Free Zone: Key Differences',
+      },
+      {
+        type: 'paragraph',
+        text: 'Both mainland and free zone licences are widely used across the UAE, depending on your target market and operational model.',
+      },
+      {
+        type: 'table',
+        headers: ['Feature', 'Mainland', 'Free Zone'],
+        rows: [
+          ['Business Scope', 'Operate directly across the UAE local market', 'Operate within the designated free zone & internationally'],
+          ['Issuing Authority', 'ADDED (Abu Dhabi) or DET (Dubai)', 'Respective Free Zone Authority'],
+          ['Office Requirement', 'Registered commercial lease (Tawtheeq / Ejari)', 'Flexi-desk, serviced office, or warehouse options'],
+          ['Best For', 'Businesses serving UAE onshore clients & tenders', 'Export-focused, regional HQ, and international firms'],
+        ],
+      },
+      {
+        type: 'notice',
+        variant: 'info',
+        title: 'Important',
+        body: 'The right jurisdiction depends on your business activity, target market, and long-term expansion plans. Certain regulated activities require external ministry clearances regardless of jurisdiction.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '4. How to Apply for a Trade Licence',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Abu Dhabi — ADDED',
+      },
+      {
+        type: 'paragraph',
+        text: 'On the Abu Dhabi mainland, applications are processed through the Abu Dhabi Department of Economic Development (ADDED) with Tawtheeq lease verification:',
+      },
+      {
+        type: 'steps',
+        orientation: 'horizontal',
+        items: [
+          { title: 'Choose Business Activity' },
+          { title: 'Reserve Trade Name' },
+          { title: 'Obtain Initial Approval' },
+          { title: 'Register Lease & MOA' },
+          { title: 'Receive Trade Licence' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Dubai — DET',
+      },
+      {
+        type: 'paragraph',
+        text: 'In Dubai, mainland licensing is administered by the Dubai Department of Economy and Tourism (DET) alongside Ejari tenancy registration. Explore our [UAE Business Setup & PRO Services](/ae/services) or visit our [Abu Dhabi & UAE branches](/ae/branches) for end-to-end assistance.',
+      },
+      {
+        type: 'quote',
+        text: 'Structuring your activity codes and tenancy compliance accurately at the initial approval stage prevents costly amendments during annual renewal.',
+        attribution: 'Takhlees Corporate Setup Team',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '5. Documents Required & Renewal',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          { text: 'Passport and Emirates ID copies of all shareholders and managers.' },
+          { text: 'Trade name reservation certificate and initial approval receipt.' },
+          { text: 'Notarised Memorandum of Association (MOA) or Local Service Agent agreement where applicable.' },
+          { text: 'Registered commercial tenancy contract (Tawtheeq in Abu Dhabi or Ejari in Dubai).' },
+        ],
+      },
+    ],
   },
   {
     id: 'doh-license-abu-dhabi-healthcare-2026',
@@ -112,9 +306,10 @@ export const UAE_BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Stay ahead of Federal Tax Authority deadlines with clean bookkeeping, qualifying free zone income rules, and timely VAT return reconciliations.',
     content: [
-      'Registered UAE businesses must maintain accurate VAT ledgers, tax invoices, and corporate tax computations aligned with Federal Tax Authority (FTA) regulations.',
-      'Even Qualifying Free Zone Persons must file annual corporate tax returns and demonstrate adequate substance to preserve preferential tax treatment.',
-      'Takhlees Business coordinates FTA portal filings, TRN updates, and documentation audits for SMEs and growing enterprises.',
+      '<h2>FTA Compliance Foundations</h2>',
+      '<p>Registered UAE businesses must maintain accurate <strong>VAT ledgers</strong>, tax invoices, and corporate tax computations aligned with <a href="/ae/services">Federal Tax Authority (FTA) advisory services</a>.</p>',
+      '<ul><li>Quarterly or monthly VAT return reconciliations</li><li>Annual corporate tax computation and filing</li><li>Substantiation records for Qualifying Free Zone Persons</li></ul>',
+      '<blockquote>Consistent bookkeeping throughout the financial year is the simplest safeguard against administrative penalties.</blockquote>',
     ],
     category: 'VAT & Tax',
     categoryIcon: 'building',

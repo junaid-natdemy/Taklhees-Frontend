@@ -1,12 +1,21 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import {
   getBlogArticleBySlug,
   getBlogArticles,
 } from '@/features/blog/data';
+import {
+  extractArticleHeadings,
+  getNormalizedArticleBlocks,
+} from '@/features/blog/content-parser';
+import { ArticleAuthorAndShare } from '@/components/sections/blog/detail/article-author-share';
+import { ArticleBodyWithToc } from '@/components/sections/blog/detail/article-body-with-toc';
+import { ArticleConclusion } from '@/components/sections/blog/detail/article-conclusion';
+import { ArticleConsultationCTA } from '@/components/sections/blog/detail/article-consultation-cta';
+import { ArticleContentRenderer } from '@/components/sections/blog/detail/article-content-renderer';
+import { ArticleEditorialHero } from '@/components/sections/blog/detail/article-editorial-hero';
+import { ArticleExecutiveOverview } from '@/components/sections/blog/detail/article-executive-overview';
+import { ArticleTableOfContents } from '@/components/sections/blog/detail/article-table-of-contents';
 
 export async function generateStaticParams() {
   const articles = await getBlogArticles();
@@ -48,74 +57,129 @@ export default async function BlogArticleDetailPage({
     notFound();
   }
 
+  const tocItems = extractArticleHeadings(article);
+  const blocks = getNormalizedArticleBlocks(article);
+  const hasToc = tocItems.length > 0;
+
   return (
-    <article className="bg-[#F8F7F2] py-14 transition-colors duration-300 dark:bg-[#050807] sm:py-20">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Link
-          href="/ae/blog"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#087A42] transition-colors hover:text-[#064E27] dark:text-[#6EE7A8] dark:hover:text-white"
+    <article className="relative bg-[#F7F5F0] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909]">
+      <ArticleEditorialHero article={article} />
+
+      {/* Atmospheric Editorial Canvas (Ambient Emerald & Champagne Glows + Subtle Margin Curves) */}
+      <div className="relative overflow-x-clip pb-10 sm:pb-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to All Articles</span>
-        </Link>
+          <div className="absolute -top-24 -left-36 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(20,103,54,0.065)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(0,168,90,0.09)_0%,transparent_70%)]" />
+          <div className="absolute top-[36%] -right-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(201,164,92,0.08)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(229,193,88,0.06)_0%,transparent_70%)]" />
+          <div className="absolute bottom-10 left-[12%] h-[460px] w-[680px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(20,103,54,0.05)_0%,rgba(201,164,92,0.05)_48%,transparent_75%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(0,168,90,0.07)_0%,transparent_72%)]" />
 
-        <header className="mt-6">
-          <span className="inline-block rounded-full bg-[#085A30] px-3.5 py-1 text-xs font-semibold text-white">
-            {article.category}
-          </span>
-          <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-[#171717] dark:text-white sm:text-4xl">
-            {article.title}
-          </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[#525954] dark:text-white/70">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-[#087A42] dark:text-[#2EB04B]" />
-              <time dateTime={article.publishedAt}>{article.formattedDate}</time>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#087A42] dark:text-[#2EB04B]" />
-              <span>{article.readingTimeMinutes} min read</span>
-            </span>
-            <span>By {article.author.name}</span>
-          </div>
-        </header>
-
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-black/10 dark:border-white/10">
-          <Image
-            src={article.image}
-            alt={article.imageAlt}
-            fill
-            priority
-            loading="eager"
-            decoding="async"
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-          />
-        </div>
-
-        <div className="mt-8 space-y-5 text-base leading-relaxed text-[#2A302C] dark:text-white/85">
-          <p className="text-lg font-medium text-[#171717] dark:text-white">
-            {article.excerpt}
-          </p>
-          {article.content.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
-
-        <footer className="mt-12 rounded-3xl border border-[#087A42]/20 bg-white/80 p-6 dark:border-white/12 dark:bg-[#0D1A13]/80">
-          <p className="font-serif text-lg font-bold text-[#171717] dark:text-white">
-            Need help with {article.category}?
-          </p>
-          <p className="mt-1 text-sm text-[#4E534F] dark:text-white/75">
-            Speak directly with our UAE corporate PRO &amp; licensing team in
-            Abu Dhabi.
-          </p>
-          <Link
-            href="/ae/contact"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#087A42] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#065E33]"
+          <svg
+            viewBox="0 0 1440 1200"
+            preserveAspectRatio="none"
+            fill="none"
+            className="absolute inset-0 h-full w-full opacity-40 dark:opacity-25"
           >
-            <span>Book a Consultation</span>
-          </Link>
-        </footer>
+            <defs>
+              <linearGradient id="article-canvas-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#146736" stopOpacity="0.14" />
+                <stop offset="50%" stopColor="#C9A45C" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#C9A45C" stopOpacity="0.06" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M -80 180 C 120 340, 80 620, -60 880"
+              stroke="url(#article-canvas-arc)"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M 1500 220 C 1320 420, 1360 760, 1520 1040"
+              stroke="url(#article-canvas-arc)"
+              strokeWidth="1.2"
+            />
+          </svg>
+        </div>
+
+        <div className="relative z-10">
+          {/* Section 02 & 03: Centered 1040px Closed -> Left 840px + Sticky 260px Right TOC When Opened */}
+          <ArticleBodyWithToc tocItems={tocItems}>
+            <ArticleExecutiveOverview article={article} />
+
+            {/* Mobile & Tablet Collapsible TOC (follows overview) */}
+            {hasToc && (
+              <div className="mt-8 lg:hidden">
+                <ArticleTableOfContents items={tocItems} variant="mobile" />
+              </div>
+            )}
+
+            {/* Section 03: Dynamic Main Article Content */}
+            {blocks.length > 0 && (
+              <div
+                id="article-section-03"
+                className="mt-10 border-t border-[#C9A45C]/30 pt-8 dark:border-[#C9A45C]/20"
+              >
+                <ArticleContentRenderer blocks={blocks} />
+              </div>
+            )}
+          </ArticleBodyWithToc>
+
+          {/* Section 04: Conclusion, Consultation CTA & Author/Sharing */}
+          <div
+            id="article-section-04"
+            className="mx-auto mt-8 w-full max-w-[1220px] space-y-5 px-5 sm:space-y-6 sm:px-6 lg:px-8"
+          >
+            <ArticleConclusion article={article} />
+            <ArticleConsultationCTA />
+            <ArticleAuthorAndShare article={article} />
+          </div>
+        </div>
+      </div>
+
+      {/* Takhlees Logo-Theme Bottom Wave Transition into Footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 -mb-[2px] w-full overflow-hidden leading-none"
+      >
+        <svg
+          viewBox="0 0 1440 48"
+          preserveAspectRatio="none"
+          fill="none"
+          className="block h-[28px] w-full sm:h-[36px]"
+        >
+          <defs>
+            <linearGradient id="article-footer-wave-back" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#146736" stopOpacity="0.18" />
+              <stop offset="50%" stopColor="#C5A36A" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#C2242B" stopOpacity="0.18" />
+            </linearGradient>
+            <linearGradient id="article-footer-wave-front" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#052B23" />
+              <stop offset="46%" stopColor="#073D30" />
+              <stop offset="78%" stopColor="#146736" />
+              <stop offset="100%" stopColor="#8A1A20" />
+            </linearGradient>
+            <linearGradient id="article-footer-wave-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2EB04B" stopOpacity="0.5" />
+              <stop offset="44%" stopColor="#F5DDA0" stopOpacity="0.9" />
+              <stop offset="76%" stopColor="#E5C158" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#E0313A" stopOpacity="0.75" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 16 C 320 2, 700 32, 1100 10 C 1280 2, 1380 12, 1440 18 L 1440 48 L 0 48 Z"
+            fill="url(#article-footer-wave-back)"
+          />
+          <path
+            d="M0 24 C 360 10, 740 36, 1140 18 C 1300 10, 1390 20, 1440 26 L 1440 48 L 0 48 Z"
+            fill="url(#article-footer-wave-front)"
+          />
+          <path
+            d="M0 24 C 360 10, 740 36, 1140 18 C 1300 10, 1390 20, 1440 26"
+            stroke="url(#article-footer-wave-rim)"
+            strokeWidth="1.4"
+          />
+        </svg>
       </div>
     </article>
   );

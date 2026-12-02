@@ -16,8 +16,13 @@ export function AboutHero() {
     <section
       id="about-hero"
       aria-labelledby="about-hero-heading"
-      className="relative overflow-hidden bg-[linear-gradient(155deg,#FCFBF8_0%,#F7F5EF_52%,#F1EEE5_100%)] transition-colors duration-300 dark:bg-[#050B08] dark:bg-none lg:min-h-[580px] lg:max-h-[680px]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F5F0_22%,#F7F5EF_58%,#F1EEE5_100%)] transition-colors duration-300 dark:bg-[linear-gradient(180deg,#080909_0%,#080909_24%,#050B08_65%,#050B08_100%)] lg:min-h-[580px] lg:max-h-[680px]"
     >
+      {/* Seamless Top-Edge Blend With Header / UAELayout Background (#F7F5F0 / #080909) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#F7F5F0] via-[#F7F5F0]/75 to-transparent dark:from-[#080909] dark:via-[#080909]/80 dark:to-transparent sm:h-36"
+      />
       {/* Hidden SVG ClipPaths */}
       <svg
         className="pointer-events-none absolute h-0 w-0 overflow-hidden"

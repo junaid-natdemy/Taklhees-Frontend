@@ -207,6 +207,12 @@ export function TestimonialsSection() {
         <div className="pointer-events-none absolute inset-x-0 top-10 bottom-8 bg-gradient-to-b from-transparent via-[#087A42]/[0.08] to-[#087A42]/[0.14] dark:via-[#16A05A]/[0.08] dark:to-[#16A05A]/[0.14]" />
       </div>
 
+      {/* Seamless Bottom Dissolve Into LeadershipInsightsSection (#F8F7F2 / #050807) — outside mask so bottom edge matches 100% */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 bg-gradient-to-b from-transparent via-[#F8F7F2]/85 to-[#F8F7F2] dark:via-[#050807]/85 dark:to-[#050807]"
+      />
+
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header */}

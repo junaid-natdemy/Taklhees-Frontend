@@ -32,7 +32,7 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
     <section
       id="branch-detail-hero"
       aria-labelledby="branch-detail-hero-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] transition-colors duration-300 dark:bg-[#050B08]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F5F0_22%,#FAF9F5_100%)] transition-colors duration-300 dark:bg-[linear-gradient(180deg,#080909_0%,#080909_24%,#050B08_100%)]"
     >
       {/* ================= LAYERED ARCHITECTURAL LUXURY BACKGROUND ================= */}
       <div
@@ -62,11 +62,17 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
           className="hidden object-cover object-left opacity-[0.92] dark:block"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_24%_42%,rgba(250,249,245,0.22)_0%,rgba(250,249,245,0.58)_62%,rgba(244,239,229,0.78)_100%)] dark:bg-[radial-gradient(ellipse_at_24%_42%,rgba(5,11,8,0.18)_0%,rgba(5,11,8,0.52)_64%,rgba(4,9,7,0.78)_100%)]" />
-        {/* Subtle Left Architectural Curve Accent */}
+        {/* Subtle Left Architectural Curve Accent (feathered at top edge) */}
         <svg
           viewBox="0 0 420 800"
           preserveAspectRatio="none"
           className="absolute inset-y-0 left-0 hidden h-full w-[320px] opacity-55 lg:block"
+          style={{
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 16%, #000 32%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 16%, #000 32%)',
+          }}
         >
           <path
             d="M 55 0 C 0 260, 0 540, 120 800"
@@ -221,6 +227,12 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
           />
         </svg>
       </m.div>
+
+      {/* Seamless Top-Edge Blend Above Both Background & Arch Frame (matches Header #F7F5F0 / #080909) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-40 bg-[linear-gradient(180deg,#F7F5F0_0%,rgba(247,245,240,0.92)_24%,rgba(247,245,240,0.55)_56%,transparent_100%)] dark:bg-[linear-gradient(180deg,#080909_0%,rgba(8,9,9,0.94)_28%,rgba(8,9,9,0.60)_60%,transparent_100%)] md:h-48"
+      />
 
       {/* ================= FOREGROUND EDITORIAL CONTENT ================= */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-12 pt-24 sm:px-8 md:min-h-[540px] md:px-10 md:pb-14 md:pt-28 lg:min-h-[600px] lg:px-[7%] lg:pb-16 lg:pt-30 xl:min-h-[630px]">

@@ -1,11 +1,23 @@
+import type { Metadata } from 'next';
+import {
+  GalleryExhibitionSection,
+  GalleryHero,
+} from '@/components/sections/gallery';
+
+export const metadata: Metadata = {
+  title: 'The Takhlees Gallery | Moments That Shape Our Story',
+  description:
+    'Explore the Takhlees Gallery: scroll through our story and browse our asymmetrical editorial photography exhibition featuring team, programmes, achievements, and client partnerships.',
+  alternates: {
+    canonical: 'https://takhleesbusiness.com/ae/gallery',
+  },
+};
+
 export default function GalleryPage() {
   return (
-    <div className="container mx-auto px-4 py-16 sm:px-6">
-      <div className="max-w-3xl mx-auto space-y-4 text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#00843D] dark:text-[#2EB04B]">Media</span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">Takhlees Gallery</h1>
-        <p className="text-neutral-600 dark:text-neutral-300">Highlights from our training facilities, corporate summits, and client ceremonies.</p>
-      </div>
-    </div>
+    <>
+      <GalleryHero />
+      <GalleryExhibitionSection />
+    </>
   );
 }

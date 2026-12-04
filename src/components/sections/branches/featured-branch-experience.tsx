@@ -15,21 +15,30 @@ import PolaroidLineCarousel, {
   type Slide,
 } from '@/components/ui/polaroid-line-carousel';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
-import { FEATURED_BRANCHES } from '@/features/branches/featured-branches';
+import type { FeaturedBranchItem } from '@/features/branches/branches-data';
 
-const CAROUSEL_SLIDES: Slide[] = FEATURED_BRANCHES.map((branch) => ({
-  id: branch.id,
-  image: branch.image,
-  title: branch.name,
-  caption: branch.locationLabel,
-  alt: branch.alt,
-  href: branch.href,
-  palette: branch.palette,
-  seed: branch.seed,
-}));
+interface FeaturedBranchExperienceProps {
+  featuredBranches: readonly FeaturedBranchItem[];
+}
 
-export function FeaturedBranchExperience() {
+export function FeaturedBranchExperience({
+  featuredBranches,
+}: FeaturedBranchExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
+  const slides: Slide[] = featuredBranches.map((branch) => ({
+    id: branch.id,
+    image: branch.image,
+    title: branch.name,
+    caption: branch.location_label,
+    alt: branch.alt,
+    href: (`/ae/branches/${branch.slug}`),
+    palette: branch.palette,
+    seed: branch.seed,
+  }));
+
+  if (featuredBranches.length === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -188,18 +197,19 @@ export function FeaturedBranchExperience() {
         className="relative z-10 mt-3 sm:mt-4"
       >
         <PolaroidLineCarousel
-          slides={CAROUSEL_SLIDES}
+          slides={slides}
           height={430}
           cardWidth={286}
           sag={40}
           swing={0.85}
           autoplay={0}
-          initialIndex={2}
+          initialIndex={Math.min(2, Math.max(0, featuredBranches.length - 1))}
           string="#C9A45C"
           ariaLabel="Featured Takhlees branches hanging Polaroid gallery"
           renderFooter={(activeIndex, _slide, controls) => {
             const activeBranch =
-              FEATURED_BRANCHES[activeIndex] ?? FEATURED_BRANCHES[0];
+              featuredBranches[activeIndex] ?? featuredBranches[0];
+            if (!activeBranch) return null;
 
             return (
               <div className="mx-auto mt-1 max-w-[980px] px-5 sm:px-8 md:px-10">
@@ -208,7 +218,7 @@ export function FeaturedBranchExperience() {
                   <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
                     <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#146736] dark:text-[#C9A45C]">
                       <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>{activeBranch.locationLabel}</span>
+                      <span>{activeBranch.location_label}</span>
                     </div>
                     <div className="mt-0.5 flex flex-col items-center gap-2 sm:items-start">
                       <h3 className="font-serif text-[22px] font-semibold leading-tight text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[24px]">
@@ -279,7 +289,7 @@ export function FeaturedBranchExperience() {
                       aria-label="Select featured branch"
                       className="flex items-center gap-2 px-1.5"
                     >
-                      {FEATURED_BRANCHES.map((branch, idx) => {
+                      {featuredBranches.map((branch, idx) => {
                         const isActive = idx === activeIndex;
                         return (
                           <button

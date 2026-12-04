@@ -1,11 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { getBlogArticles } from '@/features/blog/data';
-import { BRANCHES } from '@/features/branches/branches-data';
+import { getPublicBranches } from '@/lib/api/branches';
 
 const BASE_URL = 'https://takhleesbusiness.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getBlogArticles();
+  const [articles, { branches }] = await Promise.all([
+    getBlogArticles(),
+    getPublicBranches(),
+  ]);
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -65,11 +68,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const branchRoutes: MetadataRoute.Sitemap = BRANCHES.map((branch) => ({
+  const branchRoutes: MetadataRoute.Sitemap = branches.map((branch) => ({
     url: `${BASE_URL}/ae/branches/${branch.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
-    priority: branch.isFeatured ? 0.85 : 0.78,
+    priority: branch.is_featured ? 0.85 : 0.78,
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = articles.map((article) => ({

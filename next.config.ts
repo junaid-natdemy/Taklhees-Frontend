@@ -83,53 +83,83 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Ensure redirects from legacy root URLs to country versions
+  async rewrites() {
+    const djangoOrigin = (
+      process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000'
+    ).replace(/\/+$/, '');
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${djangoOrigin}/api/v1/:path*`,
+      },
+      {
+        source: '/media/:path*',
+        destination: `${djangoOrigin}/media/:path*`,
+      },
+    ];
+  },
+  // Ensure redirects from legacy root URLs to country versions (public host only)
   async redirects() {
+    const publicHostOnly = [
+      {
+        type: 'host' as const,
+        value: 'admin\\..*',
+      },
+    ];
     return [
       {
         source: '/courses',
         destination: '/in/courses',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/teachers',
         destination: '/in/teachers',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/admissions',
         destination: '/in/admissions',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/services',
         destination: '/ae/services',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/branches',
         destination: '/ae/branches',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/gallery',
         destination: '/ae/gallery',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/career',
         destination: '/ae/career',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/careers',
         destination: '/ae/career',
         permanent: true,
+        missing: publicHostOnly,
       },
       {
         source: '/blog',
         destination: '/ae/blog',
         permanent: true,
+        missing: publicHostOnly,
       },
     ];
   },

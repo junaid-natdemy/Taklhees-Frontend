@@ -16,11 +16,11 @@ import {
 } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
 import {
   DEFAULT_BRANCH_HERO_IMAGE,
-  DEFAULT_BRANCH_HERO_POSITION,
   getBranchServices,
   type BranchItem,
   type BranchServiceIconKey,
@@ -48,14 +48,17 @@ export function BranchInfoServicesSection({
 }: BranchInfoServicesSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const imageSrc =
-    branch.heroImage ?? branch.image ?? DEFAULT_BRANCH_HERO_IMAGE;
+    branch.hero_image_path || branch.image || DEFAULT_BRANCH_HERO_IMAGE;
   const imagePosition =
-    branch.heroImagePosition ?? DEFAULT_BRANCH_HERO_POSITION;
+    branch.image_framing?.info?.position ||
+    branch.hero_image_position ||
+    '50% 35%';
+  const imageScale = branch.image_framing?.info?.scale ?? 1;
 
   const locationText =
-    branch.address ?? `${branch.name}, ${siteConfig.contacts.ae.location}`;
-  const phoneText = branch.phone ?? siteConfig.contacts.ae.phone;
-  const emailText = branch.email ?? siteConfig.contacts.ae.email;
+    branch.address || `${branch.name}, ${siteConfig.contacts.ae.location}`;
+  const phoneText = branch.phone || siteConfig.contacts.ae.phone;
+  const emailText = branch.email || siteConfig.contacts.ae.email;
   const telHref = `tel:${phoneText.replace(/[^+\d]/g, '')}`;
   const services = getBranchServices(branch);
 
@@ -81,12 +84,12 @@ export function BranchInfoServicesSection({
       icon: Mail,
       href: `mailto:${emailText}`,
     },
-    ...(branch.workingHours
+    ...(branch.working_hours
       ? [
           {
             key: 'hours',
             label: 'Working Hours',
-            value: branch.workingHours,
+            value: branch.working_hours,
             icon: Clock,
             href: undefined as string | undefined,
           },
@@ -346,16 +349,14 @@ export function BranchInfoServicesSection({
                 style={{ clipPath: 'url(#branchInfoPhotoInnerClip)' }}
                 className="relative h-full w-full overflow-hidden bg-[#EAE2D0] dark:bg-[#091A12]"
               >
-                <Image
+                <FramedBranchImage
                   src={imageSrc}
                   alt={`Takhlees ${branch.name} Branch architectural exterior`}
-                  fill
                   priority
-                  loading="eager"
-                  decoding="async"
                   sizes="(max-width: 1024px) 90vw, 29vw"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.03] dark:brightness-[0.95] dark:contrast-[1.03]"
-                  style={{ objectPosition: imagePosition }}
+                  position={imagePosition}
+                  scale={imageScale}
+                  className="transition-transform duration-700 hover:scale-[1.03] dark:brightness-[0.95] dark:contrast-[1.03]"
                 />
 
                 {/* Liquid-Mirror Specular Reflection & Convex Glass Sheen */}
@@ -482,7 +483,7 @@ export function BranchInfoServicesSection({
                 />
               </div>
 
-              <h3 className="font-serif text-xl font-semibold tracking-tight text-[#0D2318] sm:text-[26px] sm:leading-tight dark:text-[#F6F1E5]">
+              <h3 className="break-words font-serif text-xl font-semibold tracking-tight text-[#0D2318] [overflow-wrap:anywhere] sm:text-[26px] sm:leading-tight dark:text-[#F6F1E5]">
                 {branch.name}{' '}
                 <span className="italic font-medium text-[#C29340] dark:text-[#E2B96E]">
                   Branch
@@ -507,7 +508,7 @@ export function BranchInfoServicesSection({
                         <dt className="text-xs font-medium text-[#5B685F] dark:text-[#9CB0A3]">
                           {row.label}
                         </dt>
-                        <dd className="mt-0.5 text-sm font-semibold leading-snug text-[#102419] dark:text-[#F4EFE4]">
+                        <dd className="mt-0.5 break-words text-sm font-semibold leading-snug text-[#102419] [overflow-wrap:anywhere] dark:text-[#F4EFE4]">
                           {row.href ? (
                             <a
                               href={row.href}

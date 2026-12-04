@@ -7,9 +7,9 @@ import { m, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import {
   DEFAULT_BRANCH_HERO_IMAGE,
-  DEFAULT_BRANCH_HERO_POSITION,
   getBranchHeroDescription,
   type BranchItem,
 } from '@/features/branches/branches-data';
@@ -20,12 +20,16 @@ interface BranchDetailHeroProps {
 
 export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
   const prefersReducedMotion = useReducedMotion();
-  const heroImage = branch.heroImage ?? branch.image ?? DEFAULT_BRANCH_HERO_IMAGE;
+  const hero_image_path =
+    branch.hero_image_path || branch.image || DEFAULT_BRANCH_HERO_IMAGE;
   const heroPosition =
-    branch.heroImagePosition ?? DEFAULT_BRANCH_HERO_POSITION;
+    branch.image_framing?.hero?.position ||
+    branch.hero_image_position ||
+    '50% 35%';
+  const heroScale = branch.image_framing?.hero?.scale ?? 1;
   const description = getBranchHeroDescription(branch);
-  const contactPhone = branch.phone ?? siteConfig.contacts.ae.phone;
-  const directionsUrl = branch.googleMapsUrl;
+  const contactPhone = branch.phone || siteConfig.contacts.ae.phone;
+  const directionsUrl = branch.google_maps_url || undefined;
   const isLongName = branch.name.length > 10;
 
   return (
@@ -84,23 +88,9 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
         </svg>
       </div>
 
-      {/* ================= SIGNATURE SVG CLIP PATHS ================= */}
+      {/* ================= SIGNATURE MOBILE CLIP PATH ================= */}
       <svg aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
         <defs>
-          {/* Outer Liquid-Glass Bezel Silhouette (Compact, Balanced Architectural Frame) */}
-          <clipPath
-            id="branchDetailHeroBezelClip"
-            clipPathUnits="objectBoundingBox"
-          >
-            <path d="M 0.922,0.092 L 1,0.092 L 1,0.752 C 0.788,0.762 0.566,0.844 0.362,0.896 C 0.340,0.902 0.334,0.886 0.345,0.854 C 0.432,0.448 0.642,0.162 0.922,0.092 Z" />
-          </clipPath>
-          {/* Inner Sculptural Photographic Aperture */}
-          <clipPath
-            id="branchDetailHeroDesktopClip"
-            clipPathUnits="objectBoundingBox"
-          >
-            <path d="M 0.93,0.10 L 1,0.10 L 1,0.74 C 0.79,0.75 0.57,0.83 0.37,0.88 C 0.35,0.885 0.345,0.87 0.355,0.845 C 0.44,0.45 0.65,0.17 0.93,0.10 Z" />
-          </clipPath>
           <clipPath
             id="branchDetailHeroMobileClip"
             clipPathUnits="objectBoundingBox"
@@ -110,122 +100,43 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
         </defs>
       </svg>
 
-      {/* ================= DESKTOP & TABLET LIQUID-GLASS IMAGE FRAME (md+) ================= */}
+      {/* ================= DESKTOP & TABLET ARCHITECTURAL ARCH WINDOW FRAME (md+) ================= */}
       <m.div
         aria-hidden="true"
-        initial={prefersReducedMotion ? false : { opacity: 0.99, scale: 1.006 }}
+        initial={prefersReducedMotion ? false : { opacity: 0.99, scale: 1.008 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={
           prefersReducedMotion
             ? { duration: 0 }
             : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
         }
-        className="pointer-events-none absolute inset-0 z-0 hidden select-none md:block"
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] select-none items-center justify-end pr-6 md:flex lg:w-[54%] lg:pr-[6%] xl:pr-[7%]"
       >
-        {/* Layer 1: Soft Warm Ambient Occlusion Shadow Beneath the Sculpted Glass Frame */}
-        <div
-          style={{ clipPath: 'url(#branchDetailHeroBezelClip)' }}
-          className="absolute inset-0 translate-y-1.5 bg-[#8C6D32]/14 blur-xl dark:bg-black/55"
-        />
+        <div className="relative aspect-[16/10] w-full max-w-[740px] translate-y-2">
+          {/* Ambient Gold & Emerald Occlusion Shadow */}
+          <div className="absolute -inset-2 rounded-tl-[36px] rounded-tr-[132px] rounded-br-[36px] rounded-bl-[92px] bg-[#8C6D32]/16 blur-2xl dark:bg-black/60" />
 
-        {/* Layer 2: Raised Translucent Champagne-Gold Liquid-Glass Bezel */}
-        <div
-          style={{ clipPath: 'url(#branchDetailHeroBezelClip)' }}
-          className="absolute inset-0 bg-gradient-to-tr from-[#C9A45C]/32 via-[#F8EFE0]/72 to-white/60 backdrop-blur-md backdrop-saturate-150 dark:from-[#C9A45C]/28 dark:via-[#2A2011]/65 dark:to-white/15"
-        />
-
-        {/* Layer 3: Clipped Replaceable Architectural Photograph (Crisp Interior, Border-Only Merge) */}
-        <div
-          style={{ clipPath: 'url(#branchDetailHeroDesktopClip)' }}
-          className="relative h-full w-full overflow-hidden bg-[#FAF9F5] dark:bg-[#050B08]"
-        >
-          <div className="absolute inset-y-0 right-0 w-[68%] lg:w-[66%]">
-            <Image
-              src={heroImage}
-              alt={`Architectural exterior view representing Takhlees ${branch.name} Branch`}
-              fill
-              priority
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 66vw, 68vw"
-              style={{ objectPosition: heroPosition }}
-              className="object-cover transition-[filter] duration-300 dark:brightness-[0.92] dark:contrast-[1.03]"
-            />
+          {/* Champagne-Gold Liquid-Glass Architectural Bezel */}
+          <div className="relative h-full w-full rounded-tl-[36px] rounded-tr-[132px] rounded-br-[36px] rounded-bl-[92px] border border-[#C9A45C]/65 bg-gradient-to-br from-white/85 via-[#FAF4E8]/70 to-[#C9A45C]/30 p-2.5 shadow-[0_26px_64px_-18px_rgba(11,59,40,0.22),inset_0_1.5px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl dark:border-[#C9A45C]/45 dark:from-white/[0.12] dark:via-[#1B170F]/75 dark:to-[#C9A45C]/20 dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
+            {/* Inner Photographic Window */}
+            <div className="relative h-full w-full overflow-hidden rounded-tl-[26px] rounded-tr-[120px] rounded-br-[26px] rounded-bl-[82px] bg-[#E9E4D8] dark:bg-[#0B2017]">
+              <FramedBranchImage
+                src={hero_image_path}
+                alt={`Architectural exterior view representing Takhlees ${branch.name} Branch`}
+                priority
+                sizes="(min-width: 1024px) 50vw, 55vw"
+                position={heroPosition}
+                scale={heroScale}
+                className="transition-[filter] duration-300 dark:brightness-[0.92] dark:contrast-[1.03]"
+              />
+              {/* Subtle Inner Glass Specular Rim */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(255,244,220,0.45)]"
+              />
+            </div>
           </div>
-          {/* Border-Only Soft Feather Ring (Melts Only the Perimeter Into Background Without Washing Over Visuals) */}
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full blur-[7px]"
-          >
-            <path
-              d="M 93,10 C 65,17 44,45 35.5,84.5 C 34.5,87 35,88.5 37,88 C 57,83 79,75 100,74"
-              fill="none"
-              className="stroke-[#FAF9F5] dark:stroke-[#050B08]"
-              strokeOpacity="0.82"
-              strokeWidth="12"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
         </div>
-
-        {/* Layer 4: Multi-Contour Champagne-Gold Liquid-Glass Edge */}
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          <defs>
-            <linearGradient
-              id="branchDetailRimGold"
-              x1="34%"
-              y1="90%"
-              x2="93%"
-              y2="10%"
-            >
-              <stop offset="0%" stopColor="#C9A45C" stopOpacity="0.88" />
-              <stop offset="44%" stopColor="#F4DFB0" stopOpacity="0.92" />
-              <stop offset="78%" stopColor="#D6B572" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#E6C98A" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="branchDetailGoldGlowEdge"
-              x1="34%"
-              y1="90%"
-              x2="65%"
-              y2="52%"
-            >
-              <stop offset="0%" stopColor="#D6B064" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#C9A45C" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {/* Outer Fine Champagne-Gold Bezel Contour */}
-          <path
-            d="M 92.2,9.2 C 64.2,16.2 43.2,44.8 34.5,85.4 C 33.4,88.6 34.0,90.2 36.2,89.6 C 56.6,84.4 78.8,76.2 100,75.2"
-            fill="none"
-            stroke="url(#branchDetailRimGold)"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-          />
-          {/* Subtle Warm Champagne-Gold Glass Reflection Near Lower-Left Curve */}
-          <path
-            d="M 60,30 C 48,46 39,65 34.5,85.4 C 33.4,88.6 34.0,90.2 36.2,89.6 C 48,86 60,82 72,79"
-            fill="none"
-            stroke="url(#branchDetailGoldGlowEdge)"
-            strokeWidth="1.8"
-            vectorEffect="non-scaling-stroke"
-          />
-          {/* Inner Delicate Specular Glass Contour */}
-          <path
-            d="M 93,10 C 65,17 44,45 35.5,84.5 C 34.5,87 35,88.5 37,88 C 57,83 79,75 100,74"
-            fill="none"
-            stroke="#FFF4DC"
-            strokeOpacity="0.42"
-            strokeWidth="0.95"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
       </m.div>
 
       {/* Seamless Top-Edge Blend Above Both Background & Arch Frame (matches Header #F7F5F0 / #080909) */}
@@ -270,8 +181,8 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
             }
             className="mt-6 flex items-center gap-3 md:mt-8"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.23em] text-[#087B4B] dark:text-[#2EB04B]">
-              TAKHLEES BRANCH
+            <span className="truncate text-[11px] font-semibold uppercase tracking-[0.23em] text-[#087B4B] dark:text-[#2EB04B]">
+              {branch.location_label || 'Takhlees Branch'}
             </span>
             <span
               aria-hidden="true"
@@ -290,7 +201,7 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
                 : { duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }
             }
             className={cn(
-              'mt-3 font-serif font-semibold leading-[1.03] tracking-[-0.02em] text-[#063D2B] dark:text-[#FAF9F5]',
+              'mt-3 break-words font-serif font-semibold leading-[1.03] tracking-[-0.02em] text-[#063D2B] [overflow-wrap:anywhere] dark:text-[#FAF9F5]',
               isLongName
                 ? 'text-[clamp(2.1rem,3.6vw,3.35rem)]'
                 : 'text-[clamp(2.4rem,4.3vw,3.9rem)]'
@@ -311,7 +222,7 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
                 ? { duration: 0 }
                 : { duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }
             }
-            className="mt-4 max-w-[370px] text-[14.5px] leading-[1.62] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15px]"
+            className="mt-4 max-w-[370px] break-words text-[14.5px] leading-[1.62] text-[#3F4441] [overflow-wrap:anywhere] dark:text-[#C9D1CA] sm:text-[15px]"
           >
             {description}
           </m.p>
@@ -388,17 +299,13 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
             style={{ clipPath: 'url(#branchDetailHeroMobileClip)' }}
             className="relative aspect-[16/11] w-full overflow-hidden bg-[#E9E4D8] shadow-[0_18px_36px_-14px_rgba(11,59,40,0.28)] dark:bg-[#0B2017]"
           >
-            <Image
-              src={heroImage}
+            <FramedBranchImage
+              src={hero_image_path}
               alt={`Architectural exterior view representing Takhlees ${branch.name} Branch`}
-              fill
               priority
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
               sizes="100vw"
-              style={{ objectPosition: heroPosition }}
-              className="object-cover"
+              position={heroPosition}
+              scale={heroScale}
             />
           </div>
           <svg

@@ -1,4 +1,4 @@
-import { apiClient } from '@/lib/api/client';
+import { siteConfig } from '@/config/site';
 import type { BlogArticle, PaginatedBlogResult } from './types';
 
 export const JOURNAL_PAGE_SIZE = 3;
@@ -476,16 +476,19 @@ export async function getBlogArticles(): Promise<BlogArticle[]> {
   }
 
   try {
-    const response = await apiClient<{ results?: BlogArticle[] } | BlogArticle[]>(
-      '/blog/articles/',
-      {
-        next: { revalidate: 300 },
-        signal:
-          typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
-            ? AbortSignal.timeout(1200)
-            : undefined,
-      } as RequestInit
-    );
+    const res = await fetch(`${siteConfig.apiBaseUrl}/blog/articles/`, {
+      next: { revalidate: 300 },
+      signal:
+        typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
+          ? AbortSignal.timeout(1200)
+          : undefined,
+    });
+    if (!res.ok) {
+      return UAE_BLOG_ARTICLES;
+    }
+    const response = (await res.json()) as
+      | { results?: BlogArticle[] }
+      | BlogArticle[];
 
     if (Array.isArray(response) && response.length > 0) {
       return response;

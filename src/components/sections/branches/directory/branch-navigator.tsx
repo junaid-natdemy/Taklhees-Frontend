@@ -7,9 +7,7 @@ import {
   ArrowRight,
   ArrowUp,
   Clock,
-  Mail,
   MapPin,
-  Phone,
   Plus,
 } from 'lucide-react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
@@ -24,8 +22,8 @@ import { BranchVisualPlate } from './branch-visual-plate';
 interface BranchNavigatorProps {
   branches: readonly BranchItem[];
   pageIndex: number;
-  selectedBranchId: string;
-  onSelectBranch: (id: string) => void;
+  selectedBranchId: string | number;
+  onSelectBranch: (id: string | number) => void;
   hasPrevPage: boolean;
   hasNextPage: boolean;
   nextCount: number;
@@ -164,7 +162,7 @@ export function BranchNavigator({
 
           {branches.map((branch, idx) => {
             const isActive = branch.id === selectedBranchId;
-            const seq = formatBranchSequence(branch.sequenceNumber);
+            const seq = formatBranchSequence(branch.sequence_number);
             const curveOffset =
               RAIL_CURVE_OFFSETS[idx % RAIL_CURVE_OFFSETS.length];
 
@@ -279,6 +277,12 @@ export function BranchNavigator({
                       <BranchVisualPlate
                         name={branch.name}
                         image={branch.image}
+                        objectPosition={
+                          branch.image_framing?.card?.position ||
+                          branch.hero_image_position ||
+                          '50% 35%'
+                        }
+                        objectScale={branch.image_framing?.card?.scale ?? 1}
                         isActive={isActive}
                         sizes="(max-width: 640px) 120px, 190px"
                         className="h-full w-full"
@@ -327,53 +331,15 @@ export function BranchNavigator({
                           )}
                           aria-hidden="true"
                         />
-                        <span>{branch.locationLabel}</span>
+                        <span className="truncate">{branch.location_label || 'Takhlees Branch'}</span>
                       </span>
-
-                      {branch.phone ? (
-                        <a
-                          href={`tel:${branch.phone.replace(/\s+/g, '')}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className={cn(
-                            'inline-flex items-center gap-1 text-[12px] font-medium underline-offset-2 hover:underline',
-                            isActive
-                              ? 'text-[#FAF9F5]'
-                              : 'text-[#0B3B28] dark:text-[#D2B475]'
-                          )}
-                        >
-                          <Phone
-                            className="h-3 w-3 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{branch.phone}</span>
-                        </a>
-                      ) : null}
-
-                      {branch.email ? (
-                        <a
-                          href={`mailto:${branch.email}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className={cn(
-                            'inline-flex items-center gap-1 text-[12px] font-medium underline-offset-2 hover:underline',
-                            isActive
-                              ? 'text-[#D8E5DD]'
-                              : 'text-[#545955] dark:text-[#A4B0A8]'
-                          )}
-                        >
-                          <Mail
-                            className="h-3 w-3 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{branch.email}</span>
-                        </a>
-                      ) : null}
                     </div>
                   </div>
 
                   {/* Right: Illuminated Circular Detail Arrow */}
                   <div className="relative z-10 pr-3 sm:pr-4">
                     <Link
-                      href={branch.href}
+                      href={(`/ae/branches/${branch.slug}`)}
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`View details for ${branch.name}`}
                       className={cn(

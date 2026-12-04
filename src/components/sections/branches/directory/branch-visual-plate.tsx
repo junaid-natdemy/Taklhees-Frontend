@@ -1,11 +1,13 @@
 'use client';
 
-import Image from 'next/image';
+import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import { cn } from '@/lib/utils';
 
 interface BranchVisualPlateProps {
   name: string;
   image?: string;
+  objectPosition?: string;
+  objectScale?: number;
   isActive?: boolean;
   sizes: string;
   className?: string;
@@ -19,6 +21,8 @@ interface BranchVisualPlateProps {
 export function BranchVisualPlate({
   name,
   image,
+  objectPosition = '50% 35%',
+  objectScale = 1,
   isActive = false,
   sizes,
   className,
@@ -31,14 +35,13 @@ export function BranchVisualPlate({
           className
         )}
       >
-        <Image
+        <FramedBranchImage
           src={image}
           alt={`Takhlees ${name} branch architectural view`}
-          fill
-          loading="eager"
-          decoding="async"
           sizes={sizes}
-          className="object-cover transition-transform duration-500 ease-out group-hover/branch:scale-[1.04]"
+          position={objectPosition}
+          scale={objectScale}
+          className="transition-transform duration-500 ease-out group-hover/branch:scale-[1.04]"
         />
       </div>
     );

@@ -2,10 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUp, Clock, Mail, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUp, Clock, Plus } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import {
   formatBranchSequence,
   type BranchItem,
@@ -13,8 +14,8 @@ import {
 
 interface BranchCardGalleryProps {
   branches: readonly BranchItem[];
-  selectedBranchId: string;
-  onSelectBranch: (id: string) => void;
+  selectedBranchId: string | number;
+  onSelectBranch: (id: string | number) => void;
   onShowLess: () => void;
   comingSoonSlots?: number;
 }
@@ -40,14 +41,17 @@ function GalleryVisualPanel({
   if (branch.image) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#E9E4D8] dark:bg-[#0B2017]">
-        <Image
+        <FramedBranchImage
           src={branch.image}
           alt={`Takhlees ${branch.name} branch architectural view`}
-          fill
-          loading="eager"
-          decoding="async"
           sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out group-hover/branch:scale-[1.04]"
+          position={
+            branch.image_framing?.card?.position ||
+            branch.hero_image_position ||
+            '50% 35%'
+          }
+          scale={branch.image_framing?.card?.scale ?? 1}
+          className="transition-transform duration-700 ease-out group-hover/branch:scale-[1.04]"
         />
       </div>
     );
@@ -193,7 +197,7 @@ export function BranchCardGallery({
       <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {branches.map((branch, idx) => {
           const isActive = branch.id === selectedBranchId;
-          const seq = formatBranchSequence(branch.sequenceNumber);
+          const seq = formatBranchSequence(branch.sequence_number);
 
           const cardGlassClasses = cn(
             'group/branch relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
@@ -284,7 +288,7 @@ export function BranchCardGallery({
                 <div>
                   <h3
                     className={cn(
-                      'font-serif text-[17.5px] font-semibold leading-snug',
+                      'truncate font-serif text-[17.5px] font-semibold leading-snug',
                       isActive
                         ? 'text-[#FAF9F5]'
                         : 'text-[#063D2B] dark:text-[#F4F0E8]'
@@ -292,42 +296,16 @@ export function BranchCardGallery({
                   >
                     {branch.name}
                   </h3>
-
-                  {branch.phone || branch.email ? (
-                    <div className="mt-2 flex flex-col gap-1">
-                      {branch.phone ? (
-                        <a
-                          href={`tel:${branch.phone.replace(/\s+/g, '')}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 text-[12px] font-medium underline-offset-2 hover:underline',
-                            isActive
-                              ? 'text-[#FAF9F5]'
-                              : 'text-[#0B3B28] dark:text-[#D2B475]'
-                          )}
-                        >
-                          <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          <span>{branch.phone}</span>
-                        </a>
-                      ) : null}
-
-                      {branch.email ? (
-                        <a
-                          href={`mailto:${branch.email}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 text-[12px] font-medium underline-offset-2 hover:underline',
-                            isActive
-                              ? 'text-[#D8E5DD]'
-                              : 'text-[#545955] dark:text-[#A4B0A8]'
-                          )}
-                        >
-                          <Mail className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          <span>{branch.email}</span>
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  <p
+                    className={cn(
+                      'mt-0.5 truncate text-[12px] font-medium',
+                      isActive
+                        ? 'text-[#D8E5DD]'
+                        : 'text-[#545955] dark:text-[#A4B0A8]'
+                    )}
+                  >
+                    {branch.location_label || 'Takhlees Branch'}
+                  </p>
                 </div>
 
                 {/* Card Footer Link */}
@@ -343,7 +321,7 @@ export function BranchCardGallery({
                     Branch Details
                   </span>
                   <Link
-                    href={branch.href}
+                    href={(`/ae/branches/${branch.slug}`)}
                     onClick={(e) => e.stopPropagation()}
                     aria-label={`View details for ${branch.name}`}
                     className={cn(

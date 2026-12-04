@@ -4,16 +4,19 @@ import {
   BranchDetailHero,
   BranchInfoServicesSection,
 } from '@/components/sections/branches';
+import { MaintenanceView } from '@/components/shared/maintenance-view';
 import { siteConfig } from '@/config/site';
 import {
-  BRANCHES,
   DEFAULT_BRANCH_HERO_IMAGE,
-  getBranchBySlug,
   getBranchHeroDescription,
   getBranchServices,
 } from '@/features/branches/branches-data';
+import {
+  getPublicBranchBySlug,
+  getPublicBranches,
+} from '@/lib/api/branches';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://takhleesbusiness.com';
 
@@ -21,15 +24,23 @@ interface BranchDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return BRANCHES.map((branch) => ({ slug: branch.slug }));
+export async function generateStaticParams() {
+  const { branches } = await getPublicBranches();
+  return branches.map((branch) => ({ slug: branch.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: BranchDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const branch = getBranchBySlug(slug);
+  const { branch, unavailable } = await getPublicBranchBySlug(slug);
+
+  if (unavailable) {
+    return {
+      title: 'Branch Temporarily Unavailable | Takhlees Business UAE',
+      robots: { index: false, follow: false },
+    };
+  }
 
   if (!branch) {
     return {
@@ -40,7 +51,7 @@ export async function generateMetadata({
 
   const description = getBranchHeroDescription(branch);
   const pageUrl = `${BASE_URL}/ae/branches/${branch.slug}`;
-  const ogImage = branch.heroImage ?? branch.image ?? DEFAULT_BRANCH_HERO_IMAGE;
+  const ogImage = branch.hero_image_path || branch.image || DEFAULT_BRANCH_HERO_IMAGE;
   const title = `${branch.name} Branch — Business Setup & PRO Services | Takhlees Business UAE`;
 
   return {
@@ -104,7 +115,11 @@ export default async function BranchDetailPage({
   params,
 }: BranchDetailPageProps) {
   const { slug } = await params;
-  const branch = getBranchBySlug(slug);
+  const { branch, unavailable } = await getPublicBranchBySlug(slug);
+
+  if (unavailable) {
+    return <MaintenanceView />;
+  }
 
   if (!branch) {
     notFound();
@@ -112,10 +127,10 @@ export default async function BranchDetailPage({
 
   const pageUrl = `${BASE_URL}/ae/branches/${branch.slug}`;
   const description = getBranchHeroDescription(branch);
-  const branchImage = branch.heroImage ?? branch.image ?? DEFAULT_BRANCH_HERO_IMAGE;
-  const addressLocality = branch.address ?? `${branch.name}, ${siteConfig.contacts.ae.location}`;
-  const phone = branch.phone ?? siteConfig.contacts.ae.phone;
-  const email = branch.email ?? siteConfig.contacts.ae.email;
+  const branchImage = branch.hero_image_path || branch.image || DEFAULT_BRANCH_HERO_IMAGE;
+  const addressLocality = branch.address || `${branch.name}, ${siteConfig.contacts.ae.location}`;
+  const phone = branch.phone || siteConfig.contacts.ae.phone;
+  const email = branch.email || siteConfig.contacts.ae.email;
   const services = getBranchServices(branch);
 
   const branchJsonLd = {
@@ -163,8 +178,8 @@ export default async function BranchDetailPage({
           addressLocality: branch.name,
           addressCountry: 'AE',
         },
-        ...(branch.googleMapsUrl ? { hasMap: branch.googleMapsUrl } : {}),
-        ...(branch.workingHours ? { openingHours: branch.workingHours } : {}),
+        ...(branch.google_maps_url ? { hasMap: branch.google_maps_url } : {}),
+        ...(branch.working_hours ? { openingHours: branch.working_hours } : {}),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `Services at Takhlees ${branch.name} Branch`,

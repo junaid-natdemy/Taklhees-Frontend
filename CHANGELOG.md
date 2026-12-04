@@ -3506,3 +3506,321 @@ This document is the **single source of truth** for all architectural, database,
   - Clean audit (`'lazy'|"lazy"|decoding="sync"|content-visibility` and full `motion` imports): `CLEAN_AUDIT`, `NO_FULL_MOTION_IMPORTS`.
   - `npm run type-check`, `npm run lint`, and `npm run build` passed (`42/42` static/SSG pages).
   - 4x-CPU-throttled Playwright Mobile (`390×844`) audit across `/ae/gallery`, `/ae/blog`, `/ae/blog/uae-trade-licence-2026-abu-dhabi-dubai-guide`, and `/ae/contact` confirmed `overflowX=False`, `brokenImgs=[]`, `consoleErrors=0`, and working Gallery lightbox.
+
+
+---
+
+## Entry #173 — Admin Subdomain Routing, Login Page & Curved Capsule Shell
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `frontend-takhlees/next.config.ts`
+  - `frontend-takhlees/.env.example`
+  - `frontend-takhlees/src/lib/api/client.ts`
+  - `frontend-takhlees/src/lib/auth/admin-api.ts`
+  - `frontend-takhlees/src/middleware.ts`
+  - `frontend-takhlees/src/config/admin-nav.ts`
+  - `frontend-takhlees/src/app/admin/layout.tsx`
+  - `frontend-takhlees/src/app/admin/login/page.tsx`
+  - `frontend-takhlees/src/app/admin/page.tsx`
+  - `frontend-takhlees/src/components/admin/admin-login-form.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-navbar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+- **Summary**:
+  - Added `/api/v1/:path*` rewrite proxy to `DJANGO_API_ORIGIN` in `next.config.ts` and excluded `admin.*` hosts from legacy public redirects so `admin.takhleesbusiness.com` stays isolated on `/login`, `/`, and admin paths.
+  - Added `credentials: 'include'` default in `apiClient` and implemented host-aware `middleware.ts` routing (`admin.*` cleanly maps `/` -> `/admin` and `/login` -> `/admin/login`, while `takhleesbusiness.com/admin*` serves `/not-found`) authenticated purely against Django `/api/v1/accounts/me` and `/api/v1/accounts/refresh`.
+  - Built the Takhlees-branded `/admin/login` form (`react-hook-form` + `zod`) calling Django `/accounts/login` and the Curved Capsule Admin Shell (`AdminCapsuleSidebar` with desktop `272px` ↔ `86px` Collapse/Expand toggle + `localStorage` persistence + mobile slide-out drawer, `AdminCapsuleNavbar` floating pill with Region Scope switcher, Light/Dark theme toggle, user chip, and Django Sign Out), plus the protected `/admin` Overview placeholder.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Full live Playwright E2E test against Django `:8000` + Next.js `:3000` (`admin.localhost:3000` & `localhost:3000/admin`) verified redirect guards, invalid 401 handling, valid `.env` login, sidebar collapse/expand, light/dark modes, mobile drawer, and sign-out with 0 unexpected console errors.
+
+
+---
+
+## Entry #174 — Luxury Optical Glass Capsule Admin Upgrade & Profile Popover
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/admin-capsule-navbar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+  - `frontend-takhlees/src/components/admin/admin-login-form.tsx`
+  - `frontend-takhlees/src/app/admin/page.tsx`
+- **Summary**:
+  - Removed the `All | UAE | India` region filter pills and desktop collapse/expand button from `AdminCapsuleNavbar` (keeping sidebar collapse/expand in `AdminCapsuleSidebar`).
+  - Integrated the website's signature liquid-glass `ThemeToggle` (`NimbusToggleIcons` + View Transition liquid sweep) into both `AdminCapsuleNavbar` and `AdminLoginForm`.
+  - Replaced the navbar email chip and standalone logout button with a sculpted **Profile Avatar Icon** that opens a frosted glass dropdown showing administrator role, signed-in email, and the Django JWT logout action.
+  - Applied `.hero-liquid-glass-bar` optical gold-emerald glassmorphism and refined `Playfair Display` (`font-serif`) headings across the sidebar, navbar, login card, and Overview placeholder.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed cleanly, followed by Playwright E2E verification across light/dark themes, collapsed/expanded states, profile dropdown, and logout.
+
+
+---
+
+## Entry #175 — Connected Curved Corner on Collapse, Slimmer Proportions & Zero Sparkles
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css`
+  - `frontend-takhlees/src/config/admin-nav.ts`
+  - `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-navbar.tsx`
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+  - `frontend-takhlees/src/components/admin/admin-login-form.tsx`
+  - `frontend-takhlees/src/app/admin/page.tsx`
+- **Summary**:
+  - Added `.admin-glass-surface` in `globals.css` (without overriding Tailwind positioning utilities) for seamless optical glass continuity.
+  - Built connected curved L-corner geometry when collapsed (sidebar `70px` top meets navbar `50px` left seamlessly with a `22px` concave curved corner bridge) while keeping them cleanly separated as floating capsules when expanded (`236px` sidebar + floating pill navbar).
+  - Reduced sidebar widths (`236px` expanded / `70px` collapsed) and navbar height (`50px`), removed the outer border around `ThemeToggle` on both login and navbar, guaranteed the floating profile dropdown stays strictly out-of-flow without stretching the navbar, and removed all `Sparkles` icons across the admin portal.
+- **Verification**:
+  - `grep` confirmed zero `Sparkles` references across admin files; `npm run type-check`, `npm run lint`, `npm run build`, and full Playwright E2E checks (including connected curved corner alignment gap <= 1px, fixed `50px` navbar during profile popover, and light/dark screenshots) passed.
+
+
+---
+
+## Entry #176 — Executive Split-Screen Admin Login Redesign
+- **Date**: 2026-12-02
+- **Files Modified**:
+  - `frontend-takhlees/public/images/admin-login-skyline.webp`
+  - `frontend-takhlees/src/components/admin/admin-login-form.tsx`
+- **Summary**:
+  - Redesigned the Admin Login page (`admin.takhleesbusiness.com/login` / `/admin/login`) into an executive split-screen experience while preserving the exact Django `/accounts/login` SimpleJWT cookie authentication, Zod validation, loading/disable states, password show/hide toggle, and post-login redirect logic.
+  - **Left Panel (~45% desktop)**: Added deep emerald architectural backdrop with the custom optimized `admin-login-skyline.webp` Dubai skyline visual (`36.4 KB` WebP), gentle load reveal via LazyMotion `m` (respecting `prefers-reduced-motion`), champagne-gold horizon contour waves, `Takhlees Admin Portal` heading, and three highlights (`Manage Services`, `Users & Requests`, `Secure Access`).
+  - **Right Panel (~55% desktop)**: Warm ivory / dark forest-charcoal login canvas with architectural arch contours, borderless website `ThemeToggle`, frosted executive login card featuring the existing Takhlees emblem crest, `Admin Portal` pill, `Welcome Back` serif heading, accessible email/password inputs, and `Sign In to Admin` CTA. Omitted fake `Remember me` and dead `Forgot password?` links since Django JWT endpoints do not expose them.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Playwright E2E verified desktop light/dark, tablet (`768×1024`), and mobile (`390×844`) responsive login views with zero horizontal overflow, working password toggle, Django `401`/`200` flows, capsule dashboard redirect, and `0` console errors.
+
+
+---
+
+## Entry #177 — Branches Admin Workspace & CRUD Drawer
+- **Date**: 2026-12-03
+- **Files Modified**:
+  - `frontend-takhlees/next.config.ts`
+  - `frontend-takhlees/src/lib/api/client.ts`
+  - `frontend-takhlees/src/lib/api/admin-branches.ts`
+  - `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+  - `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/branches/branches-manager.tsx`
+  - `frontend-takhlees/src/app/admin/branches/page.tsx`
+- **Summary**:
+  - Added `/media/:path*` proxy rewrite in `next.config.ts` and `FormData` support in `apiClient`.
+  - Enabled live routing for **Branches** in `AdminCapsuleSidebar` and built `/admin/branches` (`BranchesManager` + `BranchFormDrawer`) backed by React Query and Django `/api/v1/branches/admin/` with search, `All | Active | Featured` filters, quick `Featured`/`Active` toggles, slide-over create/edit drawer with image upload/path preview, and delete confirmation modal.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, `npm run build`, and Playwright E2E CRUD verification passed.
+
+
+---
+
+## Entry #178 — Branches Modal Polish, Available Services Selector & Liquid-Glass Buttons
+- **Date**: 2026-12-03
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css`
+  - `frontend-takhlees/src/lib/api/admin-branches.ts`
+  - `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/branches/branches-manager.tsx`
+- **Summary**:
+  - Replaced the static asset path text input in `BranchFormDrawer` with a clean image upload-only flow (`image_file`), while preserving live previews for existing seeded branch images when editing.
+  - Added an **Available Services** multi-select toggle grid in `BranchFormDrawer` sourced from `DEFAULT_BRANCH_SERVICES` (`Business Setup`, `PRO Services`, `Document Clearing`, `Government Transactions`), serialized via `admin-branches.ts` to Django `Branch.services`.
+  - Added `.admin-liquid-btn-emerald`, `.admin-liquid-btn-glass`, and `.admin-liquid-btn-danger` optical liquid-glass button styles in `globals.css` and applied them across all interactive buttons in `BranchesManager` and `BranchFormDrawer`.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, `npm run build`, and Playwright E2E verification (including Available Services toggle persistence, CRUD, dark mode, and 0 console errors) passed.
+
+
+---
+
+## Entry #179 — Connect Public Website Branches Pages to Live Django API
+- **Date**: 2026-12-03
+- **Files Created / Modified**:
+  - `frontend-takhlees/src/lib/api/branches.ts`
+  - `frontend-takhlees/src/app/api/revalidate/branches/route.ts`
+  - `frontend-takhlees/src/lib/api/admin-branches.ts`
+  - `frontend-takhlees/src/components/sections/branches/featured-branch-experience.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx`
+  - `frontend-takhlees/src/app/ae/branches/page.tsx`
+  - `frontend-takhlees/src/app/ae/branches/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/sitemap.ts`
+- **Summary**:
+  - Added server-side public branches fetcher & mapper (`getPublicBranches`, `getPublicBranchBySlug`, `toFeaturedBranchItems`) in `src/lib/api/branches.ts` reading from Django `/api/v1/branches/` and `/api/v1/branches/<slug>/` with `branches` cache tags and static fallback only on network/5xx errors.
+  - Added authenticated on-demand revalidation route `/api/revalidate/branches` and wired `createAdminBranch`, `updateAdminBranch`, and `deleteAdminBranch` to purge Next.js cache immediately after admin mutations.
+  - Connected `/ae/branches`, `/ae/branches/[slug]` (`dynamicParams = true`), `FeaturedBranchExperience`, `BranchDirectorySection`, and `sitemap.ts` to live Django branch records, including live `services`, `is_featured`, `is_active`, and uploaded media images.
+  - Added `cache: 'no-store'` + `dynamic = 'force-dynamic'` on `/ae/branches` and `/ae/branches/[slug]` so admin creates, edits, toggles, and deletes reflect on the public website instantaneously.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Playwright E2E Admin-to-Web sync verified creating a branch with 3 selected services in Admin → immediate live update on `/ae/branches` (18 branches) and `/ae/branches/test-live-sync` (3 services rendered, deselected service omitted) → immediate `404` on `/ae/branches/test-live-sync` after deletion in Admin, with `0` unexpected console errors.
+
+
+---
+
+## Entry #180 — 15m Access / 7d Refresh JWT Rotation & Seamless Auto-Refresh
+- **Date**: 2026-12-03
+- **Files Modified**:
+  - `backend-takhlees/config/settings/base.py`
+  - `backend-takhlees/.env.example`
+  - `backend-takhlees/apps/accounts/views.py`
+  - `frontend-takhlees/src/lib/api/client.ts`
+  - `frontend-takhlees/src/middleware.ts`
+- **Summary**:
+  - Updated SimpleJWT `ACCESS_TOKEN_LIFETIME` default to **15 minutes** (`REFRESH_TOKEN_LIFETIME` **7 days**, `ROTATE_REFRESH_TOKENS = True`) and updated `AdminTokenRefreshView` so refreshing issues both a newly minted access token and a newly rotated refresh token.
+  - Added single-flight `401` → `POST /api/v1/accounts/refresh` retry logic in `apiClient` (`src/lib/api/client.ts`) so open admin tabs automatically rotate tokens and retry failed requests without logging out.
+  - Updated `middleware.ts` to forward newly refreshed `Set-Cookie` values into the incoming request `cookie` header so Server Components receive the rotated tokens on the same request.
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Playwright JWT rotation verification confirmed `Max-Age=900` (15m) access & `Max-Age=604800` (7d) refresh cookies on login, seamless rotation of **both** tokens on SSR navigation with an expired access token, and seamless `401` auto-refresh + retry on client `apiClient` requests without logging out.
+
+
+---
+
+## Entry #181 — Photona-Style Axios, Services, TanStack Hooks, Schemas & Zustand Refactor
+- **Date**: 2026-12-03
+- **Files Created / Modified / Removed**:
+  - `frontend-takhlees/package.json` (`axios` added)
+  - `frontend-takhlees/src/lib/axios.ts` (new Axios client with `withCredentials: true` + `401` auto-refresh interceptor)
+  - `frontend-takhlees/src/types/auth.types.ts` & `src/types/branch.types.ts`
+  - `frontend-takhlees/src/schemas/auth.schema.ts` & `src/schemas/branch.schema.ts`
+  - `frontend-takhlees/src/stores/auth.store.ts` (Zustand non-sensitive admin user store)
+  - `frontend-takhlees/src/services/auth.service.ts` & `src/services/branch.service.ts`
+  - `frontend-takhlees/src/hooks/useAuth.ts` & `src/hooks/useBranches.ts`
+  - Refactored `admin-login-form.tsx`, `admin-capsule-navbar.tsx`, `branches-manager.tsx`, `branch-form-drawer.tsx`, and `features/blog/data.ts`
+  - Removed obsolete `src/lib/api/client.ts` and `src/lib/api/admin-branches.ts`
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed (`0` errors).
+  - Both Playwright E2E suites (`verify_branches.py` and `verify_jwt_rotation.py`) passed with `0` console errors, confirming full Branches CRUD, Available Services persistence, Dark Mode, and Axios `401` dual-token refresh rotation.
+
+
+---
+
+## Entry #182 — Unify Public & Admin Branches on Django `snake_case` Schema (Remove Mapper)
+- **Date**: 2026-12-03
+- **Files Modified**:
+  - `frontend-takhlees/src/features/branches/branches-data.ts`
+  - `frontend-takhlees/src/features/branches/featured-branches.ts`
+  - `frontend-takhlees/src/lib/api/branches.ts`
+  - `frontend-takhlees/src/app/ae/branches/page.tsx`
+  - `frontend-takhlees/src/app/ae/branches/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/sitemap.ts`
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx`
+  - `frontend-takhlees/src/components/sections/branches/featured-branch-experience.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-detail-hero.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-info-services-section.tsx`
+  - `frontend-takhlees/src/components/sections/branches/directory/branch-navigator.tsx`
+  - `frontend-takhlees/src/components/sections/branches/directory/branch-card-gallery.tsx`
+- **Summary**:
+  - Unified `BranchItem` and all public branch components to use Django's exact `snake_case` field names (`sequence_number`, `location_label`, `google_maps_url`, `is_featured`, `hero_image_path`, `hero_image_position`, `working_hours`).
+  - Removed the 100-line `mapApiBranchToBranchItem` translator from `src/lib/api/branches.ts`, reducing it to clean, direct `fetch` calls.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, `npm run build`, and `verify_public_branches_sync.py` Playwright E2E passed (`0` errors).
+
+
+---
+
+## Entry #183 — Remove Branch Mocks & Add Global Maintenance UI (`MaintenanceView`)
+- **Date**: 2026-12-03
+- **Files Created / Modified / Removed**:
+  - Created `frontend-takhlees/src/components/shared/maintenance-view.tsx` and `frontend-takhlees/src/app/error.tsx`
+  - Removed `frontend-takhlees/src/features/branches/featured-branches.ts`
+  - Modified `frontend-takhlees/src/features/branches/branches-data.ts` (removed 17-item `BRANCHES` mock array & `getBranchBySlug`; kept `DEFAULT_BRANCH_SERVICES` and shared types/helpers)
+  - Modified `frontend-takhlees/src/lib/api/branches.ts`, `featured-branch-experience.tsx`, `branch-directory-section.tsx`, `src/app/ae/branches/page.tsx`, `src/app/ae/branches/[slug]/page.tsx`, and `src/app/sitemap.ts`
+- **Summary**:
+  - Eliminated all static branch mocks (`BRANCHES`, `FEATURED_BRANCHES`) so Django is the sole source of truth for branches.
+  - Added one global reusable `MaintenanceView` (`src/components/shared/maintenance-view.tsx`) and wired it into `src/app/error.tsx` as well as `/ae/branches` and `/ae/branches/[slug]` when Django is unreachable (`unavailable: true`), while keeping clean `404` behavior for unknown slugs.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, `npm run build`, and `verify_public_branches_sync.py` Playwright E2E passed (`0` errors).
+  - Verified `/ae/branches` and `/ae/branches/mbz-12` both render the global `MaintenanceView` UI (`We Are Currently Under Maintenance`) when Django (`:8000`) is offline.
+
+
+---
+
+## Entry #184 — Fix Empty-String Image & Contact Fallbacks in Branch Detail Page
+- **Date**: 2026-12-03
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/branches/branch-detail-hero.tsx`
+  - `frontend-takhlees/src/components/sections/branches/branch-info-services-section.tsx`
+  - `frontend-takhlees/src/app/ae/branches/[slug]/page.tsx`
+- **Summary**:
+  - Replaced nullish coalescing (`??`) with logical OR (`||`) for Django's optional blank string fields (`hero_image_path`, `image`, `hero_image_position`, `phone`, `email`, `address`) so branches without a dedicated cover/hero image cleanly fall back to `DEFAULT_BRANCH_HERO_IMAGE` instead of passing `src=""` to Next.js `<Image>`.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed (`0` errors).
+  - Verified `/ae/branches`, `/ae/branches/mbz-12`, and `/ae/branches/mussafah` (empty image/hero fields) all load HTTP `200` with `0` empty `img[src=""]` elements and `0` console/page errors.
+
+
+---
+
+## Entry #185 — Structured Working Hours Picker, Character Limits, Text Wrapping & Detail-Only Contacts
+- **Date**: 2026-12-03
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/admin/branches/working-hours-picker.tsx`
+  - Modified `frontend-takhlees/src/schemas/branch.schema.ts` & `backend-takhlees/apps/branches/serializers.py` (`name <= 80`, `location_label <= 80`, `description <= 280`, `address <= 220`, `phone <= 30`, `email <= 120`, `working_hours <= 80`)
+  - Modified `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx` (structured Working Hours selector + live character counters + `maxLength` guards)
+  - Modified `frontend-takhlees/src/components/sections/branches/directory/branch-navigator.tsx` & `branch-card-gallery.tsx` (removed phone/email from directory cards so contacts show only on `/ae/branches/[slug]`)
+  - Modified `frontend-takhlees/src/components/sections/branches/branch-detail-hero.tsx` & `branch-info-services-section.tsx` (rendered dynamic `location_label` eyebrow + `break-words [overflow-wrap:anywhere]` wrapping guards so long unbroken text never overflows the hero image)
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check`, `npm run lint`, and `npm run build` passed.
+  - Playwright E2E verified Working Hours selector (`Sun - Thu · 9:00 AM - 6:00 PM`), `280`-char `maxLength` cap, phone/email hidden from `/ae/branches` directory cards, all backend fields rendered on `/ae/branches/[slug]`, and `280`-char unbroken description wrapping cleanly within `370px` with zero horizontal overflow.
+
+
+---
+
+## Entry #186 — Custom Frosted `LiquidSelect` Dropdowns, AM/PM Toggles & Auto-ID Branch Slug
+- **Date**: 2026-12-04
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/admin/ui/liquid-select.tsx` (`LiquidSelect`: bounded, portaled frosted-glass select menu replacing native OS `<select>` popups)
+  - Modified `frontend-takhlees/src/components/admin/branches/working-hours-picker.tsx` (uses `LiquidSelect` for days/times + crisp `AM`/`PM` segmented toggle buttons)
+  - Modified `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx` & `src/schemas/branch.schema.ts` (removed manual URL Slug input; switched `Region` to `LiquidSelect`)
+  - Modified `backend-takhlees/apps/branches/models.py` & `views.py` (`Branch.save()` sets `slug = str(self.pk)` automatically on creation when omitted; `PublicBranchDetailView` resolves by slug or numeric `id`)
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check`, `npm run lint`, and `npm run build` passed (`0` errors).
+  - Playwright E2E verified URL Slug input removed, `LiquidSelect` bounded (`208px` frosted glass popover, no browser-tab overlap), AM/PM toggle buttons (`Sun - Thu · 9:00 AM - 6:00 PM`), backend auto-ID slug (`id=31`, `slug='31'`), `/ae/branches/31` rendering HTTP `200`, and deletion back to `17` branches.
+
+
+---
+
+## Entry #187 — Add `Both (UAE & India)` Region Option to Branches
+- **Date**: 2026-12-04
+- **Files Modified**:
+  - `backend-takhlees/apps/branches/models.py` (`CountryChoices.BOTH = 'BOTH', 'Both'`)
+  - `backend-takhlees/apps/branches/views.py` (include `BOTH` branches when filtering public list by `country`)
+  - `frontend-takhlees/src/types/branch.types.ts` & `src/schemas/branch.schema.ts`
+  - `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx` & `branches-manager.tsx`
+- **Verification**:
+  - `makemigrations`, `migrate`, `manage.py check`, `npm run type-check`, `npm run lint`, and `npm run build` passed (`0` errors).
+  - Playwright E2E verified all 3 Region options (`UAE`, `India`, `Both (UAE & India)`), creating a `BOTH` branch (`id=32`), rendering `Both` in the Admin table, returning it in both `?country=UAE` and `?country=INDIA` public API queries, and cleaning up.
+
+
+---
+
+## Entry #188 — Interactive Image Cropper, Focal-Point Picker & Multi-Frame Preview
+- **Date**: 2026-12-04
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/admin/branches/branch-image-framer.tsx` (`BranchImageFramer`: click/drag focal point, `Top / Portrait`, `Center`, `Right Arch` presets, `<canvas>` zoom + `16:9` / `4:3` crop export, and live `Hero Arch`, `Info Frame`, `Directory Card` previews)
+  - Modified `frontend-takhlees/src/types/branch.types.ts`, `src/schemas/branch.schema.ts`, `src/services/branch.service.ts`, and `src/components/admin/branches/branch-form-drawer.tsx` (wired `hero_image_position` + cropped `File` upload)
+  - Modified `frontend-takhlees/src/components/sections/branches/directory/branch-visual-plate.tsx`, `branch-navigator.tsx`, and `branch-card-gallery.tsx` (respect saved `hero_image_position` on directory cards as well as Hero & Info frames)
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` passed (`0` errors).
+  - Playwright E2E verified image upload, interactive focal-point presets (`50% 20%`), live 3-frame preview (`Hero Arch`, `Info Frame`, `Directory Card`), `<canvas>` `16:9` crop export (`/media/branches/branch-framed-*.webp`), persistence of `hero_image_position`, public `/ae/branches/34` rendering, and cleanup.
+
+
+---
+
+## Entry #189 — Redesigned Architectural Hero Window Frame & Per-Frame Image Editor
+- **Date**: 2026-12-04
+- **Files Modified**:
+  - `backend-takhlees/apps/branches/models.py`, `serializers.py`, and `migrations/0003_branch_image_framing.py` (added `image_framing` `JSONField` storing per-frame `position` & `scale` for `hero`, `info`, and `card`)
+  - `frontend-takhlees/src/components/sections/branches/branch-detail-hero.tsx` (replaced extreme diagonal clip-path with a unique Champagne-Gold Liquid-Glass Architectural Arch Window Frame so photos display cleanly without slicing subjects)
+  - `frontend-takhlees/src/components/admin/branches/branch-image-framer.tsx` & `branch-form-drawer.tsx` (per-frame tabs `Hero Frame` | `Info Frame` | `Directory Card`, independent focal point + zoom slider per frame, clickable preview cards)
+  - `frontend-takhlees/src/components/sections/branches/branch-info-services-section.tsx`, `branch-visual-plate.tsx`, `branch-navigator.tsx`, `branch-card-gallery.tsx` (apply per-frame `image_framing` position & zoom)
+- **Verification**:
+  - `manage.py check` (`0` issues), `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` passed.
+  - Playwright E2E verified the redesigned Champagne-Gold Architectural Arch Window Frame on `/ae/branches/mbz-12` (Light & Dark) and independent per-frame `image_framing` (`hero`, `info`, `card` position + scale) saving and cleanup.
+
+
+---
+
+## Entry #190 — Support `0.5x–1.8x` Zoom-Out & Zoom-In Framing with Ambient Blur Backdrop
+- **Date**: 2026-12-04
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/branches/framed-branch-image.tsx` (`FramedBranchImage`: shared image renderer supporting `0.5x–1.8x` zoom, switching to `object-contain` + soft blurred ambient fill below `1.0x`)
+  - Modified `frontend-takhlees/src/components/admin/branches/branch-image-framer.tsx` (zoom slider `min={0.5}` to `max={1.8}`, `<canvas>` zoom-out export with blurred ambient backdrop, and live preview zoom-out rendering)
+  - Modified `branch-detail-hero.tsx`, `branch-info-services-section.tsx`, `branch-visual-plate.tsx`, and `branch-card-gallery.tsx` to use `FramedBranchImage`
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` passed.
+  - Playwright E2E verified `0.5x–1.8x` zoom slider, saving `hero.scale = 0.6`, public `/ae/branches/35` rendering uncropped `object-contain` with soft blurred ambient fill, and cleanup.

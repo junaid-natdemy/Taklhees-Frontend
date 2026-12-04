@@ -4,9 +4,13 @@ import {
   BranchHero,
   FeaturedBranchExperience,
 } from '@/components/sections/branches';
-import { BRANCHES } from '@/features/branches/branches-data';
+import { MaintenanceView } from '@/components/shared/maintenance-view';
+import {
+  getPublicBranches,
+  toFeaturedBranchItems,
+} from '@/lib/api/branches';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://takhleesbusiness.com';
 
@@ -71,61 +75,69 @@ export const metadata: Metadata = {
   },
 };
 
-const branchesJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${BASE_URL}/ae/branches#breadcrumb`,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'UAE',
-          item: `${BASE_URL}/ae`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Branches',
-          item: `${BASE_URL}/ae/branches`,
-        },
-      ],
-    },
-    {
-      '@type': 'CollectionPage',
-      '@id': `${BASE_URL}/ae/branches#webpage`,
-      url: `${BASE_URL}/ae/branches`,
-      name: 'UAE Branches | Takhlees Business',
-      description:
-        'Complete directory of 17 Takhlees Business branches across the UAE offering business setup, PRO services, and government document clearing.',
-      isPartOf: {
-        '@id': `${BASE_URL}/#website`,
-      },
-      about: {
-        '@id': `${BASE_URL}/#organization`,
-      },
-      inLanguage: 'en-AE',
-      mainEntity: {
-        '@id': `${BASE_URL}/ae/branches#itemlist`,
-      },
-    },
-    {
-      '@type': 'ItemList',
-      '@id': `${BASE_URL}/ae/branches#itemlist`,
-      name: 'Takhlees Business UAE Branch Locations',
-      numberOfItems: BRANCHES.length,
-      itemListElement: BRANCHES.map((branch, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: `Takhlees ${branch.name} Branch`,
-        url: `${BASE_URL}${branch.href}`,
-      })),
-    },
-  ],
-};
+export default async function BranchesPage() {
+  const { branches, unavailable } = await getPublicBranches();
 
-export default function BranchesPage() {
+  if (unavailable) {
+    return <MaintenanceView />;
+  }
+
+  const featuredBranches = toFeaturedBranchItems(branches);
+
+  const branchesJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/ae/branches#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'UAE',
+            item: `${BASE_URL}/ae`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Branches',
+            item: `${BASE_URL}/ae/branches`,
+          },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${BASE_URL}/ae/branches#webpage`,
+        url: `${BASE_URL}/ae/branches`,
+        name: 'UAE Branches | Takhlees Business',
+        description:
+          `Complete directory of ${branches.length} Takhlees Business branches across the UAE offering business setup, PRO services, and government document clearing.`,
+        isPartOf: {
+          '@id': `${BASE_URL}/#website`,
+        },
+        about: {
+          '@id': `${BASE_URL}/#organization`,
+        },
+        inLanguage: 'en-AE',
+        mainEntity: {
+          '@id': `${BASE_URL}/ae/branches#itemlist`,
+        },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${BASE_URL}/ae/branches#itemlist`,
+        name: 'Takhlees Business UAE Branch Locations',
+        numberOfItems: branches.length,
+        itemListElement: branches.map((branch, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `Takhlees ${branch.name} Branch`,
+          url: `${BASE_URL}${(`/ae/branches/${branch.slug}`)}`,
+        })),
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -133,8 +145,8 @@ export default function BranchesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(branchesJsonLd) }}
       />
       <BranchHero />
-      <FeaturedBranchExperience />
-      <BranchDirectorySection />
+      <FeaturedBranchExperience featuredBranches={featuredBranches} />
+      <BranchDirectorySection branches={branches} />
     </>
   );
 }

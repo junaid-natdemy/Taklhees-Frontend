@@ -6,8 +6,8 @@ import { LayoutGrid } from 'lucide-react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import {
-  BRANCHES,
   formatBranchSequence,
+  type BranchItem,
 } from '@/features/branches/branches-data';
 import {
   BranchDirectoryToolbar,
@@ -21,7 +21,13 @@ import { useWarmImages } from '@/hooks/use-warm-images';
 
 const PAGE_SIZE = 5;
 
-export function BranchDirectorySection() {
+interface BranchDirectorySectionProps {
+  branches: readonly BranchItem[];
+}
+
+export function BranchDirectorySection({
+  branches,
+}: BranchDirectorySectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const [query, setQuery] = useState('');
@@ -32,8 +38,8 @@ export function BranchDirectorySection() {
     'navigator'
   );
   const [pageIndex, setPageIndex] = useState(0);
-  const [selectedBranchId, setSelectedBranchId] = useState(
-    () => BRANCHES[0]?.id ?? ''
+  const [selectedBranchId, setSelectedBranchId] = useState<string | number>(
+    () => branches[0]?.id ?? ''
   );
 
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -46,23 +52,23 @@ export function BranchDirectorySection() {
   } | null>(null);
 
   const featuredCount = useMemo(
-    () => BRANCHES.filter((b) => b.isFeatured).length,
-    []
+    () => branches.filter((b) => b.is_featured).length,
+    [branches]
   );
 
   const filteredBranches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BRANCHES.filter((branch) => {
-      if (selectedFilter === 'featured' && !branch.isFeatured) return false;
+    return branches.filter((branch) => {
+      if (selectedFilter === 'featured' && !branch.is_featured) return false;
       if (!q) return true;
       return (
         branch.name.toLowerCase().includes(q) ||
-        branch.locationLabel.toLowerCase().includes(q) ||
+        branch.location_label.toLowerCase().includes(q) ||
         (branch.phone ? branch.phone.toLowerCase().includes(q) : false) ||
         (branch.email ? branch.email.toLowerCase().includes(q) : false)
       );
     });
-  }, [query, selectedFilter]);
+  }, [branches, query, selectedFilter]);
 
   const sortedBranches = useMemo(() => {
     if (sortBy === 'default') return filteredBranches;
@@ -344,8 +350,8 @@ export function BranchDirectorySection() {
                 </h2>
 
                 <p className="mt-3.5 max-w-[440px] text-[14.5px] leading-[1.62] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15.5px]">
-                  Browse our complete network of 17 branches and find the
-                  location that best suits your needs.
+                  Browse our complete network of {branches.length} branches and
+                  find the location that best suits your needs.
                 </p>
 
                 {/* Shared Liquid-Glass Search, Filter & Sort Toolbar */}
@@ -357,7 +363,7 @@ export function BranchDirectorySection() {
                     onFilterChange={handleFilterChange}
                     sortBy={sortBy}
                     onSortChange={handleSortChange}
-                    totalCount={BRANCHES.length}
+                    totalCount={branches.length}
                     featuredCount={featuredCount}
                     hasActiveFilters={hasActiveFilters}
                     onReset={handleReset}
@@ -492,8 +498,8 @@ export function BranchDirectorySection() {
                 </h2>
 
                 <p className="mx-auto mt-2.5 max-w-[480px] text-[13.5px] leading-[1.55] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[14.5px]">
-                  Browse our complete network of 17 branches and find the
-                  location that best suits your needs.
+                  Browse our complete network of {branches.length} branches and
+                  find the location that best suits your needs.
                 </p>
               </div>
 
@@ -506,7 +512,7 @@ export function BranchDirectorySection() {
                   onFilterChange={handleFilterChange}
                   sortBy={sortBy}
                   onSortChange={handleSortChange}
-                  totalCount={BRANCHES.length}
+                  totalCount={branches.length}
                   featuredCount={featuredCount}
                   hasActiveFilters={hasActiveFilters}
                   onReset={handleReset}

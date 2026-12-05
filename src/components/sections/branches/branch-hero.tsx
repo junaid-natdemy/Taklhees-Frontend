@@ -5,8 +5,14 @@ import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
-export function BranchHero() {
+export function BranchHero({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   const handleExploreClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -190,25 +196,7 @@ export function BranchHero() {
             }
             className="font-serif text-[34px] font-semibold leading-[1.06] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[42px] md:text-[44px] lg:text-[50px] xl:text-[54px]"
           >
-            Find Your Nearest
-            <br />
-            Takhlees{' '}
-            <span className="relative inline-block text-[#B88E44] dark:text-[#D2B475]">
-              Branch
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 12"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-              >
-                <path
-                  d="M3 9.5 C 52 2.5, 130 2, 177 7"
-                  stroke="#C9A45C"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'Find Your Nearest Takhlees Branch')}
           </m.h1>
 
           {/* Supporting Description */}
@@ -222,8 +210,11 @@ export function BranchHero() {
             }
             className="mx-auto mt-3.5 max-w-[400px] text-[14.5px] leading-[1.6] text-[#2C3530] dark:text-[#D4DBD5] md:mx-0 sm:text-[15px]"
           >
-            Explore Takhlees branches and connect with the branch that works
-            best for you.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Explore Takhlees branches and connect with the branch that works best for you.'
+            )}
           </m.p>
 
           {/* Single Primary Liquid-Glass CTA */}

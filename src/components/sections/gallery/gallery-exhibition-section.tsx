@@ -120,12 +120,19 @@ function ExhibitionTopWave() {
   );
 }
 
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
+
 /**
  * Section 2 of /ae/gallery (below GalleryHero):
  * Centered double-matted 4:3 exhibition with 5 liquid-glass categories,
  * 10-photo pages, independent pagination, and frosted-blur lightbox.
  */
-export function GalleryExhibitionSection() {
+export function GalleryExhibitionSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] =
@@ -234,7 +241,7 @@ export function GalleryExhibitionSection() {
                 className="h-px w-8 bg-gradient-to-r from-transparent to-[#C99726] dark:to-[#E5C158] sm:w-10"
               />
               <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#454846] dark:text-[#C1C8C1]">
-                THE TAKHLEES GALLERY
+                {cmsText(cmsSection, 'eyebrow', 'THE TAKHLEES GALLERY')}
               </span>
               <span
                 aria-hidden="true"
@@ -246,14 +253,15 @@ export function GalleryExhibitionSection() {
               id="gallery-exhibition-heading"
               className="font-serif text-[26px] font-bold leading-[1.08] tracking-[-0.02em] text-[#063D29] dark:text-[#F4F0E8] sm:text-[32px] lg:text-[36px]"
             >
-              Our Journey in{' '}
-              <em className="italic text-[#C99726] dark:text-[#E5C158]">
-                Pictures
-              </em>
+              {cmsText(cmsSection, 'title', 'Our Journey in Pictures')}
             </h2>
 
             <p className="mx-auto mt-1.5 max-w-lg text-[12.5px] font-normal leading-relaxed text-[#454846] dark:text-[#C1C8C1] sm:text-[13.5px]">
-              People, events, achievements and the moments that define Takhlees.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'People, events, achievements and the moments that define Takhlees.'
+              )}
             </p>
           </m.div>
         </div>

@@ -8,7 +8,9 @@ import {
   UaeWithinReachSection,
 } from '@/components/sections/about';
 
-export const revalidate = 3600;
+import { getPublicPageContent } from '@/lib/api/pages';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About Us | Takhlees Business UAE',
@@ -19,15 +21,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cms = await getPublicPageContent('about');
+
   return (
     <>
-      <AboutHero />
-      <WhoWeAreSection />
-      <WhatSetsUsApartSection />
-      <OurStoryJourney />
-      <TrustRecognitionSection />
-      <UaeWithinReachSection />
+      <AboutHero cmsSection={cms?.sections?.hero} />
+      <WhoWeAreSection cmsSection={cms?.sections?.who_we_are} />
+      <WhatSetsUsApartSection cmsSection={cms?.sections?.what_sets_us_apart} />
+      <OurStoryJourney cmsSection={cms?.sections?.our_story} />
+      <TrustRecognitionSection cmsSection={cms?.sections?.trust_recognition} />
+      <UaeWithinReachSection cmsSection={cms?.sections?.uae_within_reach} />
     </>
   );
 }

@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { FaqInteractivePanel } from './faq-interactive-panel';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 const CONSULTANT_BENEFITS = [
   { icon: Zap, label: 'Quick\nResponse' },
@@ -17,7 +19,11 @@ const CONSULTANT_BENEFITS = [
   { icon: Users, label: 'Expert\nSupport' },
 ] as const;
 
-export function FaqSection() {
+export function FaqSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   return (
     <section
       id="faq"
@@ -205,7 +211,7 @@ export function FaqSection() {
                 <HelpCircle className="h-3 w-3" strokeWidth={2.2} />
               </span>
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#3B403D] dark:text-white/85">
-                FREQUENTLY ASKED QUESTIONS
+                {cmsText(cmsSection, 'eyebrow', 'FREQUENTLY ASKED QUESTIONS')}
               </span>
               <span
                 aria-hidden="true"
@@ -218,31 +224,20 @@ export function FaqSection() {
               id="faq-heading"
               className="font-serif text-[24px] font-semibold leading-[1.14] tracking-[-0.015em] text-[#171717] dark:text-[#F5F5F2] sm:text-[28px] lg:text-[30px]"
             >
-              Everything You Need to Know About Doing Business in the{' '}
-              <span className="relative inline-block italic font-bold">
-                <span className="text-[#C2242B] dark:text-[#E4002B]">U</span>
-                <span className="text-[#171717] dark:text-[#F5F5F2]">A</span>
-                <span className="text-[#00843D] dark:text-[#16A05A]">E.</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 110 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-                >
-                  <path
-                    d="M2 9.5 C 32 3, 76 2.5, 108 7"
-                    stroke="#C99726"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'Everything You Need to Know About Doing Business in the UAE.'
+              )}
             </h2>
 
             {/* Supporting Description */}
             <p className="mt-2.5 max-w-[420px] text-[13px] leading-[1.55] text-[#454846] dark:text-white/75 sm:text-[13.5px]">
-              Find answers to common questions about UAE company formation, trade
-              licensing, PRO services, visas and government documentation.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'Find answers to common questions about UAE company formation, trade licensing, PRO services, visas and government documentation.'
+              )}
             </p>
 
             {/* Architectural Dubai Skyline + Asymmetric Glass Consultation Card */}
@@ -280,20 +275,29 @@ export function FaqSection() {
                 </div>
 
                 <h3 className="mt-1.5 font-serif text-[16px] font-semibold leading-snug text-[#171717] dark:text-white">
-                  Still Have a Question?
+                  {cmsText(cmsSection, 'card_title', 'Still Have a Question?')}
                 </h3>
 
                 <p className="mt-1 text-[11.5px] leading-[1.48] text-[#4A504D] dark:text-[#D5E0D9]">
-                  Get expert guidance from our Takhlees consultants and make your
-                  UAE business journey simple and hassle-free.
+                  {cmsText(
+                    cmsSection,
+                    'card_subtitle',
+                    'Get expert guidance from our Takhlees consultants and make your UAE business journey simple and hassle-free.'
+                  )}
                 </p>
 
                 <div className="mt-2.5">
                   <Link
-                    href="/ae/contact"
+                    href={cmsText(cmsSection, 'card_cta_href', '/ae/contact')}
                     className="group/btn inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#065E32] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_6px_16px_-4px_rgba(6,94,50,0.45)] transition-all duration-200 hover:bg-[#054A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087A42] dark:bg-[#16A05A] dark:text-[#041A0E] dark:hover:bg-[#2EB04B]"
                   >
-                    <span>Talk to a Consultant</span>
+                    <span>
+                      {cmsText(
+                        cmsSection,
+                        'card_cta_label',
+                        'Talk to a Consultant'
+                      )}
+                    </span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
                       aria-hidden="true"
@@ -302,9 +306,34 @@ export function FaqSection() {
                 </div>
 
                 <div className="mt-2.5 grid grid-cols-3 divide-x divide-[#087A42]/12 border-t border-[#087A42]/12 pt-2 dark:divide-white/10 dark:border-white/10">
-                  {CONSULTANT_BENEFITS.map(({ icon: Icon, label }) => (
+                  {[
+                    {
+                      icon: Zap,
+                      label: cmsText(
+                        cmsSection,
+                        'benefit_1',
+                        CONSULTANT_BENEFITS[0].label
+                      ),
+                    },
+                    {
+                      icon: ShieldCheck,
+                      label: cmsText(
+                        cmsSection,
+                        'benefit_2',
+                        CONSULTANT_BENEFITS[1].label
+                      ),
+                    },
+                    {
+                      icon: Users,
+                      label: cmsText(
+                        cmsSection,
+                        'benefit_3',
+                        CONSULTANT_BENEFITS[2].label
+                      ),
+                    },
+                  ].map(({ icon: Icon, label }, idx) => (
                     <div
-                      key={label}
+                      key={idx}
                       className="flex flex-col items-center gap-0.5 px-1"
                     >
                       <Icon

@@ -9,6 +9,7 @@ import {
   getPublicBranches,
   toFeaturedBranchItems,
 } from '@/lib/api/branches';
+import { getPublicPageContent } from '@/lib/api/pages';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +77,10 @@ export const metadata: Metadata = {
 };
 
 export default async function BranchesPage() {
-  const { branches, unavailable } = await getPublicBranches();
+  const [{ branches, unavailable }, cms] = await Promise.all([
+    getPublicBranches(),
+    getPublicPageContent('branches'),
+  ]);
 
   if (unavailable) {
     return <MaintenanceView />;
@@ -144,9 +148,15 @@ export default async function BranchesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(branchesJsonLd) }}
       />
-      <BranchHero />
-      <FeaturedBranchExperience featuredBranches={featuredBranches} />
-      <BranchDirectorySection branches={branches} />
+      <BranchHero cmsSection={cms?.sections?.hero} />
+      <FeaturedBranchExperience
+        featuredBranches={featuredBranches}
+        cmsSection={cms?.sections?.featured_experience}
+      />
+      <BranchDirectorySection
+        branches={branches}
+        cmsSection={cms?.sections?.directory_header}
+      />
     </>
   );
 }

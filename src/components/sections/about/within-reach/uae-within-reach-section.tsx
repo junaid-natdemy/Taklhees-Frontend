@@ -172,7 +172,14 @@ function EmirateMarkerLayer({ variant }: EmirateMarkerLayerProps) {
   );
 }
 
-export function UaeWithinReachSection() {
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
+
+export function UaeWithinReachSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -306,7 +313,7 @@ export function UaeWithinReachSection() {
                 className="h-[1.5px] w-7 rounded-full bg-[#C9A45C]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#454846] dark:text-[#929D95]">
-                YOUR NEXT CHAPTER
+                {cmsText(cmsSection, 'eyebrow', 'YOUR NEXT CHAPTER')}
               </span>
             </div>
 
@@ -314,32 +321,22 @@ export function UaeWithinReachSection() {
               id="uae-within-reach-heading"
               className="font-serif text-[31px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#242321] dark:text-[#F4F0E8] sm:text-[38px] lg:text-[36px] xl:text-[44px]"
             >
-              <span className="block">Your UAE Business</span>
-              <span className="relative inline-block font-semibold italic text-[#063D29] sm:whitespace-nowrap dark:text-[#2EB04B]">
-                Journey Starts Here.
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 280 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-                >
-                  <path
-                    d="M4 9.5 C 86 3, 198 2, 276 7"
-                    stroke="#C9A45C"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'Your UAE Business Journey Starts Here.'
+              )}
             </h2>
 
             <p className="mt-4 max-w-md text-[14px] leading-[1.65] text-[#4A4E4B] dark:text-[#C1C8C1] sm:text-[15px]">
-              From your first business decision to establishing your presence in
-              the UAE, Takhlees is here to help you move forward with clarity and
-              confidence.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'From your first business decision to establishing your presence in the UAE, Takhlees is here to help you move forward with clarity and confidence.'
+              )}
             </p>
 
-            {/* Primary Magnetic Liquid-Glass CTA */}
+            {/* Primary magnetic Liquid-Glass CTA */}
             <m.div
               onPointerMove={handleCtaPointerMove}
               onPointerLeave={handleCtaPointerLeave}
@@ -355,7 +352,9 @@ export function UaeWithinReachSection() {
                 className="group/cta shadow-[0_14px_30px_-8px_rgba(6,61,41,0.42),0_0_0_1px_rgba(201,164,92,0.38)]"
               >
                 <Link href="/ae/contact">
-                  <span>Speak With Our Team</span>
+                  <span>
+                    {cmsText(cmsSection, 'cta_label', 'Speak With Our Team')}
+                  </span>
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#063D29] transition-transform duration-300 group-hover/cta:translate-x-0.5">
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>

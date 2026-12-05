@@ -27,6 +27,8 @@ import {
 import { MotionTiltCard } from '@/components/ui/motion-tilt-card';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { siteConfig } from '@/config/site';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 /* ━━━━━━━━━━━━━━━━━━ FORM SCHEMA ━━━━━━━━━━━━━━━━━━ */
 const contactSchema = z
@@ -260,9 +262,11 @@ function OrganicGlassRim({
 export function ContactSection({
   asPageHeading = false,
   eyebrowLabel = 'GET IN TOUCH',
+  cmsSection,
 }: {
   asPageHeading?: boolean;
   eyebrowLabel?: string;
+  cmsSection?: PublicPageSectionPayload;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -623,7 +627,7 @@ export function ContactSection({
                 className="h-px w-8 bg-gradient-to-r from-transparent to-[#C99726] dark:to-[#E0B13A]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#2B332E] dark:text-white/85">
-                {eyebrowLabel}
+                {cmsText(cmsSection, 'eyebrow', eyebrowLabel)}
               </span>
               <span
                 aria-hidden="true"
@@ -635,29 +639,15 @@ export function ContactSection({
               id="contact-heading"
               className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[36px] lg:text-[42px]"
             >
-              Let&apos;s Have a{' '}
-              <span className="relative inline-block font-bold italic text-[#087A42] dark:text-[#16A05A]">
-                Conversation
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-                >
-                  <path
-                    d="M3 9.5 C 65 3, 155 2.5, 217 6.5"
-                    stroke="#C99726"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(cmsSection, 'title', "Let's Have a Conversation")}
             </HeadingTag>
 
             <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[14.5px]">
-              We&apos;re open to talking to good people. Just say hello, and
-              we&apos;ll start productive cooperation. Start your own success
-              story.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                "We're open to talking to good people. Just say hello, and we'll start productive cooperation. Start your own success story."
+              )}
             </p>
           </m.div>
 
@@ -755,12 +745,20 @@ export function ContactSection({
                         </div>
                         <div className="space-y-0.5">
                           <h3 className="text-[14.5px] font-bold tracking-tight text-white">
-                            Address
+                            {cmsText(cmsSection, 'address_title', 'Address')}
                           </h3>
                           <p className="text-[12.5px] leading-relaxed text-white/86">
-                            Mussafah Ind. Area M-10
+                            {cmsText(
+                              cmsSection,
+                              'address_line_1',
+                              'Mussafah Ind. Area M-10'
+                            )}
                             <br />
-                            {contact.location}
+                            {cmsText(
+                              cmsSection,
+                              'address_line_2',
+                              contact.location
+                            )}
                           </p>
                           <a
                             href="https://maps.google.com/?q=Mussafah+Industrial+Area+M-10+Abu+Dhabi+UAE"
@@ -768,7 +766,13 @@ export function ContactSection({
                             rel="noopener noreferrer"
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
                           >
-                            <span>See Map</span>
+                            <span>
+                              {cmsText(
+                                cmsSection,
+                                'address_link_label',
+                                'See Map'
+                              )}
+                            </span>
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>
@@ -795,16 +799,22 @@ export function ContactSection({
                         </div>
                         <div className="space-y-0.5">
                           <h3 className="text-[14.5px] font-bold tracking-tight text-white">
-                            Email
+                            {cmsText(cmsSection, 'email_title', 'Email')}
                           </h3>
                           <p className="text-[12.5px] text-white/86">
-                            {contact.email}
+                            {cmsText(cmsSection, 'email', contact.email)}
                           </p>
                           <a
-                            href={`mailto:${contact.email}`}
+                            href={`mailto:${cmsText(cmsSection, 'email', contact.email)}`}
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
                           >
-                            <span>Say Hello</span>
+                            <span>
+                              {cmsText(
+                                cmsSection,
+                                'email_link_label',
+                                'Say Hello'
+                              )}
+                            </span>
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>
@@ -831,16 +841,22 @@ export function ContactSection({
                         </div>
                         <div className="space-y-0.5">
                           <h3 className="text-[14.5px] font-bold tracking-tight text-white">
-                            Phone
+                            {cmsText(cmsSection, 'phone_title', 'Phone')}
                           </h3>
                           <p className="text-[12.5px] text-white/86">
-                            {contact.phone}
+                            {cmsText(cmsSection, 'phone', contact.phone)}
                           </p>
                           <a
-                            href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                            href={`tel:${cmsText(cmsSection, 'phone', contact.phone).replace(/\s+/g, '')}`}
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
                           >
-                            <span>Call Now</span>
+                            <span>
+                              {cmsText(
+                                cmsSection,
+                                'phone_link_label',
+                                'Call Now'
+                              )}
+                            </span>
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>
@@ -1061,7 +1077,11 @@ export function ContactSection({
                             />
                           </div>
                           <h3 className="text-[20px] font-bold tracking-tight text-[#0B3B22] dark:text-white sm:text-[22px]">
-                            We&apos;d love to hear from you
+                            {cmsText(
+                              cmsSection,
+                              'form_title',
+                              "We'd love to hear from you"
+                            )}
                           </h3>
                         </div>
 
@@ -1386,7 +1406,13 @@ export function ContactSection({
                               </>
                             ) : (
                               <>
-                                <span>Send Message</span>
+                                <span>
+                                  {cmsText(
+                                    cmsSection,
+                                    'submit_label',
+                                    'Send Message'
+                                  )}
+                                </span>
                                 <ArrowRight
                                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                                   aria-hidden="true"

@@ -11,6 +11,8 @@ import HowItWorks, {
   type PinTone,
 } from '@/components/ui/how-it-works';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsList, cmsText } from '@/lib/cms/section-helpers';
 import {
   HOW_IT_WORKS_STEPS,
   type HowItWorksIconName,
@@ -30,20 +32,28 @@ const STEP_PIN_TONES: Record<string, PinTone> = {
   'step-03': 'charcoal',
 };
 
-export function HowItWorksSection() {
+export function HowItWorksSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useSectionInView(sectionRef);
   const shouldAnimate = !prefersReducedMotion && inView;
 
-  const steps: HowItWorksStep[] = HOW_IT_WORKS_STEPS.map((item) => ({
-    id: item.id,
-    number: item.number,
-    title: item.title,
-    description: item.description,
-    icon: STEP_ICONS[item.iconName],
-    pinTone: STEP_PIN_TONES[item.id] ?? 'green',
-  }));
+  const rawSteps = cmsList<Record<string, string>>(cmsSection, 'steps', []);
+  const steps: HowItWorksStep[] = HOW_IT_WORKS_STEPS.map((item, idx) => {
+    const override = rawSteps[idx];
+    return {
+      id: item.id,
+      number: override?.number || item.number,
+      title: override?.title || item.title,
+      description: override?.description || item.description,
+      icon: STEP_ICONS[item.iconName],
+      pinTone: STEP_PIN_TONES[item.id] ?? 'green',
+    };
+  });
 
   return (
     <section
@@ -259,7 +269,7 @@ export function HowItWorksSection() {
               />
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087A42] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(8,122,66,0.1)] backdrop-blur-md dark:border-[#16A05A]/35 dark:bg-[#0D1310]/75 dark:text-[#16A05A] dark:shadow-none">
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>HOW IT WORKS</span>
+                <span>{cmsText(cmsSection, 'eyebrow', 'HOW IT WORKS')}</span>
               </span>
               <span
                 aria-hidden="true"
@@ -271,28 +281,19 @@ export function HowItWorksSection() {
               id="how-it-works-heading"
               className="text-2xl font-bold leading-[1.14] tracking-tight text-[#171717] dark:text-white sm:text-3xl lg:text-[34px]"
             >
-              Three Simple Steps to{' '}
-              <span className="relative inline-block text-[#087A42] dark:text-[#16A05A]">
-                Grow Your Business
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 280 14"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
-                >
-                  <path
-                    d="M3 10.5 C 82 3.5, 196 2.5, 277 8"
-                    stroke="#C2242B"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'Three Simple Steps to Grow Your Business'
+              )}
             </h2>
 
             <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[#525252] dark:text-white/70 sm:text-sm">
-              A clear, guided process for setting up and growing your business
-              in the UAE.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'A clear, guided process for setting up and growing your business in the UAE.'
+              )}
             </p>
           </m.div>
 
@@ -330,20 +331,35 @@ export function HowItWorksSection() {
             <div className="relative z-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
               <div className="border-l-2 border-[#087A42] pl-4 dark:border-[#16A05A]">
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#087A42] dark:text-[#16A05A]">
-                  PERSONALIZED SUPPORT
+                  {cmsText(cmsSection, 'banner_eyebrow', 'PERSONALIZED SUPPORT')}
                 </p>
                 <h3 className="mt-1 text-lg font-bold tracking-tight text-[#171717] dark:text-white sm:text-xl">
-                  Your next step starts with the right guidance.
+                  {cmsText(
+                    cmsSection,
+                    'banner_title',
+                    'Your next step starts with the right guidance.'
+                  )}
                 </h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#404040] dark:text-white/75 sm:text-sm">
-                  Speak with a Takhlees consultant about your UAE business
-                  requirements.
+                  {cmsText(
+                    cmsSection,
+                    'banner_subtitle',
+                    'Speak with a Takhlees consultant about your UAE business requirements.'
+                  )}
                 </p>
               </div>
 
               <div className="shrink-0">
                 <LiquidButton variant="emerald" size="md" asChild>
-                  <Link href="/ae/contact">Talk to a Consultant</Link>
+                  <Link
+                    href={cmsText(cmsSection, 'banner_cta_href', '/ae/contact')}
+                  >
+                    {cmsText(
+                      cmsSection,
+                      'banner_cta_label',
+                      'Talk to a Consultant'
+                    )}
+                  </Link>
                 </LiquidButton>
               </div>
             </div>

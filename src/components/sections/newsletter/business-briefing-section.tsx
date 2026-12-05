@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 import { ThemeImage } from '@/components/ui/theme-image';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -34,17 +36,15 @@ const briefingSchema = z.object({
 
 type BriefingFormValues = z.infer<typeof briefingSchema>;
 
-const BRIEFING_HIGHLIGHTS = [
-  { icon: FileText, label: 'Regulatory\nUpdates' },
-  { icon: BarChart3, label: 'Business\nInsights' },
-  { icon: CalendarCheck2, label: 'Policy\nChanges' },
-] as const;
-
 /* Reused LiquidButton 9-layer beveled glass shadow system */
 const LIQUID_GLASS_BEVEL_SHADOW =
   'shadow-[0_0_6px_rgba(0,0,0,0.03),0_2px_6px_rgba(0,0,0,0.08),inset_3px_3px_0.5px_-3px_rgba(0,0,0,0.45),inset_-3px_-3px_0.5px_-3px_rgba(0,0,0,0.4),inset_1px_1px_1px_-0.5px_rgba(0,0,0,0.28),inset_-1px_-1px_1px_-0.5px_rgba(0,0,0,0.28),inset_0_0_6px_6px_rgba(0,0,0,0.06),inset_0_0_2px_2px_rgba(0,0,0,0.03),0_0_12px_rgba(255,255,255,0.22)] dark:shadow-[0_0_8px_rgba(0,0,0,0.06),0_2px_6px_rgba(0,0,0,0.14),inset_3px_3px_0.5px_-3.5px_rgba(255,255,255,0.09),inset_-3px_-3px_0.5px_-3.5px_rgba(255,255,255,0.55),inset_1px_1px_1px_-0.5px_rgba(255,255,255,0.38),inset_-1px_-1px_1px_-0.5px_rgba(255,255,255,0.38),inset_0_0_6px_6px_rgba(255,255,255,0.08),inset_0_0_2px_2px_rgba(255,255,255,0.04),0_0_12px_rgba(0,0,0,0.18)]';
 
-export function BusinessBriefingSection() {
+export function BusinessBriefingSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [resetCountdown, setResetCountdown] = React.useState<number | null>(
@@ -349,7 +349,13 @@ export function BusinessBriefingSection() {
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <span>THE TAKHLEES BUSINESS BRIEFING</span>
+                  <span>
+                    {cmsText(
+                      cmsSection,
+                      'eyebrow',
+                      'THE TAKHLEES BUSINESS BRIEFING'
+                    )}
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -362,40 +368,48 @@ export function BusinessBriefingSection() {
                 id="briefing-heading"
                 className="font-serif text-[38px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[46px] lg:text-[48px] xl:text-[52px]"
               >
-                <span className="block">Stay Ahead.</span>
-                <span className="block">
-                  Stay{' '}
-                  <span className="relative inline-block italic font-bold text-[#087A42] dark:text-[#16A05A]">
-                    Informed.
-                    {/* Thin Champagne-Gold Underline */}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 180 12"
-                      fill="none"
-                      className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full"
-                    >
-                      <path
-                        d="M2 9.5 C 55 3, 125 2.5, 178 6.5"
-                        stroke="#C99726"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </span>
+                {cmsText(cmsSection, 'title', 'Stay Ahead. Stay Informed.')}
               </h2>
 
               {/* Supporting Description */}
               <p className="mt-5 max-w-[430px] text-[14.5px] leading-[1.7] text-[#454846] dark:text-white/75 sm:text-[15.5px]">
-                Get the latest UAE business insights, regulatory updates and
-                practical guidance delivered straight to your inbox.
+                {cmsText(
+                  cmsSection,
+                  'subtitle',
+                  'Get the latest UAE business insights, regulatory updates and practical guidance delivered straight to your inbox.'
+                )}
               </p>
 
               {/* Three Compact Editorial Feature Highlights */}
               <div className="mt-8 grid w-full max-w-[440px] grid-cols-3 divide-x divide-[#C99726]/25 dark:divide-white/12">
-                {BRIEFING_HIGHLIGHTS.map(({ icon: Icon, label }) => (
+                {[
+                  {
+                    icon: FileText,
+                    label: cmsText(
+                      cmsSection,
+                      'highlight_1',
+                      'Regulatory Updates'
+                    ),
+                  },
+                  {
+                    icon: BarChart3,
+                    label: cmsText(
+                      cmsSection,
+                      'highlight_2',
+                      'Business Insights'
+                    ),
+                  },
+                  {
+                    icon: CalendarCheck2,
+                    label: cmsText(
+                      cmsSection,
+                      'highlight_3',
+                      'Policy Changes'
+                    ),
+                  },
+                ].map(({ icon: Icon, label }, idx) => (
                   <div
-                    key={label}
+                    key={idx}
                     className="flex flex-col items-center gap-2.5 px-2 text-center first:pl-0 last:pr-0"
                   >
                     {/* Small Liquid-Glass Icon Container */}
@@ -672,11 +686,18 @@ export function BusinessBriefingSection() {
 
                               <div>
                                 <h3 className="text-[20px] font-bold tracking-tight text-[#171B18] dark:text-white sm:text-[22px]">
-                                  Subscribe to Our Business Briefing
+                                  {cmsText(
+                                    cmsSection,
+                                    'card_title',
+                                    'Subscribe to Our Business Briefing'
+                                  )}
                                 </h3>
                                 <p className="mt-1 text-[13.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[14px]">
-                                  Your curated update on UAE business, compliance
-                                  and opportunities.
+                                  {cmsText(
+                                    cmsSection,
+                                    'card_subtitle',
+                                    'Your curated update on UAE business, compliance and opportunities.'
+                                  )}
                                 </p>
                               </div>
                             </div>
@@ -704,7 +725,11 @@ export function BusinessBriefingSection() {
                                     type="email"
                                     autoComplete="email"
                                     spellCheck={false}
-                                    placeholder="Enter your business email address"
+                                    placeholder={cmsText(
+                                      cmsSection,
+                                      'placeholder',
+                                      'Enter your business email address'
+                                    )}
                                     aria-invalid={Boolean(
                                       errors.email || serverError
                                     )}
@@ -763,7 +788,13 @@ export function BusinessBriefingSection() {
                                     </>
                                   ) : (
                                     <>
-                                      <span>Subscribe to the Briefing</span>
+                                      <span>
+                                        {cmsText(
+                                          cmsSection,
+                                          'cta_label',
+                                          'Subscribe to the Briefing'
+                                        )}
+                                      </span>
                                       <ArrowRight
                                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                                         aria-hidden="true"
@@ -782,7 +813,11 @@ export function BusinessBriefingSection() {
                                 aria-hidden="true"
                               />
                               <span>
-                                No spam. Just relevant UAE business updates.
+                                {cmsText(
+                                  cmsSection,
+                                  'privacy_note',
+                                  'No spam. Just relevant UAE business updates.'
+                                )}
                               </span>
                             </div>
                           </m.div>

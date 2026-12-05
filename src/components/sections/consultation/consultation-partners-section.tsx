@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { m, useReducedMotion } from 'motion/react';
 import { GOVERNMENT_PARTNERS } from './partners-data';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
 const MARQUEE_PARTNERS = [
   ...GOVERNMENT_PARTNERS,
@@ -11,7 +13,17 @@ const MARQUEE_PARTNERS = [
   ...GOVERNMENT_PARTNERS,
 ];
 
-export function ConsultationPartnersSection() {
+export function ConsultationPartnersSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const consultationPhoto = cmsMedia(
+    cmsSection,
+    'consultation_photo',
+    '/images/consultation/uae-consultation.webp',
+    'UAE corporate business setup consultant meeting with clients in Abu Dhabi office'
+  );
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -318,7 +330,7 @@ export function ConsultationPartnersSection() {
                 className="h-[1.5px] w-7 rounded-full bg-[#087A42] dark:bg-[#16A05A]"
               />
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#212121]/80 dark:text-white/75 sm:text-xs">
-                CONSULTATION
+                {cmsText(cmsSection, 'eyebrow', 'CONSULTATION')}
               </p>
             </div>
 
@@ -327,31 +339,20 @@ export function ConsultationPartnersSection() {
               id="consultation-heading"
               className="text-[28px] font-bold leading-[1.16] tracking-tight text-[#171717] dark:text-white sm:text-[34px] lg:text-[38px]"
             >
-              Make an Appointment
-              <br />
-              with{' '}
-              <span className="relative inline-block text-[#087A42] dark:text-[#16A05A]">
-                Our Consultant
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 240 14"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
-                >
-                  <path
-                    d="M3 10.5 C 68 3.5, 168 2.5, 237 8"
-                    stroke="#C2242B"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'Make an Appointment with Our Consultant'
+              )}
             </h2>
 
             {/* Description */}
             <p className="mt-5 max-w-md text-[14.5px] leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15.5px]">
-              Get expert guidance for your business setup, documentation and PRO
-              service needs in the UAE.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'Get expert guidance for your business setup, documentation and PRO service needs in the UAE.'
+              )}
             </p>
           </m.div>
 
@@ -402,14 +403,20 @@ export function ConsultationPartnersSection() {
                 }}
               >
                 <Image
-                  src="/images/consultation/uae-consultation.webp"
-                  alt="UAE corporate business setup consultant meeting with clients in Abu Dhabi office"
+                  src={consultationPhoto.url}
+                  alt={consultationPhoto.alt}
                   width={1376}
                   height={768}
                   sizes="(max-width: 1024px) 100vw, 580px"
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover object-center dark:brightness-[0.88] dark:contrast-[1.05]"
+                  unoptimized={consultationPhoto.is_custom}
+                  className="h-full w-full object-cover dark:brightness-[0.88] dark:contrast-[1.05]"
+                  style={{
+                    objectPosition: `${consultationPhoto.focusX}% ${consultationPhoto.focusY}%`,
+                    transform: `scale(${consultationPhoto.zoom})`,
+                    transformOrigin: `${consultationPhoto.focusX}% ${consultationPhoto.focusY}%`,
+                  }}
                 />
                 {/* Top edge seamless dissolve */}
                 <div
@@ -446,7 +453,11 @@ export function ConsultationPartnersSection() {
               className="h-[1px] w-10 rounded-full bg-[#087A42]/60 dark:bg-[#16A05A]/60 sm:w-16"
             />
             <h3 className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#087A42] dark:text-[#16A05A] sm:text-xs">
-              UAE AUTHORITIES &amp; GOVERNMENT PORTALS
+              {cmsText(
+                cmsSection,
+                'partners_heading',
+                'UAE AUTHORITIES & GOVERNMENT PORTALS'
+              )}
             </h3>
             <span
               aria-hidden="true"

@@ -4,11 +4,12 @@ import * as React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { IMPACT_METRICS } from './impact-data';
+import { IMPACT_METRICS, type ImpactMetric } from './impact-data';
 import { ImpactGlobeBackdrop } from './impact-globe-backdrop';
 import { ImpactStatCard, type OrbitalSlot } from './impact-stat-card';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsList, cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
-const TOTAL_ITEMS = IMPACT_METRICS.length;
 const DEFAULT_ACTIVE_INDEX = 2; // 500+ Business Collaborations
 
 interface LiquidGlassArrowButtonProps {
@@ -71,10 +72,17 @@ const LiquidGlassArrowButton = React.memo(function LiquidGlassArrowButton({
   );
 });
 
-function getOrbitalSlot(index: number, activeIndex: number): OrbitalSlot {
+function getOrbitalSlot(
+  index: number,
+  activeIndex: number,
+  totalItems: number
+): OrbitalSlot {
+  if (totalItems <= 0) return 'hidden';
   let diff = index - activeIndex;
-  if (diff > 2) diff -= TOTAL_ITEMS;
-  if (diff < -2) diff += TOTAL_ITEMS;
+  const half = totalItems / 2;
+  if (diff > half) diff -= totalItems;
+  if (diff < -half) diff += totalItems;
+  if (diff < -2 || diff > 2) return 'hidden';
   return diff as OrbitalSlot;
 }
 
@@ -87,17 +95,93 @@ function getOrbitalSlot(index: number, activeIndex: number): OrbitalSlot {
  * - Dedicated 3-card perspective deck + quick-select tabs (Tablet)
  * - Interactive Spotlight + 5-metric Bento matrix (Mobile)
  */
-export function ImpactSection() {
+export function ImpactSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const [activeIndex, setActiveIndex] = React.useState<number>(DEFAULT_ACTIVE_INDEX);
   const prefersReduced = !!useReducedMotion();
 
+  const metrics: ImpactMetric[] = React.useMemo(() => {
+    const rawList = cmsList<Record<string, string>>(cmsSection, 'metrics', []);
+    if (rawList.length === 0) {
+      return IMPACT_METRICS.map((base, idx) => ({
+        ...base,
+        mediaKey: `impact_${idx + 1}`,
+        imageZoom: 1,
+      }));
+    }
+    return rawList.map((override, idx) => {
+      const base = IMPACT_METRICS[idx % IMPACT_METRICS.length];
+      const mediaKey = override.media_key || `impact_${idx + 1}`;
+      const slot = cmsMedia(
+        cmsSection,
+        mediaKey,
+        base.image,
+        override.label || base.imageAlt
+      );
+      const rawDisplay = (override.value || '').trim();
+      const numMatch = rawDisplay.match(/^(\d+)(.*)$/);
+      const parsedVal = numMatch ? Number.parseInt(numMatch[1], 10) : NaN;
+      const parsedSuffix = numMatch
+        ? numMatch[2]
+        : (override.suffix ?? base.suffix);
+      const displayLabel = override.label || base.label;
+      return {
+        ...base,
+        id: mediaKey === `impact_${idx + 1}` ? base.id : mediaKey,
+        mediaKey,
+        value: Number.isFinite(parsedVal) ? parsedVal : base.value,
+        suffix: Number.isFinite(parsedVal) ? parsedSuffix : base.suffix,
+        label: displayLabel,
+        shortLabel: `${rawDisplay || `${base.value}${base.suffix}`} ${displayLabel}`,
+        description: override.description || base.description,
+        highlightTag: override.highlight_tag || base.highlightTag,
+        image: slot.url,
+        imageAlt: slot.alt,
+        objectPosition: `${slot.focusX}% ${slot.focusY}%`,
+        imageZoom: slot.zoom,
+      };
+    });
+  }, [cmsSection]);
+
+  const totalItems = metrics.length;
+  const safeActiveIndex = totalItems > 0 ? activeIndex % totalItems : 0;
+
+  const shortcutButtons = React.useMemo(() => {
+    const rawShortcuts = cmsList<Record<string, string>>(
+      cmsSection,
+      'shortcuts',
+      []
+    );
+    if (rawShortcuts.length === 0) {
+      return metrics.slice(0, 6).map((m, idx) => ({
+        label: m.shortLabel,
+        targetIndex: idx,
+        metric: m,
+      }));
+    }
+    return rawShortcuts.slice(0, 6).map((item, idx) => {
+      const foundIdx = metrics.findIndex(
+        (m) => m.mediaKey === item.target_key
+      );
+      const targetIndex = foundIdx >= 0 ? foundIdx : Math.min(idx, totalItems - 1);
+      return {
+        label: item.label || metrics[targetIndex]?.shortLabel || 'Metric',
+        targetIndex,
+        metric: metrics[targetIndex],
+      };
+    });
+  }, [cmsSection, metrics, totalItems]);
+
   const handlePrev = React.useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + TOTAL_ITEMS) % TOTAL_ITEMS);
-  }, []);
+    setActiveIndex((prev) => (prev - 1 + totalItems) % totalItems);
+  }, [totalItems]);
 
   const handleNext = React.useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % TOTAL_ITEMS);
-  }, []);
+    setActiveIndex((prev) => (prev + 1) % totalItems);
+  }, [totalItems]);
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -112,7 +196,7 @@ export function ImpactSection() {
     [handlePrev, handleNext]
   );
 
-  const activeMetric = IMPACT_METRICS[activeIndex];
+  const activeMetric = metrics[safeActiveIndex];
 
   return (
     <section
@@ -148,26 +232,16 @@ export function ImpactSection() {
             id="impact-section-heading"
             className="text-balance font-sans text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#171717] dark:text-white sm:text-[38px] lg:text-[42px]"
           >
-            Our Impact in{' '}
-            <span className="relative inline-block text-[#146736] dark:text-[#00A85A]">
-              <span>Numbers</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 14"
-                className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full"
-                fill="none"
-              >
-                <path
-                  d="M2 11 C46 3 125 1 178 4 C128 7 50 13 2 11 Z"
-                  className="fill-[#C2242B] dark:fill-[#D92332]"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'Our Impact in Numbers')}
           </h2>
 
           {/* Subtitle */}
           <p className="mt-4 text-pretty text-sm leading-relaxed text-neutral-600 dark:text-[#B5BEB9] sm:text-[15.5px]">
-            Trusted by thousands of businesses, investors, and families across all seven Emirates.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Trusted by thousands of businesses, investors, and families across all seven Emirates.'
+            )}
           </p>
         </m.header>
 
@@ -192,18 +266,18 @@ export function ImpactSection() {
               className="absolute left-1 xl:left-4 top-[134px] xl:top-[144px] z-50"
             />
 
-            {/* 5 Interactive Perspective Cards */}
-            {IMPACT_METRICS.map((metric, idx) => {
-              const slot = getOrbitalSlot(idx, activeIndex);
+            {/* 5 Interactive Perspective Cards Visible (Cycles Through All N Cards) */}
+            {metrics.map((metric, idx) => {
+              const slot = getOrbitalSlot(idx, safeActiveIndex, totalItems);
               return (
                 <ImpactStatCard
-                  key={metric.id}
+                  key={metric.mediaKey || metric.id}
                   metric={metric}
                   slot={slot}
                   variant="desktop"
-                  isActive={idx === activeIndex}
+                  isActive={idx === safeActiveIndex}
                   onSelect={() => setActiveIndex(idx)}
-                  delayMs={idx * 90}
+                  delayMs={Math.min(idx, 4) * 90}
                 />
               );
             })}
@@ -234,17 +308,17 @@ export function ImpactSection() {
               className="absolute left-0 top-[126px] z-50"
             />
 
-            {IMPACT_METRICS.map((metric, idx) => {
-              const slot = getOrbitalSlot(idx, activeIndex);
+            {metrics.map((metric, idx) => {
+              const slot = getOrbitalSlot(idx, safeActiveIndex, totalItems);
               return (
                 <ImpactStatCard
-                  key={metric.id}
+                  key={metric.mediaKey || metric.id}
                   metric={metric}
                   slot={slot}
                   variant="tablet"
-                  isActive={idx === activeIndex}
+                  isActive={idx === safeActiveIndex}
                   onSelect={() => setActiveIndex(idx)}
-                  delayMs={idx * 80}
+                  delayMs={Math.min(idx, 4) * 80}
                 />
               );
             })}
@@ -258,19 +332,19 @@ export function ImpactSection() {
           </div>
         </div>
 
-        {/* ================= DESKTOP & TABLET INTERACTIVE METRIC RAIL ================= */}
+        {/* ================= DESKTOP & TABLET INTERACTIVE METRIC RAIL (MAX 6 SHORTCUTS) ================= */}
         <div
           className="mt-4 hidden flex-wrap items-center justify-center gap-2 md:flex"
           role="group"
           aria-label="Jump to statistic"
         >
-          {IMPACT_METRICS.map((metric, idx) => {
-            const selected = idx === activeIndex;
+          {shortcutButtons.map((shortcut, sIdx) => {
+            const selected = shortcut.targetIndex === safeActiveIndex;
             return (
               <button
-                key={metric.id}
+                key={`${shortcut.targetIndex}-${sIdx}`}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => setActiveIndex(shortcut.targetIndex)}
                 aria-pressed={selected}
                 className={cn(
                   'cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#146736] dark:focus-visible:ring-[#00A85A] touch-manipulation',
@@ -279,19 +353,19 @@ export function ImpactSection() {
                     : 'border border-black/[0.08] bg-white/80 text-neutral-700 backdrop-blur-md hover:border-[#146736]/35 hover:text-[#146736] dark:border-white/[0.14] dark:bg-black/60 dark:text-neutral-300 dark:hover:border-[#00A85A]/55 dark:hover:text-white'
                 )}
               >
-                {metric.shortLabel}
+                {shortcut.label}
               </button>
             );
           })}
         </div>
 
-        {/* ================= MOBILE BESPOKE SPOTLIGHT + ALL-METRICS BENTO (< md) ================= */}
+        {/* ================= MOBILE BESPOKE SPOTLIGHT + SHORTCUT BENTO (< md) ================= */}
         <div className="mt-8 space-y-5 md:hidden">
           {/* Active Featured Showcase Stage */}
           <div className="relative mx-auto max-w-[340px]">
             <AnimatePresence mode="wait" initial={false}>
               <m.div
-                key={activeMetric.id}
+                key={activeMetric.mediaKey || activeMetric.id}
                 initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
@@ -317,7 +391,7 @@ export function ImpactSection() {
               />
 
               <span className="text-xs font-semibold text-neutral-600 dark:text-[#A5AAA7]" aria-live="polite">
-                {activeIndex + 1} / {TOTAL_ITEMS} — {activeMetric.highlightTag}
+                {safeActiveIndex + 1} / {totalItems} — {activeMetric.highlightTag}
               </span>
 
               <LiquidGlassArrowButton
@@ -329,19 +403,23 @@ export function ImpactSection() {
             </div>
           </div>
 
-          {/* All 5 Metrics Quick-Overview Bento Grid (Every number readable without hidden tabs) */}
+          {/* Capped Shortcut Bento Grid (Max 6 Buttons) */}
           <div className="grid grid-cols-2 gap-2.5">
-            {IMPACT_METRICS.map((metric, idx) => {
-              const selected = idx === activeIndex;
+            {shortcutButtons.map((shortcut, sIdx) => {
+              const metric = shortcut.metric;
+              const selected = shortcut.targetIndex === safeActiveIndex;
+              const isOddLast =
+                shortcutButtons.length % 2 === 1 &&
+                sIdx === shortcutButtons.length - 1;
               return (
                 <button
-                  key={metric.id}
+                  key={`mobile-${shortcut.targetIndex}-${sIdx}`}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(shortcut.targetIndex)}
                   aria-pressed={selected}
                   className={cn(
                     'flex min-h-[68px] cursor-pointer flex-col items-start justify-center rounded-2xl border p-3.5 text-left transition-[background-color,border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#146736] touch-manipulation',
-                    idx === 4 && 'col-span-2',
+                    isOddLast && 'col-span-2',
                     selected
                       ? 'border-[#146736] bg-[#146736]/10 shadow-sm dark:border-[#2EB04B] dark:bg-[#16A05A]/15'
                       : 'border-black/[0.08] bg-white/80 dark:border-white/10 dark:bg-[#111313]/85'

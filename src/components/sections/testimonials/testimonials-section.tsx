@@ -1,44 +1,26 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import {
-  Award,
-  Briefcase,
-  Building2,
-  CheckCircle2,
-  FileCheck2,
-  Globe,
-  Landmark,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { AlertCircle, MessageSquarePlus, RefreshCw } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { InfiniteSlider } from '@/components/ui/infinite-slider';
-import { ThemeImage } from '@/components/ui/theme-image';
-import { cn } from '@/lib/utils';
+import { PublicReviewModal } from '@/components/sections/testimonials/public-review-modal';
 import {
-  TESTIMONIAL_COLUMNS,
-  type TestimonialItem,
-  type TestimonialServiceIcon,
-} from './testimonials-data';
+  StarRatingDisplay,
+  TESTIMONIAL_SERVICE_ICONS,
+} from '@/components/sections/testimonials/testimonial-ui';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { distributeTestimonialsIntoColumns } from '@/lib/api/testimonials';
+import { cmsText } from '@/lib/cms/section-helpers';
+import { ThemeImage } from '@/components/ui/theme-image';
+import type { PublicTestimonial } from '@/types/testimonial.types';
+import { cn } from '@/lib/utils';
 
-const SERVICE_ICONS: Record<
-  TestimonialServiceIcon,
-  React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
-> = {
-  building: Building2,
-  shield: ShieldCheck,
-  'file-check': FileCheck2,
-  landmark: Landmark,
-  award: Award,
-  briefcase: Briefcase,
-  users: Users,
-  globe: Globe,
-  'check-circle': CheckCircle2,
-};
-
-function TestimonialCard({ item }: { item: TestimonialItem }) {
-  const Icon = SERVICE_ICONS[item.icon];
+function TestimonialCard({ item }: { item: PublicTestimonial }) {
+  const Icon =
+    TESTIMONIAL_SERVICE_ICONS[item.icon] ?? TESTIMONIAL_SERVICE_ICONS.building;
+  const altText = item.role ? `${item.name} — ${item.role}` : item.name;
 
   return (
     <figure
@@ -58,13 +40,16 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.45)_0%,transparent_70%)] transition-opacity duration-300 group-hover:opacity-90 dark:bg-[radial-gradient(circle,rgba(52,211,153,0.14)_0%,transparent_70%)]"
       />
 
-      {/* Decorative Green Opening Quotation Mark */}
-      <span
-        aria-hidden="true"
-        className="mb-2 block font-serif text-4xl leading-none tracking-tight text-[#087A42] dark:text-[#16A05A] select-none"
-      >
-        &ldquo;
-      </span>
+      {/* Top Row: Emerald Opening Quote + Gold Star Rating */}
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span
+          aria-hidden="true"
+          className="block select-none font-serif text-4xl leading-none tracking-tight text-[#087A42] dark:text-[#16A05A]"
+        >
+          &ldquo;
+        </span>
+        <StarRatingDisplay rating={item.rating ?? 5} size="xs" />
+      </div>
 
       <blockquote className="text-[14.5px] leading-[1.6] text-[#212121]/85 dark:text-white/85">
         {item.quote}
@@ -76,7 +61,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             {item.avatar ? (
               <AvatarImage
                 src={item.avatar}
-                alt={`${item.name} — ${item.role}`}
+                alt={altText}
                 loading="eager"
                 decoding="async"
               />
@@ -90,9 +75,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             <cite className="block truncate text-[13.5px] font-semibold not-italic text-[#171717] dark:text-white">
               {item.name}
             </cite>
-            <p className="truncate text-[12px] text-[#525252] dark:text-white/60">
-              {item.role}
-            </p>
+            {item.role ? (
+              <p className="truncate text-[12px] text-[#525252] dark:text-white/60">
+                {item.role}
+              </p>
+            ) : null}
           </div>
         </div>
 
@@ -107,9 +94,36 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
   );
 }
 
-export function TestimonialsSection() {
-  const [col1, col2, col3] = TESTIMONIAL_COLUMNS;
+export function TestimonialsSection({
+  cmsSection,
+  testimonials = [],
+  unavailable = false,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+  testimonials?: readonly PublicTestimonial[];
+  unavailable?: boolean;
+} = {}) {
+  const router = useRouter();
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+
+  const [col1, col2, col3] = useMemo<
+    [PublicTestimonial[], PublicTestimonial[], PublicTestimonial[]]
+  >(() => {
+    if (!testimonials || testimonials.length === 0) {
+      return [[], [], []];
+    }
+    return distributeTestimonialsIntoColumns(testimonials);
+  }, [testimonials]);
+
   const sectionRef = useRef<HTMLElement>(null);
+
+  const rawSpeed = Number(cmsText(cmsSection, 'marquee_speed', '34'));
+  const baseSpeed = Number.isFinite(rawSpeed)
+    ? Math.max(15, Math.min(80, Math.round(rawSpeed)))
+    : 34;
+  const col1Speed = baseSpeed;
+  const col2Speed = Math.max(12, baseSpeed - 6);
+  const col3Speed = Math.min(80, baseSpeed + 4);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -223,7 +237,7 @@ export function TestimonialsSection() {
               className="h-[1.5px] w-7 rounded-full bg-[#087A42] dark:bg-[#16A05A]"
             />
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#212121]/75 dark:text-white/75 sm:text-xs">
-              REAL EXPERIENCES <span className="mx-1.5 text-[#087A42] dark:text-[#16A05A]">&bull;</span> REAL TRUST
+              {cmsText(cmsSection, 'eyebrow', 'REAL EXPERIENCES • REAL TRUST')}
             </p>
             <span
               aria-hidden="true"
@@ -235,97 +249,136 @@ export function TestimonialsSection() {
             id="testimonials-heading"
             className="text-3xl font-bold tracking-tight text-[#171717] dark:text-white sm:text-4xl lg:text-[44px] lg:leading-[1.14]"
           >
-            Trusted by Businesses
-            <br />
-            Across the{' '}
-            <span className="relative inline-block italic">
-              <span className="text-[#C2242B] dark:text-[#E4002B]">U</span>
-              <span className="text-[#171717] dark:text-[#F5F5F2]">A</span>
-              <span className="text-[#00843D] dark:text-[#16A05A]">E.</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 14"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
-              >
-                <path
-                  d="M3 10.5 C 48 3.5, 128 2.5, 177 8.5"
-                  stroke="#C2242B"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'Trusted by Businesses Across the UAE.')}
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15.5px]">
-            Discover why businesses and individuals trust Takhlees for their
-            business setup, documentation and PRO service needs.
-          </p>
-        </div>
-
-        {/* 3-Column Vertical Infinite-Scrolling Marquee (2 Visible Rows) */}
-        <div
-          className="relative mt-10 h-[430px] overflow-hidden sm:mt-12 sm:h-[460px] lg:h-[470px]"
-          style={{
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%)',
-          }}
-        >
-          <div className="grid h-full grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {/* Column 1 — Scrolls Up */}
-            <div data-testid="testimonial-column-1" className="h-full overflow-hidden">
-              <InfiniteSlider
-                direction="vertical"
-                speed={34}
-                pauseOnHover
-                gap={20}
+          <div className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15.5px]">
+            <p>
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'Discover why businesses and individuals trust Takhlees for their business setup, documentation and PRO service needs.'
+              )}
+            </p>
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setReviewModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#087A42]/25 bg-white/80 px-4 py-2 text-xs font-semibold text-[#087A42] shadow-xs backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#087A42]/45 hover:bg-white hover:shadow-sm dark:border-[#2EB04B]/30 dark:bg-[#0D1E17]/80 dark:text-[#6EE7A8] dark:hover:bg-[#11271D]"
               >
-                {col1.map((item) => (
-                  <TestimonialCard key={item.id} item={item} />
-                ))}
-              </InfiniteSlider>
-            </div>
-
-            {/* Column 2 — Scrolls Down (Tablet & Desktop) */}
-            <div
-              data-testid="testimonial-column-2"
-              className="hidden h-full overflow-hidden md:block"
-            >
-              <InfiniteSlider
-                direction="vertical"
-                reverse
-                speed={28}
-                pauseOnHover
-                gap={20}
-              >
-                {col2.map((item) => (
-                  <TestimonialCard key={item.id} item={item} />
-                ))}
-              </InfiniteSlider>
-            </div>
-
-            {/* Column 3 — Scrolls Up (Desktop) */}
-            <div
-              data-testid="testimonial-column-3"
-              className="hidden h-full overflow-hidden lg:block"
-            >
-              <InfiniteSlider
-                direction="vertical"
-                speed={38}
-                pauseOnHover
-                gap={20}
-              >
-                {col3.map((item) => (
-                  <TestimonialCard key={item.id} item={item} />
-                ))}
-              </InfiniteSlider>
+                <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                Share Your Experience
+              </button>
             </div>
           </div>
         </div>
+
+        {/* 3-Column Vertical Infinite-Scrolling Marquee or Honest Empty/Maintenance State */}
+        {unavailable ? (
+          <div className="mx-auto mt-10 max-w-lg rounded-[24px] border border-[#087A42]/20 bg-white/80 p-8 text-center shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#0D1E17]/80">
+            <AlertCircle
+              className="mx-auto h-7 w-7 text-[#087A42] dark:text-[#6EE7A8]"
+              aria-hidden="true"
+            />
+            <p className="mt-3 text-sm font-semibold text-[#171717] dark:text-white">
+              Client reviews are temporarily unavailable.
+            </p>
+            <p className="mt-1 text-xs text-[#525252] dark:text-white/65">
+              Please check back shortly or retry loading live verified stories.
+            </p>
+            <button
+              type="button"
+              onClick={() => router.refresh()}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#087A42] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-110"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Retry
+            </button>
+          </div>
+        ) : testimonials.length === 0 ? (
+          <div className="mx-auto mt-10 max-w-lg rounded-[24px] border border-[#087A42]/20 bg-white/80 p-8 text-center shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#0D1E17]/80">
+            <p className="text-sm font-semibold text-[#171717] dark:text-white">
+              No verified client reviews published yet.
+            </p>
+            <p className="mt-1 text-xs text-[#525252] dark:text-white/65">
+              Be the first to share your experience with Takhlees Business.
+            </p>
+          </div>
+        ) : (
+          <div
+            className="relative mt-10 h-[430px] overflow-hidden sm:mt-12 sm:h-[460px] lg:h-[470px]"
+            style={{
+              maskImage:
+                'linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%)',
+            }}
+          >
+            <div className="grid h-full grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {/* Column 1 — Scrolls Up */}
+              <div data-testid="testimonial-column-1" className="h-full overflow-hidden">
+                {col1.length > 0 ? (
+                  <InfiniteSlider
+                    direction="vertical"
+                    speed={col1Speed}
+                    pauseOnHover
+                    gap={20}
+                  >
+                    {col1.map((item) => (
+                      <TestimonialCard key={item.id} item={item} />
+                    ))}
+                  </InfiniteSlider>
+                ) : null}
+              </div>
+
+              {/* Column 2 — Scrolls Down (Tablet & Desktop) */}
+              <div
+                data-testid="testimonial-column-2"
+                className="hidden h-full overflow-hidden md:block"
+              >
+                {col2.length > 0 ? (
+                  <InfiniteSlider
+                    direction="vertical"
+                    reverse
+                    speed={col2Speed}
+                    pauseOnHover
+                    gap={20}
+                  >
+                    {col2.map((item) => (
+                      <TestimonialCard key={item.id} item={item} />
+                    ))}
+                  </InfiniteSlider>
+                ) : null}
+              </div>
+
+              {/* Column 3 — Scrolls Up (Desktop) */}
+              <div
+                data-testid="testimonial-column-3"
+                className="hidden h-full overflow-hidden lg:block"
+              >
+                {col3.length > 0 ? (
+                  <InfiniteSlider
+                    direction="vertical"
+                    speed={col3Speed}
+                    pauseOnHover
+                    gap={20}
+                  >
+                    {col3.map((item) => (
+                      <TestimonialCard key={item.id} item={item} />
+                    ))}
+                  </InfiniteSlider>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      <PublicReviewModal
+        open={reviewModalOpen}
+        onClose={() => setReviewModalOpen(false)}
+        country="UAE"
+      />
     </section>
   );
 }

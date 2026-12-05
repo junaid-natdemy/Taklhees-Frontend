@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
 /*
  * Distinctive organic asymmetrical silhouette for Who We Are (different from AboutHero's arch).
@@ -19,7 +21,18 @@ function toNormalizedPath(path100: string): string {
 const WHO_DESKTOP_CLIP = toNormalizedPath(WHO_DESKTOP_MASK_100);
 const WHO_MOBILE_CLIP = toNormalizedPath(WHO_MOBILE_MASK_100);
 
-export function WhoWeAreSection() {
+export function WhoWeAreSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const officePhoto = cmsMedia(
+    cmsSection,
+    'office_photo',
+    '/images/consultation/uae-consultation.webp',
+    'UAE corporate business consultation meeting in a bright modern office'
+  );
+
   return (
     <section
       id="who-we-are"
@@ -93,7 +106,7 @@ export function WhoWeAreSection() {
                 className="h-[1.5px] w-7 rounded-full bg-[#075C3D] dark:bg-[#2EB04B]"
               />
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#454846] dark:text-[#929D95]">
-                WHO WE ARE
+                {cmsText(cmsSection, 'eyebrow', 'WHO WE ARE')}
               </span>
             </div>
 
@@ -102,34 +115,20 @@ export function WhoWeAreSection() {
               id="who-we-are-heading"
               className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F4F0E8] sm:text-[36px] lg:text-[42px]"
             >
-              More Than Services.
-              <br />
-              A Partner in Your
-              <br />
-              <span className="relative inline-block italic font-semibold text-[#075C3D] dark:text-[#2EB04B]">
-                Business Journey.
-                {/* Subtle Champagne-Gold Curved Underline */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 210 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-[78%]"
-                >
-                  <path
-                    d="M3 9.5 C 58 3, 148 2, 207 7"
-                    stroke="#C9A45C"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'More Than Services. A Partner in Your Business Journey.'
+              )}
             </h2>
 
             {/* Single Concise Supporting Paragraph */}
             <p className="mt-5 max-w-[445px] text-[14.5px] leading-[1.68] text-[#4A4E4B] dark:text-[#C1C8C1] sm:text-[15.5px]">
-              Takhlees Transactions is a UAE-based business services company
-              that helps entrepreneurs, investors and growing businesses
-              establish, manage and operate in the UAE with confidence.
+              {cmsText(
+                cmsSection,
+                'body',
+                'Takhlees Transactions is a UAE-based business services company that helps entrepreneurs, investors and growing businesses establish, manage and operate in the UAE with confidence.'
+              )}
             </p>
           </div>
 
@@ -184,13 +183,19 @@ export function WhoWeAreSection() {
                 }}
               >
                 <Image
-                  src="/images/consultation/uae-consultation.webp"
-                  alt="UAE corporate business consultation meeting in a bright modern office"
+                  src={officePhoto.url}
+                  alt={officePhoto.alt}
                   fill
                   sizes="(min-width: 1024px) 56vw, 92vw"
                   loading="eager"
                   decoding="async"
-                  className="object-cover object-center"
+                  unoptimized={officePhoto.is_custom}
+                  className="object-cover"
+                  style={{
+                    objectPosition: `${officePhoto.focusX}% ${officePhoto.focusY}%`,
+                    transform: `scale(${officePhoto.zoom})`,
+                    transformOrigin: `${officePhoto.focusX}% ${officePhoto.focusY}%`,
+                  }}
                 />
               </div>
             </div>

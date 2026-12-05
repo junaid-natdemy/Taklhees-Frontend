@@ -4,6 +4,39 @@ import Image from 'next/image';
 import { m, useReducedMotion } from 'motion/react';
 import { DIFFERENTIATION_PILLARS } from './what-sets-us-apart-data';
 import { WhatSetsUsApartPillar } from './what-sets-us-apart-pillar';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsList, cmsText } from '@/lib/cms/section-helpers';
+
+function resolveDifferentiationPillars(
+  cmsSection: Parameters<typeof cmsText>[0]
+) {
+  const rawPillars = cmsList(
+    cmsSection,
+    'pillars',
+    [] as Record<string, string>[]
+  );
+  return DIFFERENTIATION_PILLARS.map((base, idx) => {
+    const item = rawPillars[idx];
+    if (!item) return base;
+    const line1 =
+      typeof item.title_line_1 === 'string' && item.title_line_1.trim()
+        ? item.title_line_1.trim()
+        : base.titleLines[0];
+    const line2 =
+      typeof item.title_line_2 === 'string' && item.title_line_2.trim()
+        ? item.title_line_2.trim()
+        : base.titleLines[1];
+    const description =
+      typeof item.description === 'string' && item.description.trim()
+        ? item.description.trim()
+        : base.description;
+    return {
+      ...base,
+      titleLines: [line1, line2] as [string, string],
+      description,
+    };
+  });
+}
 
 /**
  * Section 03 — What Sets Us Apart
@@ -14,7 +47,11 @@ import { WhatSetsUsApartPillar } from './what-sets-us-apart-pillar';
  * 4) Four ascending 5-layer liquid glass arch pillars seated flush on the platform
  * 5) Centered editorial serif heading above
  */
-export function WhatSetsUsApartSection() {
+export function WhatSetsUsApartSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -85,7 +122,7 @@ export function WhatSetsUsApartSection() {
                 className="h-[1.5px] w-7 rounded-full bg-[#C9A45C]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#454846] dark:text-[#929D95]">
-                WHAT SETS US APART
+                {cmsText(cmsSection, 'eyebrow', 'WHAT SETS US APART')}
               </span>
             </div>
 
@@ -93,32 +130,19 @@ export function WhatSetsUsApartSection() {
               id="what-sets-us-apart-heading"
               className="font-serif text-[26px] font-semibold leading-[1.09] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] lg:text-[34px] xl:text-[38px]"
             >
-              <span className="block">Beyond Business Services.</span>
-              <span className="block">
-                Built Around{' '}
-                <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
-                  Your Success.
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 240 12"
-                    fill="none"
-                    className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-                  >
-                    <path
-                      d="M4 9.5 C 74 3, 174 2, 236 7"
-                      stroke="#C9A45C"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
+              {cmsText(
+                cmsSection,
+                'title',
+                'Beyond Business Services. Built Around Your Success.'
+              )}
             </h2>
 
             <p className="mx-auto mt-2 max-w-[520px] text-[12.5px] leading-[1.55] text-[#4A4E4B] dark:text-[#C1C8C1] lg:text-[13.5px] xl:text-[14px]">
-              More than paperwork and processes, we bring UAE expertise,
-              personalized support and a long-term commitment to your business
-              journey.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'More than paperwork and processes, we bring UAE expertise, personalized support and a long-term commitment to your business journey.'
+              )}
             </p>
           </header>
 
@@ -230,7 +254,7 @@ export function WhatSetsUsApartSection() {
             </m.div>
 
             {/* LAYER 4–6: Four Ascending Liquid Glass Pillars Seated ON the Platform */}
-            {DIFFERENTIATION_PILLARS.map((pillar, index) => (
+            {resolveDifferentiationPillars(cmsSection).map((pillar, index) => (
               <div
                 key={pillar.id}
                 style={{
@@ -283,40 +307,56 @@ export function WhatSetsUsApartSection() {
               className="h-[1.5px] w-6 rounded-full bg-[#C9A45C]"
             />
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#454846] dark:text-[#929D95]">
-              WHAT SETS US APART
+              {cmsText(cmsSection, 'eyebrow', 'WHAT SETS US APART')}
             </span>
           </div>
 
           <p className="font-serif text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8]">
-            Beyond Business Services. Built Around{' '}
-            <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
-              Your Success.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 240 12"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-              >
-                <path
-                  d="M4 9.5 C 74 3, 174 2, 236 7"
-                  stroke="#C9A45C"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(
+              cmsSection,
+              'title',
+              'Beyond Business Services. Built Around Your Success.'
+            ) === 'Beyond Business Services. Built Around Your Success.' ? (
+              <>
+                Beyond Business Services. Built Around{' '}
+                <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
+                  Your Success.
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 240 12"
+                    fill="none"
+                    className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
+                  >
+                    <path
+                      d="M4 9.5 C 74 3, 174 2, 236 7"
+                      stroke="#C9A45C"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </>
+            ) : (
+              cmsText(
+                cmsSection,
+                'title',
+                'Beyond Business Services. Built Around Your Success.'
+              )
+            )}
           </p>
 
           <p className="mx-auto mt-2.5 text-[13.5px] leading-[1.6] text-[#4A4E4B] dark:text-[#C1C8C1]">
-            More than paperwork and processes, we bring UAE expertise,
-            personalized support and a long-term commitment to your business
-            journey.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'More than paperwork and processes, we bring UAE expertise, personalized support and a long-term commitment to your business journey.'
+            )}
           </p>
         </div>
 
         {/* Vertical Stack of 4 Liquid Glass Pillars Seated on Compact Emerald Plinths */}
         <div className="mx-auto mt-7 flex max-w-sm flex-col gap-6">
-          {DIFFERENTIATION_PILLARS.map((pillar, index) => (
+          {resolveDifferentiationPillars(cmsSection).map((pillar, index) => (
             <div key={`mob-${pillar.id}`} className="relative">
               <WhatSetsUsApartPillar
                 pillar={pillar}

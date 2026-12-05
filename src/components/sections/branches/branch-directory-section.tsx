@@ -18,15 +18,19 @@ import { BranchNavigator } from './directory/branch-navigator';
 import { BranchCardGallery } from './directory/branch-card-gallery';
 import { BranchEmptyState } from './directory/branch-empty-state';
 import { useWarmImages } from '@/hooks/use-warm-images';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 const PAGE_SIZE = 5;
 
 interface BranchDirectorySectionProps {
   branches: readonly BranchItem[];
+  cmsSection?: PublicPageSectionPayload;
 }
 
 export function BranchDirectorySection({
   branches,
+  cmsSection,
 }: BranchDirectorySectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -316,7 +320,7 @@ export function BranchDirectorySection({
               <div className="lg:sticky lg:top-24 lg:col-span-5">
                 <div className="mb-3 flex items-center gap-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.23em] text-[#146736] dark:text-[#2EB04B]">
-                    OUR BRANCHES
+                    {cmsText(cmsSection, 'eyebrow', 'OUR BRANCHES')}
                   </span>
                   <span
                     aria-hidden="true"
@@ -328,30 +332,15 @@ export function BranchDirectorySection({
                   id="branch-directory-heading"
                   className="font-serif text-[32px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[38px] lg:text-[42px]"
                 >
-                  Explore All
-                  <br />
-                  Takhlees{' '}
-                  <span className="relative inline-block text-[#B88E44] dark:text-[#D2B475]">
-                    Branches
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 180 12"
-                      fill="none"
-                      className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-                    >
-                      <path
-                        d="M3 9.5 C 52 2.5, 130 2, 177 7"
-                        stroke="#C9A45C"
-                        strokeWidth="2.1"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
+                  {cmsText(cmsSection, 'title', 'Explore All Takhlees Branches')}
                 </h2>
 
                 <p className="mt-3.5 max-w-[440px] text-[14.5px] leading-[1.62] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15.5px]">
-                  Browse our complete network of {branches.length} branches and
-                  find the location that best suits your needs.
+                  {cmsText(
+                    cmsSection,
+                    'subtitle',
+                    `Browse our complete network of ${branches.length} branches and find the location that best suits your needs.`
+                  )}
                 </p>
 
                 {/* Shared Liquid-Glass Search, Filter & Sort Toolbar */}

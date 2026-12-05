@@ -14,13 +14,8 @@ import {
 } from 'lucide-react';
 import { MotionTiltCard } from '@/components/ui/motion-tilt-card';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
-
-const SERVICE_HIGHLIGHTS = [
-  { icon: Briefcase, label: 'Business\nLicensing' },
-  { icon: Users, label: 'Government\nRelations' },
-  { icon: FileText, label: 'Document\nClearance' },
-  { icon: Plane, label: 'Visa\nServices' },
-] as const;
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
 /* Normalized 0..100 organic asymmetric contour for the hero consultation visual */
 const VISUAL_ORGANIC_PATH_100 =
@@ -67,10 +62,47 @@ function EditorialWaterGlassDefs() {
   );
 }
 
-export function EditorialShowcaseSection() {
+export function EditorialShowcaseSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+
+  const eyebrow = cmsText(
+    cmsSection,
+    'eyebrow',
+    'BUSINESS SETUP & CORPORATE SERVICES IN UAE'
+  );
+  const title = cmsText(
+    cmsSection,
+    'title',
+    'Seamless Business Setup and PRO Services in the UAE'
+  );
+  const titleUaeMatch = title.match(/^(.*?)(\bUAE\.?)$/i);
+  const titleBeforeUae = titleUaeMatch ? titleUaeMatch[1] : title;
+  const titleUaeWord = titleUaeMatch ? titleUaeMatch[2] : '';
+  const description = cmsText(
+    cmsSection,
+    'description',
+    'Takhlees Transactions LLC delivers Mainland and Free Zone company formation, trade licensing, document clearing, visa processing and government liaison services across the UAE.'
+  );
+  const ctaLabel = cmsText(cmsSection, 'cta_label', 'Get a Consultation');
+  const ctaHref = cmsText(cmsSection, 'cta_href', '/ae/contact');
+  const showcasePhoto = cmsMedia(
+    cmsSection,
+    'showcase_photo',
+    '/images/consultation/uae-consultation.webp',
+    'UAE business setup and corporate PRO advisors reviewing company licensing documents with a client'
+  );
+  const pillars = [
+    { icon: Briefcase, label: cmsText(cmsSection, 'pillar_1', 'Business\nLicensing') },
+    { icon: Users, label: cmsText(cmsSection, 'pillar_2', 'Government\nRelations') },
+    { icon: FileText, label: cmsText(cmsSection, 'pillar_3', 'Document\nClearance') },
+    { icon: Plane, label: cmsText(cmsSection, 'pillar_4', 'Visa\nServices') },
+  ];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -266,23 +298,27 @@ export function EditorialShowcaseSection() {
                   aria-hidden="true"
                 />
                 <span className="relative z-10 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1F2722] dark:text-white/90 sm:text-[11px]">
-                  BUSINESS SETUP &amp; CORPORATE SERVICES IN UAE
+                  {eyebrow}
                 </span>
               </div>
 
               {/* Section H2 — Editorial Serif Typography */}
               <h2
                 id="editorial-showcase-heading"
-                className="font-serif text-[34px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[42px] lg:text-[42px] xl:text-[47px]"
+                className="text-balance font-serif text-[34px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[42px] lg:text-[42px] xl:text-[47px]"
               >
-                <span className="block">Seamless Business</span>
-                <span className="block sm:whitespace-nowrap">Setup and PRO Services</span>
-                <span className="block">
-                  in the{' '}
+                {titleBeforeUae}
+                {titleUaeWord ? (
                   <span className="relative inline-block italic font-bold">
-                    <span className={UAE_FLAG_LETTER_CLASS}>U</span>
-                    <span className={UAE_FLAG_LETTER_CLASS}>A</span>
-                    <span className={UAE_FLAG_LETTER_CLASS}>E</span>
+                    <span className={UAE_FLAG_LETTER_CLASS}>
+                      {titleUaeWord.slice(0, 1)}
+                    </span>
+                    <span className={UAE_FLAG_LETTER_CLASS}>
+                      {titleUaeWord.slice(1, 2)}
+                    </span>
+                    <span className={UAE_FLAG_LETTER_CLASS}>
+                      {titleUaeWord.slice(2)}
+                    </span>
                     {/* Subtle Champagne-Gold Underline */}
                     <svg
                       aria-hidden="true"
@@ -298,21 +334,19 @@ export function EditorialShowcaseSection() {
                       />
                     </svg>
                   </span>
-                </span>
+                ) : null}
               </h2>
 
               {/* Description */}
               <p className="mt-5 max-w-[470px] text-[14.5px] leading-[1.7] text-[#454846] dark:text-white/75 sm:text-[15.5px]">
-                Takhlees Transactions LLC delivers Mainland and Free Zone company
-                formation, trade licensing, document clearing, visa processing
-                and government liaison services across the UAE.
+                {description}
               </p>
 
               {/* Single Primary CTA — LiquidButton */}
               <div className="mt-7">
                 <LiquidButton variant="emerald" size="lg" asChild>
-                  <Link href="/ae/contact" className="group px-7 py-3.5 text-[14.5px] font-semibold">
-                    <span>Get a Consultation</span>
+                  <Link href={ctaHref} className="group px-7 py-3.5 text-[14.5px] font-semibold">
+                    <span>{ctaLabel}</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                       aria-hidden="true"
@@ -363,14 +397,20 @@ export function EditorialShowcaseSection() {
                       }}
                     >
                       <Image
-                        src="/images/consultation/uae-consultation.webp"
-                        alt="UAE business setup and corporate PRO advisors reviewing company licensing documents with a client"
+                        src={showcasePhoto.url}
+                        alt={showcasePhoto.alt}
                         width={1280}
                         height={800}
                         sizes="(max-width: 1024px) 100vw, 620px"
                         loading="eager"
                         decoding="async"
-                        className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                        unoptimized={showcasePhoto.is_custom}
+                        className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                        style={{
+                          objectPosition: `${showcasePhoto.focusX}% ${showcasePhoto.focusY}%`,
+                          transform: `scale(${showcasePhoto.zoom})`,
+                          transformOrigin: `${showcasePhoto.focusX}% ${showcasePhoto.focusY}%`,
+                        }}
                       />
                       {/* Subtle Emerald & Specular Glass Vignette */}
                       <div
@@ -464,7 +504,7 @@ export function EditorialShowcaseSection() {
               />
 
               <div className="relative z-10 grid grid-cols-2 divide-y divide-black/10 dark:divide-white/12 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-                {SERVICE_HIGHLIGHTS.map(({ icon: Icon, label }) => (
+                {pillars.map(({ icon: Icon, label }) => (
                   <div
                     key={label}
                     className="group/item flex flex-col items-center justify-center gap-2 px-3 py-2.5 text-center transition-colors duration-200 hover:bg-white/25 dark:hover:bg-white/[0.06] sm:rounded-2xl sm:py-1.5"

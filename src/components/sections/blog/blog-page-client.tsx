@@ -4,6 +4,7 @@ import { useCallback, useRef } from 'react';
 import { BlogArchiveClient } from '@/components/sections/blog/blog-archive-client';
 import { BlogEditorialHero } from '@/components/sections/blog/blog-editorial-hero';
 import type { BlogArticle } from '@/features/blog/types';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
 
 function JournalSectionWave({ position }: { position: 'top' | 'bottom' }) {
   const isTop = position === 'top';
@@ -102,8 +103,14 @@ function JournalSectionWave({ position }: { position: 'top' | 'bottom' }) {
 
 export function BlogPageClient({
   articles,
+  heroSection,
+  featuredSection,
+  archiveSection,
 }: {
   articles: readonly BlogArticle[];
+  heroSection?: PublicPageSectionPayload;
+  featuredSection?: PublicPageSectionPayload;
+  archiveSection?: PublicPageSectionPayload;
 }) {
   const archiveRef = useRef<HTMLDivElement>(null);
 
@@ -113,7 +120,12 @@ export function BlogPageClient({
 
   return (
     <>
-      <BlogEditorialHero articles={articles} onBrowseAll={scrollToArchive} />
+      <BlogEditorialHero
+        articles={articles}
+        onBrowseAll={scrollToArchive}
+        cmsSection={heroSection}
+        featuredSection={featuredSection}
+      />
 
       <div
         id="blog-archive"
@@ -123,7 +135,7 @@ export function BlogPageClient({
         <JournalSectionWave position="top" />
 
         <div className="mx-auto max-w-[1160px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
-          <BlogArchiveClient articles={articles} />
+          <BlogArchiveClient articles={articles} cmsSection={archiveSection} />
         </div>
 
         <JournalSectionWave position="bottom" />

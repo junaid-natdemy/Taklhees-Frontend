@@ -37,9 +37,14 @@ export const BLOG_HERO_COPY = {
     'Essential regulatory briefings, licensing roadmaps and advisory guides from our specialists.',
 } as const;
 
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
+
 export interface BlogEditorialHeroProps {
   articles: readonly BlogArticle[];
   onBrowseAll?: () => void;
+  cmsSection?: PublicPageSectionPayload;
+  featuredSection?: PublicPageSectionPayload;
 }
 
 function selectFeaturedTrio(articles: readonly BlogArticle[]): {
@@ -400,7 +405,35 @@ function FeaturedInsightCardContent({
  */
 export function BlogEditorialHero({
   articles,
+  cmsSection,
+  featuredSection,
 }: BlogEditorialHeroProps) {
+  const defaultHeroTitle = `${BLOG_HERO_COPY.headlineLine1} ${BLOG_HERO_COPY.headlineLine2Prefix} ${BLOG_HERO_COPY.headlineAccent}`;
+  const heroTitle = cmsText(cmsSection, 'title', defaultHeroTitle);
+  const eyebrow = cmsText(cmsSection, 'eyebrow', BLOG_HERO_COPY.eyebrow);
+  const subtitle = cmsText(cmsSection, 'subtitle', BLOG_HERO_COPY.description);
+  const scrollPrompt = cmsText(
+    cmsSection,
+    'scroll_prompt',
+    BLOG_HERO_COPY.scrollPrompt
+  );
+
+  const defaultFeaturedTitle = `${BLOG_HERO_COPY.expandedHeadingPrefix} ${BLOG_HERO_COPY.expandedHeadingAccent}`;
+  const featuredEyebrow = cmsText(
+    featuredSection,
+    'eyebrow',
+    BLOG_HERO_COPY.expandedEyebrow
+  );
+  const featuredTitle = cmsText(
+    featuredSection,
+    'title',
+    defaultFeaturedTitle
+  );
+  const featuredSubtitle = cmsText(
+    featuredSection,
+    'subtitle',
+    BLOG_HERO_COPY.expandedSubtitle
+  );
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
@@ -498,7 +531,7 @@ export function BlogEditorialHero({
                     className="h-px w-8 bg-gradient-to-r from-transparent to-[#C5A36A] sm:w-10"
                   />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#454846] dark:text-[#C1C8C1]">
-                    {BLOG_HERO_COPY.expandedEyebrow}
+                    {featuredEyebrow}
                   </span>
                   <span
                     aria-hidden="true"
@@ -507,15 +540,21 @@ export function BlogEditorialHero({
                 </div>
 
                 <h2 className="font-serif text-[28px] font-bold leading-tight tracking-[-0.02em] text-[#073D30] dark:text-[#F4F0E8] lg:text-[34px]">
-                  {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
-                  <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
-                    {BLOG_HERO_COPY.expandedHeadingAccent}
-                    <GoldAccentUnderline />
-                  </em>
+                  {featuredTitle === defaultFeaturedTitle ? (
+                    <>
+                      {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
+                      <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                        {BLOG_HERO_COPY.expandedHeadingAccent}
+                        <GoldAccentUnderline />
+                      </em>
+                    </>
+                  ) : (
+                    featuredTitle
+                  )}
                 </h2>
 
                 <p className="mt-1 max-w-xl text-[13px] text-[#202522]/80 dark:text-[#C5CEC8]">
-                  {BLOG_HERO_COPY.expandedSubtitle}
+                  {featuredSubtitle}
                 </p>
               </m.div>
             )}
@@ -528,25 +567,31 @@ export function BlogEditorialHero({
               >
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C5A36A]/45 bg-[#FBF8F1]/90 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#073D30] shadow-sm backdrop-blur-sm dark:border-[#C5A36A]/35 dark:bg-[#0D1E17]/85 dark:text-[#E5C158]">
                   <BookOpen className="h-3.5 w-3.5 text-[#C5A36A]" aria-hidden="true" />
-                  <span>{BLOG_HERO_COPY.eyebrow}</span>
+                  <span>{eyebrow}</span>
                 </div>
 
                 <h1
                   id="blog-hero-heading"
                   className="font-serif text-[42px] font-bold leading-[1.06] tracking-[-0.025em] text-[#073D30] dark:text-[#F4F0E8] lg:text-[52px] xl:text-[56px]"
                 >
-                  <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
-                  <span className="block">
-                    {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
-                    <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
-                      {BLOG_HERO_COPY.headlineAccent}
-                      <GoldAccentUnderline />
-                    </em>
-                  </span>
+                  {heroTitle === defaultHeroTitle ? (
+                    <>
+                      <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
+                      <span className="block">
+                        {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
+                        <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                          {BLOG_HERO_COPY.headlineAccent}
+                          <GoldAccentUnderline />
+                        </em>
+                      </span>
+                    </>
+                  ) : (
+                    heroTitle
+                  )}
                 </h1>
 
                 <p className="mt-4 max-w-[44ch] text-[15px] font-normal leading-relaxed text-[#202522]/85 dark:text-[#C5CEC8] lg:text-[16px]">
-                  {BLOG_HERO_COPY.description}
+                  {subtitle}
                 </p>
               </m.div>
             )}
@@ -659,7 +704,7 @@ export function BlogEditorialHero({
               className="mb-1 flex flex-col items-center gap-1 text-[#073D30]/80 dark:text-[#E9DFCF]/80"
             >
               <span className="text-[11px] font-semibold tracking-[0.06em]">
-                {BLOG_HERO_COPY.scrollPrompt}
+                {scrollPrompt}
               </span>
               <ChevronDown className="h-4 w-4 animate-bounce text-[#C5A36A]" />
             </m.div>
@@ -675,35 +720,47 @@ export function BlogEditorialHero({
         <div className="relative z-10 px-4 pb-8 sm:px-6">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#C5A36A]/45 bg-[#FBF8F1]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#073D30] dark:border-[#C5A36A]/35 dark:bg-[#0D1E17]/85 dark:text-[#E5C158]">
             <BookOpen className="h-3 w-3 text-[#C5A36A]" aria-hidden="true" />
-            <span>{BLOG_HERO_COPY.eyebrow}</span>
+            <span>{eyebrow}</span>
           </div>
 
           <h1 className="font-serif text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-[#073D30] dark:text-[#F4F0E8] sm:text-[38px]">
-            <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
-            <span className="block">
-              {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
-              <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
-                {BLOG_HERO_COPY.headlineAccent}
-                <GoldAccentUnderline />
-              </em>
-            </span>
+            {heroTitle === defaultHeroTitle ? (
+              <>
+                <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
+                <span className="block">
+                  {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
+                  <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                    {BLOG_HERO_COPY.headlineAccent}
+                    <GoldAccentUnderline />
+                  </em>
+                </span>
+              </>
+            ) : (
+              heroTitle
+            )}
           </h1>
 
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#202522]/85 dark:text-[#C5CEC8]">
-            {BLOG_HERO_COPY.description}
+            {subtitle}
           </p>
 
           {/* Mobile Section 02 Header */}
           <div className="mt-7 mb-3 text-center">
             <span className="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-[#454846] dark:text-[#C1C8C1]">
-              {BLOG_HERO_COPY.expandedEyebrow}
+              {featuredEyebrow}
             </span>
             <h2 className="mt-0.5 font-serif text-[24px] font-bold leading-tight text-[#073D30] dark:text-[#F4F0E8]">
-              {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
-              <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
-                {BLOG_HERO_COPY.expandedHeadingAccent}
-                <GoldAccentUnderline />
-              </em>
+              {featuredTitle === defaultFeaturedTitle ? (
+                <>
+                  {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
+                  <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                    {BLOG_HERO_COPY.expandedHeadingAccent}
+                    <GoldAccentUnderline />
+                  </em>
+                </>
+              ) : (
+                featuredTitle
+              )}
             </h2>
           </div>
 

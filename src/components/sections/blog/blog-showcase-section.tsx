@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { useWarmImages } from '@/hooks/use-warm-images';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 import {
   AnimatePresence,
   m,
@@ -202,7 +204,10 @@ function SupportingArticleCard({
   );
 }
 
-export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
+export function BlogShowcaseSection({
+  articles,
+  cmsSection,
+}: BlogShowcaseSectionProps & { cmsSection?: PublicPageSectionPayload }) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = React.useRef<HTMLElement>(null);
   const inView = useSectionInView(sectionRef);
@@ -486,7 +491,7 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
                 className="h-px w-8 bg-gradient-to-r from-transparent to-[#C99726] dark:to-[#E0B13A]"
               />
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2B332E] dark:text-white/85">
-                THE TAKHLEES JOURNAL
+                {cmsText(cmsSection, 'eyebrow', 'THE TAKHLEES JOURNAL')}
               </span>
               <span
                 aria-hidden="true"
@@ -498,29 +503,15 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
               id="blog-showcase-heading"
               className="font-serif text-[26px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[30px] lg:text-[34px]"
             >
-              Insights That Move{' '}
-              <span className="relative inline-block font-bold italic text-[#087A42] dark:text-[#16A05A]">
-                Business
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 180 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-                >
-                  <path
-                    d="M3 9.5 C 55 3, 125 2.5, 177 6.5"
-                    stroke="#C99726"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>{' '}
-              Forward
+              {cmsText(cmsSection, 'title', 'Insights That Move Business Forward')}
             </h2>
 
             <p className="mx-auto mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[13px]">
-              Explore valuable resources and the latest updates about Takhlees,
-              UAE business setup, trade licensing and compliance.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'Explore valuable resources and the latest updates about Takhlees, UAE business setup, trade licensing and compliance.'
+              )}
             </p>
           </m.header>
 
@@ -833,8 +824,10 @@ export function BlogShowcaseSection({ articles }: BlogShowcaseSectionProps) {
 
               {/* Separate Show All Articles Liquid Button */}
               <LiquidButton asChild variant="emerald" size="md">
-                <Link href="/ae/blog">
-                  <span>Show All Articles</span>
+                <Link href={cmsText(cmsSection, 'cta_href', '/ae/blog')}>
+                  <span>
+                    {cmsText(cmsSection, 'cta_label', 'Show All Articles')}
+                  </span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </LiquidButton>

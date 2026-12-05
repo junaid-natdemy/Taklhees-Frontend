@@ -92,7 +92,7 @@ export function AdminCapsuleNavbar({
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 px-3 pt-3 transition-[padding] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0',
+        'relative z-30 shrink-0 px-3 pt-3 pb-2 transition-[padding] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0',
         isCollapsed ? 'lg:pl-0 lg:pr-4' : 'lg:pl-3.5 lg:pr-4'
       )}
     >

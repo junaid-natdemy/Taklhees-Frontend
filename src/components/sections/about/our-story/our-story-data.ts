@@ -7,6 +7,8 @@ export interface StoryMilestone {
   imageSrc: string;
   imageAlt: string;
   imagePosition?: string;
+  imageFocus?: string;
+  imageZoom?: number;
 }
 
 /*

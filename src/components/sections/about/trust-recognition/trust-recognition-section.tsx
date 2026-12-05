@@ -22,8 +22,14 @@ import { EvidenceArchitecturalBackdrop } from './evidence-architectural-backdrop
 import { EvidenceEmeraldWave, EvidenceTopWave } from './evidence-emerald-wave';
 import { EvidenceDocumentDisplay } from './evidence-document-display';
 import { EvidenceArchiveIndex } from './evidence-archive-index';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
-export function TrustRecognitionSection() {
+export function TrustRecognitionSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useSectionInView(sectionRef, '150px');
@@ -95,7 +101,7 @@ export function TrustRecognitionSection() {
               className="h-[1.5px] w-7 rounded-full bg-[#C9A45C]"
             />
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#454846] dark:text-[#929D95]">
-              Trust & Recognition
+              {cmsText(cmsSection, 'eyebrow', 'Trust & Recognition')}
             </span>
           </div>
 
@@ -103,28 +109,15 @@ export function TrustRecognitionSection() {
             id="trust-recognition-heading"
             className="font-serif text-[26px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] sm:text-[32px] lg:text-[36px]"
           >
-            Proof Behind{' '}
-            <span className="relative inline-block font-semibold italic text-[#063D29] dark:text-[#2EB04B]">
-              Every Promise
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 240 12"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-              >
-                <path
-                  d="M4 9.5 C 74 3, 174 2, 236 7"
-                  stroke="#C9A45C"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'Proof Behind Every Promise')}
           </h2>
 
           <p className="mt-1.5 max-w-lg text-[13px] leading-[1.52] text-[#4A4E4B] dark:text-[#C1C8C1] lg:text-[13.5px]">
-            Our commitments are backed by regulatory approvals, industry
-            affiliations, and strong, long-standing relationships across the UAE.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Our commitments are backed by regulatory approvals, industry affiliations, and strong, long-standing relationships across the UAE.'
+            )}
           </p>
         </m.header>
 

@@ -46,7 +46,7 @@ export function AdminShell({
   }, []);
 
   return (
-    <div className="relative flex min-h-screen w-full overflow-x-clip bg-[#F6F3EB] text-[#171B18] dark:bg-[#050B08] dark:text-[#F4F1EA]">
+    <div className="relative flex h-screen w-full overflow-hidden bg-[#F6F3EB] text-[#171B18] dark:bg-[#050B08] dark:text-[#F4F1EA]">
       {/* Ambient architectural lighting canvas for glass refraction */}
       <div
         aria-hidden="true"
@@ -66,8 +66,8 @@ export function AdminShell({
         isSubdomain={isSubdomain}
       />
 
-      {/* Right Main Column with Curved Glass Navbar + Content */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+      {/* Right Main Column with Fixed Capsule Navbar + Independently Scrollable Workspace */}
+      <div className="relative z-10 flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <AdminCapsuleNavbar
           user={user}
           isSubdomain={isSubdomain}
@@ -77,7 +77,7 @@ export function AdminShell({
 
         <main
           className={cn(
-            'flex-1 px-3 py-5 transition-[padding] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0 lg:py-6',
+            'flex-1 overflow-y-auto px-3 pb-6 pt-3 transition-[padding] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0 lg:pb-8 lg:pt-4',
             isCollapsed ? 'lg:pl-5 lg:pr-4' : 'lg:pl-3.5 lg:pr-4'
           )}
         >

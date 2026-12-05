@@ -7,8 +7,12 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000,
-        refetchOnWindowFocus: false,
+        // Stale-While-Revalidate: cached data renders instantly on revisit (no skeleton flash),
+        // while silently checking for fresh server updates on mount, window focus, or reconnect.
+        staleTime: 0,
+        gcTime: 15 * 60 * 1000,
+        refetchOnWindowFocus: true,
+        refetchOnReconnect: true,
         retry: 1,
       },
     },

@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
@@ -16,7 +17,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { STORY_MILESTONES } from './our-story-data';
+import { STORY_MILESTONES, type StoryMilestone } from './our-story-data';
 import {
   OurStoryArchFrame,
   OurStoryMobileArchImage,
@@ -37,11 +38,34 @@ const TIMELINE_NODE_Y_PERCENT = [54, 68, 36, 54] as const;
 const TIMELINE_PROGRESS_STOPS = [0.1, 0.37, 0.64, 0.91] as const;
 const CHAPTER_SCROLL_TARGETS = [0.06, 0.36, 0.64, 0.9] as const;
 
-function getChapterFromProgress(progress: number): number {
-  if (progress < 0.24) return 0;
-  if (progress < 0.5) return 1;
-  if (progress < 0.76) return 2;
-  return 3;
+function getChapterFromProgress(progress: number, count: number): number {
+  if (count <= 1) return 0;
+  if (count === 4) {
+    if (progress < 0.24) return 0;
+    if (progress < 0.5) return 1;
+    if (progress < 0.76) return 2;
+    return 3;
+  }
+  const normalized = Math.max(0, Math.min(0.9999, progress / 0.88));
+  return Math.min(count - 1, Math.floor(normalized * count));
+}
+
+function getTimelineStopForIndex(index: number, count: number): number {
+  if (count === 4) return TIMELINE_PROGRESS_STOPS[index] ?? 0.1;
+  if (count <= 1) return 0.5;
+  return 0.1 + (index / (count - 1)) * 0.81;
+}
+
+function getScrollTargetForIndex(index: number, count: number): number {
+  if (count === 4) return CHAPTER_SCROLL_TARGETS[index] ?? 0.06;
+  if (count <= 1) return 0;
+  return 0.06 + (index / (count - 1)) * 0.84;
+}
+
+function getNodeYPercent(index: number, count: number): number {
+  if (count === 4) return TIMELINE_NODE_Y_PERCENT[index] ?? 50;
+  const wave = [54, 66, 38, 52, 66, 40, 54, 42];
+  return wave[index % wave.length] ?? 50;
 }
 
 /* Smoothly map normalized scroll progress [0..1] onto SVG pathLength [0.10..0.91] */
@@ -50,7 +74,63 @@ function getTimelineFillFromProgress(progress: number): number {
   return 0.1 + Math.min(1, clamped / 0.88) * 0.81;
 }
 
-export function OurStoryJourney() {
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsList, cmsMedia, cmsText } from '@/lib/cms/section-helpers';
+
+export function OurStoryJourney({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const milestones: readonly StoryMilestone[] = useMemo(() => {
+    const rawChapters = cmsList(
+      cmsSection,
+      'chapters',
+      [] as Record<string, string>[]
+    );
+    if (rawChapters.length === 0) return STORY_MILESTONES;
+
+    return rawChapters.map((item, idx) => {
+      const base = STORY_MILESTONES[idx];
+      const chapterNum = String(idx + 1).padStart(2, '0');
+      const mediaKey =
+        typeof item.media_key === 'string' && item.media_key.trim()
+          ? item.media_key.trim()
+          : `chapter_${idx + 1}`;
+      const fallbackSrc =
+        base?.imageSrc ?? '/images/about/journey-2010-beginning.webp';
+      const fallbackAlt =
+        base?.imageAlt ?? item.title ?? `Chapter ${chapterNum}`;
+      const media = cmsMedia(cmsSection, mediaKey, fallbackSrc, fallbackAlt);
+      const hasCustomFocus =
+        media.is_custom || media.focusX !== 50 || media.focusY !== 50;
+
+      return {
+        id: base?.id ?? `milestone-${idx + 1}`,
+        chapter: chapterNum,
+        year:
+          typeof item.year === 'string' && item.year.trim()
+            ? item.year.trim()
+            : base?.year ?? chapterNum,
+        title:
+          typeof item.title === 'string' && item.title.trim()
+            ? item.title.trim()
+            : base?.title ?? `Chapter ${chapterNum}`,
+        description:
+          typeof item.description === 'string' && item.description.trim()
+            ? item.description.trim()
+            : base?.description ?? '',
+        imageSrc: media.url,
+        imageAlt: media.alt || fallbackAlt,
+        imagePosition: base?.imagePosition,
+        imageFocus: hasCustomFocus
+          ? `${media.focusX}% ${media.focusY}%`
+          : undefined,
+        imageZoom: media.zoom !== 1 ? media.zoom : undefined,
+      };
+    });
+  }, [cmsSection]);
+
   const baseId = useId();
   const prefersReducedMotion = useReducedMotion();
 
@@ -70,7 +150,8 @@ export function OurStoryJourney() {
     mass: 0.45,
   });
 
-  const activeChapter = STORY_MILESTONES[activeIndex] ?? STORY_MILESTONES[0];
+  const safeActiveIndex = Math.min(activeIndex, milestones.length - 1);
+  const activeChapter = milestones[safeActiveIndex] ?? milestones[0];
 
   /*
    * Desktop & Tablet scroll-driven chapter controller:
@@ -106,7 +187,7 @@ export function OurStoryJourney() {
         return;
       }
 
-      const nextChapter = getChapterFromProgress(progress);
+      const nextChapter = getChapterFromProgress(progress, milestones.length);
       setActiveIndex((prev) => (prev === nextChapter ? prev : nextChapter));
     };
 
@@ -151,7 +232,7 @@ export function OurStoryJourney() {
       observer.disconnect();
       stopListening();
     };
-  }, [rawProgress]);
+  }, [rawProgress, milestones.length]);
 
   /*
    * Mobile vertical card observer:
@@ -182,16 +263,18 @@ export function OurStoryJourney() {
 
     cards.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [milestones.length]);
 
   const navigateToChapter = useCallback(
     (index: number) => {
       const clampedIndex = Math.max(
         0,
-        Math.min(STORY_MILESTONES.length - 1, index)
+        Math.min(milestones.length - 1, index)
       );
       setActiveIndex(clampedIndex);
-      rawProgress.set(TIMELINE_PROGRESS_STOPS[clampedIndex] ?? 0.1);
+      rawProgress.set(
+        getTimelineStopForIndex(clampedIndex, milestones.length)
+      );
 
       const runway = runwayRef.current;
       const sticky = stickyRef.current;
@@ -200,7 +283,10 @@ export function OurStoryJourney() {
       const runwayRect = runway.getBoundingClientRect();
       const stickyHeight = sticky.offsetHeight || window.innerHeight;
       const travelDistance = Math.max(1, runwayRect.height - stickyHeight);
-      const targetProgress = CHAPTER_SCROLL_TARGETS[clampedIndex] ?? 0.06;
+      const targetProgress = getScrollTargetForIndex(
+        clampedIndex,
+        milestones.length
+      );
       const targetScrollY = Math.max(
         0,
         window.scrollY + runwayRect.top + targetProgress * travelDistance
@@ -214,14 +300,14 @@ export function OurStoryJourney() {
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     },
-    [prefersReducedMotion, rawProgress]
+    [prefersReducedMotion, rawProgress, milestones.length]
   );
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
-    const count = STORY_MILESTONES.length;
+    const count = milestones.length;
     let nextIndex: number | null = null;
 
     if (event.key === 'ArrowRight') {
@@ -268,7 +354,7 @@ export function OurStoryJourney() {
                   className="h-[1.5px] w-7 rounded-full bg-[#C9A45C]"
                 />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#454846] dark:text-[#929D95]">
-                  OUR STORY &amp; JOURNEY
+                  {cmsText(cmsSection, 'eyebrow', 'OUR STORY & JOURNEY')}
                 </span>
               </div>
 
@@ -276,29 +362,15 @@ export function OurStoryJourney() {
                 id="our-story-heading"
                 className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] lg:text-[38px]"
               >
-                A Journey Built on{' '}
-                <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
-                  Trust.
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 150 12"
-                    fill="none"
-                    className="pointer-events-none absolute -bottom-1.5 left-0 h-2 w-full"
-                  >
-                    <path
-                      d="M3 9.5 C 44 3, 108 2, 147 7"
-                      stroke="#C9A45C"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
+                {cmsText(cmsSection, 'title', 'A Journey Built on Trust.')}
               </h2>
 
               <p className="mx-auto mt-2 max-w-[530px] text-[13.5px] leading-[1.58] text-[#4A4E4B] dark:text-[#C1C8C1] lg:text-[14.5px]">
-                From a focused beginning to a growing presence across the UAE,
-                our journey reflects a commitment to helping businesses move
-                forward with confidence.
+                {cmsText(
+                  cmsSection,
+                  'subtitle',
+                  'From a focused beginning to a growing presence across the UAE, our journey reflects a commitment to helping businesses move forward with confidence.'
+                )}
               </p>
             </header>
 
@@ -336,8 +408,8 @@ export function OurStoryJourney() {
                       }
                       className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A45C]"
                     >
-                      CHAPTER {activeChapter.chapter} / 0
-                      {STORY_MILESTONES.length}
+                      CHAPTER {activeChapter.chapter} /{' '}
+                      {String(milestones.length).padStart(2, '0')}
                     </m.p>
 
                     {/* Year Display */}
@@ -416,8 +488,8 @@ export function OurStoryJourney() {
               {/* RIGHT: Three-Layer UAE Sculpted Arch Photograph */}
               <div className="col-span-7">
                 <OurStoryArchFrame
-                  milestones={STORY_MILESTONES}
-                  activeIndex={activeIndex}
+                  milestones={milestones}
+                  activeIndex={safeActiveIndex}
                   sizes="(min-width: 1280px) 580px, (min-width: 1024px) 52vw, 54vw"
                   className="mx-auto max-w-[400px] lg:max-w-[540px] xl:max-w-[580px]"
                 />
@@ -478,12 +550,15 @@ export function OurStoryJourney() {
                 <div
                   role="tablist"
                   aria-label="Story milestones"
-                  className="-mt-[48px] relative z-10 grid grid-cols-4 gap-2 text-center"
+                  style={{
+                    gridTemplateColumns: `repeat(${milestones.length}, minmax(0, 1fr))`,
+                  }}
+                  className="-mt-[48px] relative z-10 grid gap-2 text-center"
                 >
-                  {STORY_MILESTONES.map((chapter, index) => {
-                    const isActive = activeIndex === index;
-                    const isVisited = index < activeIndex;
-                    const nodeTop = TIMELINE_NODE_Y_PERCENT[index] ?? 50;
+                  {milestones.map((chapter, index) => {
+                    const isActive = safeActiveIndex === index;
+                    const isVisited = index < safeActiveIndex;
+                    const nodeTop = getNodeYPercent(index, milestones.length);
 
                     return (
                       <button
@@ -584,34 +659,43 @@ export function OurStoryJourney() {
                 className="h-[1.5px] w-6 rounded-full bg-[#C9A45C]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#454846] dark:text-[#929D95]">
-                OUR STORY &amp; JOURNEY
+                {cmsText(cmsSection, 'eyebrow', 'OUR STORY & JOURNEY')}
               </span>
             </div>
 
             <p className="font-serif text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8]">
-              A Journey Built on{' '}
-              <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
-                Trust.
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 150 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
-                >
-                  <path
-                    d="M3 9.5 C 44 3, 108 2, 147 7"
-                    stroke="#C9A45C"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(cmsSection, 'title', 'A Journey Built on Trust.') ===
+              'A Journey Built on Trust.' ? (
+                <>
+                  A Journey Built on{' '}
+                  <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
+                    Trust.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 150 12"
+                      fill="none"
+                      className="pointer-events-none absolute -bottom-1 left-0 h-2 w-full"
+                    >
+                      <path
+                        d="M3 9.5 C 44 3, 108 2, 147 7"
+                        stroke="#C9A45C"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                </>
+              ) : (
+                cmsText(cmsSection, 'title', 'A Journey Built on Trust.')
+              )}
             </p>
 
             <p className="mx-auto mt-2.5 max-w-[400px] text-[13.5px] leading-[1.58] text-[#4A4E4B] dark:text-[#C1C8C1]">
-              From a focused beginning to a growing presence across the UAE, our
-              journey reflects a commitment to helping businesses move forward
-              with confidence.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'From a focused beginning to a growing presence across the UAE, our journey reflects a commitment to helping businesses move forward with confidence.'
+              )}
             </p>
           </div>
 
@@ -623,7 +707,7 @@ export function OurStoryJourney() {
               className="absolute bottom-6 left-[7px] top-3 w-[1.5px] bg-gradient-to-b from-[#07563D]/60 via-[#C9A45C]/55 to-[#063D29]/75"
             />
 
-            {STORY_MILESTONES.map((milestone, index) => {
+            {milestones.map((milestone, index) => {
               const isInViewActive = mobileActiveIndex === index;
 
               return (
@@ -664,7 +748,8 @@ export function OurStoryJourney() {
                   {/* Chapter Indicator Row */}
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#C9A45C]">
-                      CHAPTER {milestone.chapter} / 0{STORY_MILESTONES.length}
+                      CHAPTER {milestone.chapter} /{' '}
+                      {String(milestones.length).padStart(2, '0')}
                     </span>
                     <span
                       className={cn(

@@ -6,7 +6,8 @@ export type ImpactMetricId =
   | 'customers';
 
 export interface ImpactMetric {
-  id: ImpactMetricId;
+  id: ImpactMetricId | string;
+  mediaKey?: string;
   value: number;
   suffix: string;
   label: string;
@@ -16,6 +17,7 @@ export interface ImpactMetric {
   image: string;
   imageAlt: string;
   objectPosition: string;
+  imageZoom?: number;
   accentHue: 'emerald' | 'crimson' | 'gold';
 }
 

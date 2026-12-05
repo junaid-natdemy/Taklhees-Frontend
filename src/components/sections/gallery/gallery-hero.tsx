@@ -6,6 +6,8 @@ import {
 } from '@/components/ui/stack-spread-stage';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { TAKHLEES_GALLERY_HERO_ITEMS } from '@/features/gallery/data';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 interface CardGeometry {
   linearOffset: { x: number; y: number };
@@ -205,34 +207,50 @@ function GalleryHeroBottomWave() {
  * Scroll-driven Linear-to-Spatial Gallery Hero featuring genuine Takhlees
  * corporate photography transitioning around the central editorial headline.
  */
-export function GalleryHero() {
+export function GalleryHero({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const initialHeadline = cmsText(
+    cmsSection,
+    'initial_headline',
+    'Inside the World of Takhlees'
+  );
+
   return (
     <StackSpreadStage
       cards={GALLERY_HERO_CARDS}
-      initialEyebrow="TAKHLEES GALLERY · UAE"
+      initialEyebrow={cmsText(
+        cmsSection,
+        'initial_eyebrow',
+        'TAKHLEES GALLERY · UAE'
+      )}
       initialHeadline={
-        <>
-          Inside the World of{' '}
-          <em className="italic text-[#C99726] dark:text-[#E5C158]">
-            Takhlees
-          </em>
-        </>
-      }
-      initialSubheadline="A curated visual archive of our people, milestones, and landmark moments."
-      eyebrow="THE TAKHLEES JOURNAL"
-      headline={
-        <>
-          Moments That{' '}
-          <span className="block">
+        initialHeadline === 'Inside the World of Takhlees' ? (
+          <>
+            Inside the World of{' '}
             <em className="italic text-[#C99726] dark:text-[#E5C158]">
-              Shape
-            </em>{' '}
-            Our Story
-          </span>
-        </>
+              Takhlees
+            </em>
+          </>
+        ) : (
+          initialHeadline
+        )
       }
-      subheadline="People, milestones and moments from across our journey."
-      scrollHintLabel="SCROLL TO EXPLORE"
+      initialSubheadline={cmsText(
+        cmsSection,
+        'initial_subheadline',
+        'A curated visual archive of our people, milestones, and landmark moments.'
+      )}
+      eyebrow={cmsText(cmsSection, 'eyebrow', 'THE TAKHLEES JOURNAL')}
+      headline={cmsText(cmsSection, 'title', 'Moments That Shape Our Story')}
+      subheadline={cmsText(
+        cmsSection,
+        'subtitle',
+        'People, milestones and moments from across our journey.'
+      )}
+      scrollHintLabel={cmsText(cmsSection, 'scroll_hint', 'SCROLL TO EXPLORE')}
       scrollLengthDesktop={340}
       scrollLengthMobile={250}
       stackScale={0.74}

@@ -16,13 +16,17 @@ import PolaroidLineCarousel, {
 } from '@/components/ui/polaroid-line-carousel';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { FeaturedBranchItem } from '@/features/branches/branches-data';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 interface FeaturedBranchExperienceProps {
   featuredBranches: readonly FeaturedBranchItem[];
+  cmsSection?: PublicPageSectionPayload;
 }
 
 export function FeaturedBranchExperience({
   featuredBranches,
+  cmsSection,
 }: FeaturedBranchExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
   const slides: Slide[] = featuredBranches.map((branch) => ({
@@ -146,7 +150,7 @@ export function FeaturedBranchExperience({
               className="h-[1.5px] w-7 rounded-full bg-gradient-to-r from-transparent to-[#C2242B]/80 dark:to-[#C9A45C]"
             />
             <span className="text-[11px] font-semibold uppercase tracking-[0.23em] text-[#146736] dark:text-[#2EB04B]">
-              FEATURED BRANCH EXPERIENCE
+              {cmsText(cmsSection, 'eyebrow', 'FEATURED BRANCH EXPERIENCE')}
             </span>
             <span
               aria-hidden="true"
@@ -158,28 +162,15 @@ export function FeaturedBranchExperience({
             id="featured-branches-heading"
             className="font-serif text-[30px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[36px] md:text-[40px]"
           >
-            Explore Our{' '}
-            <span className="relative inline-block text-[#B88E44] dark:text-[#D2B475]">
-              Key Branches
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 240 12"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-              >
-                <path
-                  d="M4 9.5 C 74 2.5, 174 2, 236 7"
-                  stroke="#C9A45C"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'Explore Our Key Branches')}
           </h2>
 
           <p className="mx-auto mt-3 max-w-[510px] text-[14px] leading-[1.6] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15px]">
-            Take a closer look at selected Takhlees locations and discover the
-            people and places behind our branch network.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Take a closer look at selected Takhlees locations and discover the people and places behind our branch network.'
+            )}
           </p>
         </m.div>
       </div>

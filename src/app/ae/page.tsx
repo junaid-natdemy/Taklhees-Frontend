@@ -12,8 +12,10 @@ import { FaqSection } from '@/components/sections/faq/faq-section';
 import { ContactSection } from '@/components/sections/contact/contact-section';
 import { BusinessBriefingSection } from '@/components/sections/newsletter/business-briefing-section';
 import { getLandingBlogArticles } from '@/features/blog/data';
+import { getPublicPageContent } from '@/lib/api/pages';
+import { getPublicTestimonials } from '@/lib/api/testimonials';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
@@ -203,7 +205,11 @@ const jsonLd = {
 };
 
 export default async function UAEPage() {
-  const articles = await getLandingBlogArticles();
+  const [articles, cms, testimonialsResult] = await Promise.all([
+    getLandingBlogArticles(),
+    getPublicPageContent('home'),
+    getPublicTestimonials('UAE'),
+  ]);
 
   return (
     <>
@@ -211,18 +217,22 @@ export default async function UAEPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <UAEHero />
-      <ImpactSection />
-      <EditorialShowcaseSection />
-      <ServicesSection />
-      <HowItWorksSection />
-      <ConsultationPartnersSection />
-      <TestimonialsSection />
-      <LeadershipInsightsSection />
-      <BlogShowcaseSection articles={articles} />
-      <FaqSection />
-      <ContactSection />
-      <BusinessBriefingSection />
+      <UAEHero cmsSection={cms?.sections?.hero} />
+      <ImpactSection cmsSection={cms?.sections?.impact} />
+      <EditorialShowcaseSection cmsSection={cms?.sections?.editorial_showcase} />
+      <ServicesSection cmsSection={cms?.sections?.services_header} />
+      <HowItWorksSection cmsSection={cms?.sections?.how_it_works} />
+      <ConsultationPartnersSection cmsSection={cms?.sections?.consultation_partners} />
+      <TestimonialsSection
+        cmsSection={cms?.sections?.testimonials_header}
+        testimonials={testimonialsResult.testimonials}
+        unavailable={testimonialsResult.unavailable}
+      />
+      <LeadershipInsightsSection cmsSection={cms?.sections?.leadership_insights} />
+      <BlogShowcaseSection articles={articles} cmsSection={cms?.sections?.blog_header} />
+      <FaqSection cmsSection={cms?.sections?.faq} />
+      <ContactSection cmsSection={cms?.sections?.contact} />
+      <BusinessBriefingSection cmsSection={cms?.sections?.business_briefing} />
     </>
   );
 }

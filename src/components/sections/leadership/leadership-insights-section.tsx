@@ -11,6 +11,8 @@ import {
   LEADERSHIP_PROFILES,
   type LeadershipProfile,
 } from './leadership-data';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsList, cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
 /* ------------------------------------------------------------------ */
 /*  Torn-Paper SVG Paths (normalized 0..1 for objectBoundingBox clipPath
@@ -267,10 +269,33 @@ function FloatingQuotePanel({
   );
 }
 
-export function LeadershipInsightsSection() {
+export function LeadershipInsightsSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+
+  const rawLeaders = cmsList<Record<string, string>>(cmsSection, 'leaders', []);
+  const profiles: LeadershipProfile[] = LEADERSHIP_PROFILES.map((base, idx) => {
+    const override = rawLeaders[idx];
+    const slot = cmsMedia(
+      cmsSection,
+      `leader_${idx + 1}_portrait`,
+      base.portrait,
+      base.portraitAlt
+    );
+    return {
+      ...base,
+      name: override?.name || base.name,
+      role: override?.role || base.role,
+      quote: override?.quote || base.quote,
+      portrait: slot.url,
+      portraitAlt: slot.alt,
+    };
+  });
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -284,8 +309,8 @@ export function LeadershipInsightsSection() {
   }, []);
 
   const shouldAnimate = !prefersReducedMotion && inView;
-  const ceoProfile = LEADERSHIP_PROFILES[0];
-  const mdProfile = LEADERSHIP_PROFILES[1];
+  const ceoProfile = profiles[0];
+  const mdProfile = profiles[1];
 
   return (
     <section
@@ -502,7 +527,9 @@ export function LeadershipInsightsSection() {
               />
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#087A42]/30 bg-white/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087A42] shadow-xs backdrop-blur-md dark:border-[#16A05A]/35 dark:bg-[#0D1310]/85 dark:text-[#16A05A]">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>LEADERSHIP INSIGHTS</span>
+                <span>
+                  {cmsText(cmsSection, 'eyebrow', 'LEADERSHIP INSIGHTS')}
+                </span>
               </span>
               <span
                 aria-hidden="true"
@@ -514,28 +541,15 @@ export function LeadershipInsightsSection() {
               id="leadership-heading"
               className="text-3xl font-bold leading-[1.15] tracking-tight text-[#171717] dark:text-white sm:text-4xl lg:text-[42px]"
             >
-              Voices That Drive{' '}
-              <span className="relative inline-block italic text-[#087A42] dark:text-[#16A05A]">
-                Takhlees
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 180 12"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-                >
-                  <path
-                    d="M3 9.5 C 55 3, 125 2.5, 177 7"
-                    stroke="#C99726"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              {cmsText(cmsSection, 'title', 'Voices That Drive Takhlees')}
             </h2>
 
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15px]">
-              Perspectives from our leadership on our vision, values, and
-              commitment to business success in the UAE.
+              {cmsText(
+                cmsSection,
+                'subtitle',
+                'Perspectives from our leadership on our vision, values, and commitment to business success in the UAE.'
+              )}
             </p>
           </m.div>
 
@@ -636,7 +650,7 @@ export function LeadershipInsightsSection() {
 
           {/* MOBILE & TABLET RESPONSIVE EDITORIAL FLOW (< 1024px) */}
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:hidden">
-            {LEADERSHIP_PROFILES.map((profile, index) => (
+            {profiles.map((profile, index) => (
               <div key={profile.id} className="flex flex-col items-center">
                 <m.div
                   initial={

@@ -188,23 +188,38 @@ export function OurStoryArchFrame({
             const isCurrent = activeIndex === index;
 
             return (
-              <Image
+              <div
                 key={chapter.id}
-                src={chapter.imageSrc}
-                alt={chapter.imageAlt}
-                fill
-                loading="eager"
-                decoding="async"
-                sizes={sizes}
                 aria-hidden={!isCurrent}
                 className={cn(
-                  'object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                  chapter.imagePosition ?? 'object-center',
+                  'absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                   isCurrent
                     ? 'scale-100 opacity-100 motion-reduce:scale-100'
                     : 'scale-[1.025] opacity-0 motion-reduce:scale-100'
                 )}
-              />
+              >
+                <Image
+                  src={chapter.imageSrc}
+                  alt={chapter.imageAlt}
+                  fill
+                  unoptimized
+                  loading="eager"
+                  decoding="async"
+                  sizes={sizes}
+                  style={{
+                    objectPosition: chapter.imageFocus || undefined,
+                    transform:
+                      chapter.imageZoom && chapter.imageZoom !== 1
+                        ? `scale(${chapter.imageZoom})`
+                        : undefined,
+                    transformOrigin: chapter.imageFocus || '50% 50%',
+                  }}
+                  className={cn(
+                    'object-cover',
+                    !chapter.imageFocus && (chapter.imagePosition ?? 'object-center')
+                  )}
+                />
+              </div>
             );
           })}
 
@@ -302,12 +317,21 @@ export function OurStoryMobileArchImage({
             src={milestone.imageSrc}
             alt={milestone.imageAlt}
             fill
+            unoptimized
             loading="eager"
             decoding="async"
             sizes="(max-width: 767px) 92vw, 520px"
+            style={{
+              objectPosition: milestone.imageFocus || undefined,
+              transform:
+                milestone.imageZoom && milestone.imageZoom !== 1
+                  ? `scale(${milestone.imageZoom})`
+                  : undefined,
+              transformOrigin: milestone.imageFocus || '50% 50%',
+            }}
             className={cn(
               'object-cover',
-              milestone.imagePosition ?? 'object-center'
+              !milestone.imageFocus && (milestone.imagePosition ?? 'object-center')
             )}
           />
           <svg

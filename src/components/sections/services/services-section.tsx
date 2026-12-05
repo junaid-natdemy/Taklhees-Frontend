@@ -4,6 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Link from 'next/link';
 import Image from 'next/image';
 import { ThemeImage } from '@/components/ui/theme-image';
+import { LiquidButton } from '@/components/ui/liquid-glass-button';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
@@ -293,7 +296,11 @@ function ServiceCard({
   );
 }
 
-export function ServicesSection() {
+export function ServicesSection({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = useReducedMotion();
   const [mobileIndex, setMobileIndex] = useState(0);
   const totalServices = UAE_SERVICES.length;
@@ -397,7 +404,7 @@ export function ServicesSection() {
             />
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#087A42]/30 bg-white/80 px-3.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087A42] shadow-xs backdrop-blur-sm dark:border-[#16A05A]/35 dark:bg-[#0D1310]/85 dark:text-[#16A05A]">
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>OUR SERVICES</span>
+              <span>{cmsText(cmsSection, 'eyebrow', 'OUR SERVICES')}</span>
             </span>
             <span
               aria-hidden="true"
@@ -409,31 +416,19 @@ export function ServicesSection() {
             id="services-heading"
             className="text-2xl font-bold leading-[1.13] tracking-tight text-[#171717] dark:text-white sm:text-3xl lg:text-[36px]"
           >
-            Providing Comprehensive
-            <br />
-            Solutions for{' '}
-            <span className="relative inline-block text-[#087A42] dark:text-[#16A05A]">
-              Our Clients
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 14"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
-              >
-                <path
-                  d="M3 10.5 C 62 3.5, 152 2.5, 217 8"
-                  stroke="#C2242B"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(
+              cmsSection,
+              'title',
+              'Providing Comprehensive Solutions for Our Clients'
+            )}
           </h2>
 
           <p className="mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-[#525252] dark:text-white/70 sm:text-sm">
-            Takhlees Transactions LLC offers licenses, approvals, and
-            documentation for seamless company setup and regulatory support in
-            the UAE.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Takhlees Transactions LLC offers licenses, approvals, and documentation for seamless company setup and regulatory support in the UAE.'
+            )}
           </p>
         </m.div>
 
@@ -490,6 +485,29 @@ export function ServicesSection() {
               reducedMotion={prefersReducedMotion}
             />
           ))}
+        </div>
+
+        {/* Explore All Services CTA */}
+        <div className="mt-6 flex justify-center sm:mt-7">
+          <LiquidButton
+            variant="emerald"
+            size="sm"
+            asChild
+            className="h-9 px-4 text-xs"
+          >
+            <Link
+              href={cmsText(cmsSection, 'cta_href', '/ae/services')}
+              className="group"
+            >
+              <span>
+                {cmsText(cmsSection, 'cta_label', 'Explore All Services')}
+              </span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </LiquidButton>
         </div>
       </div>
     </section>

@@ -3824,3 +3824,277 @@ This document is the **single source of truth** for all architectural, database,
 - **Verification**:
   - `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` passed.
   - Playwright E2E verified `0.5x–1.8x` zoom slider, saving `hero.scale = 0.6`, public `/ae/branches/35` rendering uncropped `object-contain` with soft blurred ambient fill, and cleanup.
+
+
+
+---
+
+## Entry #191 — 8-Page Dynamic Content CMS Workspace (`/admin/content`) & Public Data Integration
+- **Date & Time**: 2026-12-04 15:13 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/lib/api/pages.ts` & `frontend-takhlees/src/lib/cms/section-helpers.ts` (`cmsText`, `cmsList`, `cmsMedia`)
+  - Created `frontend-takhlees/src/app/api/revalidate/pages/route.ts` (on-demand Next.js cache tag revalidation on section save/reset)
+  - Created `frontend-takhlees/src/app/admin/content/page.tsx`, `frontend-takhlees/src/app/admin/content/[pageSlug]/page.tsx`
+  - Created `frontend-takhlees/src/components/admin/content/content-pages-grid.tsx`, `page-section-editor.tsx`, `section-image-slot-editor.tsx`
+  - Updated `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx` (unlocked `content` live workspace module)
+  - Updated `/ae`, `/ae/about`, `/ae/services`, `/ae/branches`, `/ae/gallery`, `/ae/career`, `/ae/blog`, and `/ae/contact` pages + primary section components (`uae-hero.tsx`, `editorial-showcase-section.tsx`, `impact-section.tsx`, `leadership-insights-section.tsx`, `about-hero.tsx`, `branch-hero.tsx`, `gallery-hero.tsx`, `contact-hero.tsx`, `blog-editorial-hero.tsx`, `blog-page-client.tsx`)
+- **Problem Description**:
+  - Website text copy and editorial foreground images across `/ae/*` required developer deployments to update, while edits needed strict length caps and zero risk of altering locked background waves/skylines.
+- **Solution & Changes Applied**:
+  - Built `/admin/content` showing 8 Executive Suite page cards (`Home`, `About Us`, `Services`, `Branches`, `Gallery`, `Career`, `Blog`, `Contact`) and section-by-section editor pages with live character counters, factory reset, interactive zoom/focus foreground image croppers, and PostgreSQL persistence + instant cache revalidation.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0 warnings/errors`), and `npm run build` passed.
+
+
+---
+
+## Entry #192 — Fix Stale `.next` Assets & `ImpactSection` TDZ Initialization Error
+- **Date & Time**: 2026-12-04 15:16 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/impact/impact-section.tsx`
+- **Problem Description**:
+  - After CMS integration, Next.js dev server threw a stale `.next` asset `404` on `layout.css`/`main-app.js` and `ImpactSection` hit a temporal dead zone (`ReferenceError` accessing `metrics` inside `useMemo` in `IMPACT_METRICS.map(...)`).
+- **Solution & Changes Applied**:
+  - Fixed `useMemo` ordering/references inside `impact-section.tsx` (`L100-L103`) and cleared `.next` before restarting the Next.js dev server cleanly on port `3000`.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed with 0 errors.
+
+
+---
+
+## Entry #193 — Full 1:1 Sub-Element CMS Sync Across All 12 Home Sections, Services CTA (`size="sm"`) & Inner Pages
+- **Date & Time**: 2026-12-04 15:55 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/ae/page.tsx`, `src/app/ae/about/page.tsx`, `src/app/ae/branches/page.tsx`, `src/app/ae/gallery/page.tsx`, `src/app/ae/contact/page.tsx`
+  - `frontend-takhlees/src/components/sections/uae-hero.tsx`, `impact/impact-section.tsx`, `services/services-section.tsx`, `how-it-works/how-it-works-section.tsx`, `consultation/consultation-partners-section.tsx`, `testimonials/testimonials-section.tsx`, `leadership/leadership-insights-section.tsx`, `blog/blog-showcase-section.tsx`, `faq/faq-section.tsx`, `contact/contact-section.tsx`, `newsletter/business-briefing-section.tsx`
+  - `frontend-takhlees/src/components/sections/about/who-we-are/who-we-are-section.tsx`, `what-sets-us-apart/what-sets-us-apart-section.tsx`, `our-story/our-story-journey.tsx`, `trust-recognition/trust-recognition-section.tsx`, `within-reach/uae-within-reach-section.tsx`
+  - `frontend-takhlees/src/components/sections/branches/featured-branch-experience.tsx`, `branch-directory-section.tsx`, `gallery/gallery-exhibition-section.tsx`, `contact/contact-hero.tsx`
+- **Problem Description**:
+  - Sections 04–07 and 09–12 on `/ae` plus inner highlight pills (`Regulatory Updates`, `Business Insights`, `Policy Changes`), `Subscribe to Our Business Briefing`, `Explore All Services` CTA, and sub-cards on About/Branches/Gallery/Contact were still falling back to hardcoded JSX copy instead of reading CMS payloads.
+- **Solution & Changes Applied**:
+  - Wired all remaining Home sections, sub-cards, pills, banners, and inner `/ae/*` sections 1:1 to `cmsSection`, and added the compact `size="sm"` `Explore All Services` CTA button in `services-section.tsx`.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0 warnings/errors`), and HTTP `200` checks across all `/ae/*` routes passed.
+
+
+---
+
+## Entry #194 — Remove Confusing `Headline Prefix*` / `Title Prefix*` Inputs on Home
+- **Date & Time**: 2026-12-04 21:48 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/uae-hero.tsx`
+  - `frontend-takhlees/src/components/sections/editorial-showcase/editorial-showcase-section.tsx`
+- **Problem Description**:
+  - Separate `Headline Prefix*` and `Title Prefix*` fields confused non-developer admins when trying to edit full headlines.
+- **Solution & Changes Applied**:
+  - Updated `UAEHero` (`headline`) and `EditorialShowcaseSection` (`title`) to consume single unified text fields while preserving branded color/swoosh styling on the default wording (`UAE.` / `UAE`).
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed.
+
+
+---
+
+## Entry #195 — Floating Sticky `Page Sections` Sidebar & Non-Technical Page Route Dropdown (`CmsPageRouteSelect`)
+- **Date & Time**: 2026-12-04 21:54 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+- **Problem Description**:
+  - Scrolling long section forms caused the left `Page Sections` navigator to scroll off-screen, and raw URL inputs (`/ae/contact`, `/ae/services`) forced non-developer admins to memorize route paths.
+- **Solution & Changes Applied**:
+  - Added `lg:sticky lg:top-24` and scrollable height constraints (`lg:max-h-[calc(100vh-7.5rem)]`) to the left section navigator.
+  - Built `CmsPageRouteSelect` dropdown listing human-readable page destinations (`Home Page`, `About Us`, `Services`, `Branches`, `Gallery`, `Career`, `Blog & Insights`, `Contact Us`, `India Academy`) plus an optional custom link toggle.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed (`0 warnings/errors`).
+
+
+---
+
+## Entry #196 — Dynamic Impact Metric Cards, Max-6 Quick-Pick Filter Buttons, Single `Display Number`, Empty-on-Add & 1-Card + Separate `Card Photos` Pagination
+- **Date & Time**: 2026-12-04 22:19 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/lib/api/pages.ts`
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+  - `frontend-takhlees/src/components/admin/content/section-image-slot-editor.tsx`
+  - `frontend-takhlees/src/components/sections/impact/impact-data.ts`
+  - `frontend-takhlees/src/components/sections/impact/impact-stat-card.tsx`
+  - `frontend-takhlees/src/components/sections/impact/impact-section.tsx`
+- **Problem Description**:
+  - Impact section allowed only 5 fixed metrics, split `Suffix*` needlessly from `Display Number`, pre-filled cloned defaults when clicking `+ Add Metric Card`, and needed prev/next arrow navigation for viewing >6 cards while keeping Quick-Pick pills capped at 6 to protect responsive wrapping.
+- **Solution & Changes Applied**:
+  - Upgraded `ImpactSection` to support 5–24 dynamic metric cards with `< Prev` / `Next >` card arrows (`< >` controls) on `/ae`, plus up to 6 admin-configurable `quick_buttons` linked directly to chosen `metrics` cards via `metric_key`.
+  - Merged `value` + `suffix` into one `Display Number` field, made newly added cards/buttons initialize with empty inputs (`''`) and blank image uploader state, set `per_page=1` (`1` card visible at a time with `< >` arrows in admin), and moved metric photos into a dedicated `Card Photos` media section below.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0 warnings/errors`), and backend `apps.pages.tests` (`5 tests OK`) passed.
+
+
+---
+
+## Entry #197 — Complete CMS Wiring for About Us (`hero_photo`, Pillars, Dynamic Chapters), Gallery (2 Stages) & 3-Section Blog
+- **Date & Time**: 2026-12-05 09:39 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+  - `frontend-takhlees/src/components/sections/about/hero/about-hero.tsx`
+  - `frontend-takhlees/src/components/sections/about/what-sets-us-apart/what-sets-us-apart-section.tsx`
+  - `frontend-takhlees/src/components/sections/about/our-story/our-story-data.ts`, `our-story-arch-frame.tsx`, `our-story-journey.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`, `blog-archive-client.tsx`, `blog-page-client.tsx`
+  - `frontend-takhlees/src/app/ae/blog/page.tsx`
+- **Problem Description**:
+  - About Hero arch photo (`hero_photo`), What Sets Us Apart 4 pillars, Our Story chapters & arch photos, Gallery Hero opening stage (`Inside the World of Takhlees`), Featured Insights header on Blog, and the live Business Journal search bar / masthead were still disconnected from `/admin/content`.
+- **Solution & Changes Applied**:
+  - Wired `hero_photo` crop/zoom into desktop & mobile arch openings in `about-hero.tsx`, fixed 4 pillars (`title_line_1`, `title_line_2`, `description`) + mobile header in `what-sets-us-apart-section.tsx`, and dynamic 3–8 chapters + zoom/focus `Chapter Photos` + dynamic grid/scroll timeline math in `our-story-journey.tsx` & `our-story-arch-frame.tsx`.
+  - Wired `gallery-hero.tsx` Stage 1 & Stage 2 fields into `<StackSpreadStage />`.
+  - Wired all 3 Blog sections (`hero`, `featured_insights`, `journal_archive`) across `blog-editorial-hero.tsx`, `blog-archive-client.tsx`, `blog-page-client.tsx`, and `/ae/blog/page.tsx`.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0 warnings/errors`), Django `apps.pages.tests` (`5 tests OK`), and HTTP `200` checks across `/ae/about`, `/ae/gallery`, `/ae/blog`, and `/api/v1/pages/public/*` passed.
+
+
+---
+
+## Entry #198 — Adaptive Section Navigation to Eliminate Empty Sidebar Space on 1–4 Section Pages
+- **Date & Time**: 2026-12-05 09:50 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+- **Problem Description**:
+  - Using a permanent 4-column left `Page Sections` sidebar on pages with only 1–3 sections (`Services`, `Career`, `Gallery`, `Contact`, `Branches`, `Blog`) left large empty vertical space underneath the short section box.
+- **Solution & Changes Applied**:
+  - Extracted shared `SectionNavItem` component and made `PageSectionEditor` adaptive: 1-section pages render full-width with no switcher, 2–4 section pages render a sticky horizontal section tab bar above a full-width form, and 5+ section pages (`Home`, `About`) retain the 2-column floating vertical sidebar.
+- **Verification**:
+  - `npm run type-check` and `npm run lint` passed (`0 warnings/errors`).
+
+
+---
+
+## Entry #199 — Dedicated Scrollable Workspace Below `AdminCapsuleNavbar` (Fix Content Scrolling Above Navbar & Remove Solid Header Shield)
+- **Date & Time**: 2026-12-05 09:56 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-navbar.tsx`
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+- **Problem Description**:
+  - With document-level `window` scrolling, the `12px` transparent `pt-3` gap above the floating glass `AdminCapsuleNavbar` let scrolled form cards peek out above the top edge of the navbar; an initial flat `#F6F3EB` top-shield patch inside `<header>` fixed the peek-through but created an unwanted rectangular color seam over the ambient radial glow.
+- **Solution & Changes Applied**:
+  - Reverted the flat background shield inside `admin-capsule-navbar.tsx` (`relative z-30 shrink-0 px-3 pt-3 pb-2`) so the glass capsule floats cleanly over the uninterrupted ambient background.
+  - Refactored `AdminShell` (`admin-shell.tsx`) to `h-screen overflow-hidden` with `flex-1 overflow-y-auto` directly on `<main>` strictly **below** `<AdminCapsuleNavbar />`, so page content can never scroll behind or above the navbar.
+  - Adjusted sticky offsets inside `page-section-editor.tsx` (`sticky top-3` / `lg:sticky lg:top-4`) relative to the `<main>` scroll container.
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`next lint`, `0 warnings/errors`) passed.
+
+
+
+---
+
+## Entry #200 — Success Stories Admin Workspace (`/admin/success-stories`), WhatsApp-Style Circular Cropper, Star Ratings & Live `/ae` Public Review Submission
+- **Date & Time**: 2026-12-05 10:16 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/types/testimonial.types.ts`, `src/schemas/testimonial.schema.ts`, `src/services/testimonial.service.ts`, `src/hooks/useTestimonials.ts`, `src/lib/api/testimonials.ts`
+  - Created `frontend-takhlees/src/components/shared/circle-avatar-cropper.tsx` (`CircleAvatarCropper`: interactive drag-to-pan + `1x–3x` zoom inside circular spotlight mask exporting `320×320` WebP)
+  - Created `frontend-takhlees/src/components/sections/testimonials/testimonial-ui.tsx` (`StarRatingDisplay`, `StarRatingPicker`, `TESTIMONIAL_SERVICE_ICONS`)
+  - Created `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx`, `testimonial-form-drawer.tsx`, `src/app/admin/success-stories/page.tsx`
+  - Created `frontend-takhlees/src/components/sections/testimonials/public-review-modal.tsx` (`PublicReviewModal` for website visitors)
+  - Modified `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx` (unlocked `'success-stories'`), `src/app/api/revalidate/pages/route.ts` (added `testimonials` tag invalidation), `src/components/sections/testimonials/testimonials-section.tsx`, and `src/app/ae/page.tsx`
+- **Problem Description**:
+  - Client reviews on `/ae` (`"Trusted by Businesses Across the UAE."`) needed full Admin dashboard management under `Success Stories` with 1–5 star ratings, optional client role, WhatsApp/Instagram-style circular avatar cropping, separated `Admin Added` vs `Client Submitted` moderation queues, and an option for website visitors to submit reviews.
+- **Solution & Changes Applied**:
+  - Built `/admin/success-stories` with source separation tabs (`All Stories`, `Admin Added`, `Client Submitted` + live `Pending` badge), moderation status/region/search filters, 1-click **Approve & Publish / Hide** actions, and frosted `TestimonialFormDrawer`.
+  - Built shared `CircleAvatarCropper` (drag + zoom + `"Use Initials"` clear option) reused across both Admin and Public submission modals.
+  - Wired `/ae` (`TestimonialsSection`) to live Django testimonials auto-balanced across the 3 marquee columns, displaying gold 1–5 stars, optional role handling, and a `"Share Your Experience"` button opening `PublicReviewModal`.
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`0 warnings/errors`) passed.
+  - Verified `/api/v1/testimonials/?country=UAE` (`200`, `9` stories), `/api/v1/testimonials/admin/` (`401` unauth), `/ae` (`200`), and `/admin/success-stories` (`307` auth redirect).
+
+
+
+---
+
+## Entry #201 — Scope Approval Status to Client Submissions Only & 9-Card Show More / Show Less Pagination
+- **Date & Time**: 2026-12-05 10:22 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonial-form-drawer.tsx`
+- **Problem Description**:
+  - Approval/Rejection filters (`Pending Review`, `Approved`, `Hidden / Rejected`) appeared inside `All Stories`, `Admin Added`, and the admin creation modal even though admin-created stories never require approval, and previous/next pagination needed to be replaced with progressive 9-card Show More / Show Less expansion.
+- **Solution & Changes Applied**:
+  - Restricted the `Pending Review` / `Approved` / `Hidden / Rejected` status bar, status badges, and modal `Moderation Status` selector strictly to `Client Submitted` items (`source === 'user'`); admin-added stories automatically publish as `'approved'` and keep only the clean active visibility toggle.
+  - Replaced `Previous / Next` list pagination with `9`-card initial grid slicing (`INITIAL_VISIBLE_COUNT = 9`, `PAGE_STEP = 9`) paired with **Show More** (`+9` at a time) and **Show Less** buttons.
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`0 warnings/errors`) passed.
+
+
+
+---
+
+## Entry #202 — Column Picker (`Col 1–3`), Gap-Free Position Dropdown with Latest Order Badge & Marquee Loop Speed Slider
+- **Date & Time**: 2026-12-05 10:31 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/types/testimonial.types.ts`, `src/schemas/testimonial.schema.ts`, `src/services/testimonial.service.ts`, `src/hooks/useTestimonials.ts`, `src/lib/api/testimonials.ts`, `src/lib/api/pages.ts`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonial-form-drawer.tsx`, `testimonials-manager.tsx`
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+  - `frontend-takhlees/src/components/sections/testimonials/testimonials-section.tsx`
+- **Problem Description**:
+  - Admins needed to see the exact latest order per column, choose which marquee column (`1`, `2`, or `3`) a story renders in, prevent skipped order numbers (`#8 → #10`), and adjust the review marquee loop speed from Content CMS.
+- **Solution & Changes Applied**:
+  - Added `Column Placement` selector + live **`Last in Col X: #N`** badge + strict sequential `Position Order` dropdown (`1..last+1`) inside `TestimonialFormDrawer`, plus `Col 1/2/3` filter pills and `Col X • #0Y` badges in `TestimonialsManager`.
+  - Added `range` speed slider (`15` Slow ↔ `80` Fast, plus `Slow` / `Balanced` / `Fast` presets) in `PageSectionEditor` for `home.testimonials_header` (`marquee_speed`) and wired dynamic column speeds & per-column placement into `TestimonialsSection`.
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` passed with 0 warnings and 0 errors; live `/api/v1/testimonials/?country=UAE`, `/api/v1/pages/public/home/` (`marquee_speed: "34"`), and `/ae` (`200`) verified.
+
+
+
+---
+
+## Entry #203 — Replace `Sparkles` Icon in `PublicReviewModal` with `Award` (Zero-Sparkles Policy)
+- **Date & Time**: 2026-12-05 10:32 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/testimonials/public-review-modal.tsx`
+- **Problem Description**:
+  - `PublicReviewModal` used the `Sparkles` icon in its header badge, violating the project-wide zero-sparkles UI rule.
+- **Solution & Changes Applied**:
+  - Replaced `Sparkles` with `Award` across `public-review-modal.tsx` and verified zero `Sparkle*` icon usages remain in `src/`.
+- **Verification**:
+  - `grep -rn "Sparkle" src/` returned `0` matches; `npm run type-check` and `npm run lint` passed with `0` warnings/errors.
+
+
+
+---
+
+## Entry #204 — Layout-Matched Admin Skeleton Loaders & 5-Minute Query Cache Across Content CMS, Success Stories & Branches
+- **Date & Time**: 2026-12-05 10:38 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/admin/ui/admin-skeletons.tsx` (`AdminCardsGridSkeleton`, `AdminRowsSkeleton`, `AdminContentEditorSkeleton`, `AdminWorkspaceLoadingSkeleton`)
+  - Created `frontend-takhlees/src/app/admin/loading.tsx` (App Router loading boundary during SSR admin session transitions)
+  - Modified `frontend-takhlees/src/providers/query-provider.tsx` (`staleTime: 5m`, `gcTime: 15m` so revisits load immediately from TanStack Query cache after initial fetch)
+  - Modified `frontend-takhlees/src/components/admin/content/content-pages-grid.tsx` & `page-section-editor.tsx` (migrated raw `useEffect` fetches to `useQuery` with mutation cache invalidation + realistic 8-card and section editor skeletons)
+  - Modified `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx` & `branches/branches-manager.tsx` (replaced plain spinners/boxes with layout-matched 9-card story skeletons and 6-row branch skeletons)
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` passed with `0` warnings and `0` errors.
+
+
+
+---
+
+## Entry #205 — Stale-While-Revalidate (`SWR`) Background Sync & 30s Live Polling for Client Reviews
+- **Date & Time**: 2026-12-05 10:42 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/providers/query-provider.tsx`
+  - `frontend-takhlees/src/hooks/useTestimonials.ts`
+- **Problem Description**:
+  - With `staleTime: 5m` and `refetchOnWindowFocus: false`, external updates (such as public visitors submitting a new review on `/ae` or another admin session updating CMS sections) would not auto-refresh inside the 5-minute freshness window.
+- **Solution & Changes Applied**:
+  - Switched global `QueryClient` defaults in `query-provider.tsx` to `staleTime: 0`, `gcTime: 15m`, `refetchOnWindowFocus: true`, and `refetchOnReconnect: true`: first load shows skeletons, revisits display cached data instantaneously (`0ms`, no skeleton), and new server data updates seamlessly in the background.
+  - Enabled active-tab `30s` polling (`refetchInterval: 30_000`, `refetchIntervalInBackground: false`) on `useAdminTestimonials` and `useAdminTestimonialSummary` so incoming client-submitted reviews appear automatically.
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` passed with `0` warnings and `0` errors.
+
+
+
+---
+
+## Entry #206 — Remove Hardcoded Testimonial Mock Data & Clarify Website Region Labels (`/ae` vs `/in`)
+- **Date & Time**: 2026-12-05 10:44 (IST)
+- **Files Deleted / Modified**:
+  - Deleted `frontend-takhlees/src/components/sections/testimonials/testimonials-data.ts` (`TESTIMONIAL_COLUMNS` static mock data)
+  - Modified `frontend-takhlees/src/components/sections/testimonials/testimonials-section.tsx` & `src/app/ae/page.tsx` (removed mock fallback completely; displays honest inline unavailable/retry state if backend API is down and empty-state copy when 0 stories exist)
+  - Modified `frontend-takhlees/src/components/admin/testimonials/testimonial-form-drawer.tsx` & `testimonials-manager.tsx` (clarified Region choices as `UAE Website (/ae)`, `Both Websites (/ae & /in)`, and `India Academy (/in only)` so items targeting `/ae` aren't mistakenly saved as `INDIA`)
+- **Verification**:
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`0 warnings/errors`) passed.

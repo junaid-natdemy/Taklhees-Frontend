@@ -22,9 +22,11 @@ const METRIC_ICONS: Record<ImpactMetricId, LucideIcon> = {
   customers: Smile,
 };
 
-export type OrbitalSlot = -2 | -1 | 0 | 1 | 2;
+export type OrbitalSlot = -2 | -1 | 0 | 1 | 2 | 'hidden';
 
 const SLOT_TRANSFORM_CLASSES: Record<OrbitalSlot, string> = {
+  hidden:
+    'z-0 pointer-events-none opacity-0 [transform:perspective(1200px)_translate3d(0,40px,0)_scale(0.68)]',
   [-2]:
     'z-10 opacity-92 [transform:perspective(1200px)_translate3d(-322px,26px,0)_scale(0.81)_rotateY(20deg)] xl:[transform:perspective(1200px)_translate3d(-418px,26px,0)_scale(0.83)_rotateY(20deg)] hover:opacity-100',
   [-1]:
@@ -38,6 +40,8 @@ const SLOT_TRANSFORM_CLASSES: Record<OrbitalSlot, string> = {
 };
 
 const TABLET_SLOT_CLASSES: Record<OrbitalSlot, string> = {
+  hidden:
+    'z-0 pointer-events-none opacity-0 [transform:perspective(1100px)_translate3d(0,36px,0)_scale(0.68)]',
   [-2]:
     'z-0 pointer-events-none opacity-0 [transform:perspective(1100px)_translate3d(-260px,24px,0)_scale(0.76)_rotateY(22deg)]',
   [-1]:
@@ -71,7 +75,7 @@ export const ImpactStatCard = React.memo(function ImpactStatCard({
   onSelect,
   delayMs = 0,
 }: ImpactStatCardProps) {
-  const Icon = METRIC_ICONS[metric.id];
+  const Icon = METRIC_ICONS[metric.id as ImpactMetricId] ?? Building2;
 
   const slotClasses =
     variant === 'desktop'
@@ -84,6 +88,7 @@ export const ImpactStatCard = React.memo(function ImpactStatCard({
 
   return (
     <article
+      aria-hidden={slot === 'hidden' ? true : undefined}
       className={cn(
         'group text-center select-none',
         isPositionedCard
@@ -115,22 +120,30 @@ export const ImpactStatCard = React.memo(function ImpactStatCard({
             isActive ? 'top-0' : 'top-[32%]'
           )}
         >
-          <Image
-            src={metric.image}
-            alt={metric.imageAlt}
-            fill
-            loading="eager"
-            decoding="async"
-            unoptimized
-            sizes="(max-width: 767px) 92vw, 250px"
-            style={{ objectPosition: metric.objectPosition }}
-            className={cn(
-              'object-cover transition-transform duration-500 will-change-transform',
-              isActive
-                ? 'scale-[1.03] opacity-75 saturate-[1.05] group-hover:scale-[1.07]'
-                : 'opacity-85 saturate-[0.95] group-hover:scale-[1.05] dark:opacity-75'
-            )}
-          />
+          <div
+            className="relative h-full w-full"
+            style={{
+              transform: `scale(${metric.imageZoom ?? 1})`,
+              transformOrigin: metric.objectPosition,
+            }}
+          >
+            <Image
+              src={metric.image}
+              alt={metric.imageAlt}
+              fill
+              loading="eager"
+              decoding="async"
+              unoptimized
+              sizes="(max-width: 767px) 92vw, 250px"
+              style={{ objectPosition: metric.objectPosition }}
+              className={cn(
+                'object-cover transition-transform duration-500 will-change-transform',
+                isActive
+                  ? 'scale-[1.03] opacity-75 saturate-[1.05] group-hover:scale-[1.07]'
+                  : 'opacity-85 saturate-[0.95] group-hover:scale-[1.05] dark:opacity-75'
+              )}
+            />
+          </div>
         </div>
 
         {/* 2. Layered Photographic Readability Scrims & Specular Atmospheric Depth */}

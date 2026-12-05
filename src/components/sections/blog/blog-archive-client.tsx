@@ -14,6 +14,8 @@ import {
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useWarmImages } from '@/hooks/use-warm-images';
 import type { BlogArticle } from '@/features/blog/types';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 const EDITORIAL_PAGE_SIZE = 5;
 
@@ -313,15 +315,42 @@ function HorizontalFeatureArticle({ article }: { article: BlogArticle }) {
   );
 }
 
-function BusinessJournalMasthead() {
+function BusinessJournalMasthead({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+}) {
+  const publicationLabel = cmsText(
+    cmsSection,
+    'publication_label',
+    'THE TAKHLEES BUSINESS PUBLICATION'
+  );
+  const title = cmsText(cmsSection, 'title', 'Business Journal');
+  const subtitle = cmsText(
+    cmsSection,
+    'subtitle',
+    'UAE BUSINESS INSIGHTS · REGULATIONS · LICENSING · COMPLIANCE'
+  );
+  const tagline = cmsText(
+    cmsSection,
+    'tagline',
+    'Insights for Doing Business in the UAE'
+  );
+
   return (
     <header className="relative pb-2.5">
       <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
         {/* Left Block: Publication Identity */}
         <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
           <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#2B332E] dark:text-[#C5CEC8]">
-            THE TAKHLEES
-            <span className="block">BUSINESS PUBLICATION</span>
+            {publicationLabel === 'THE TAKHLEES BUSINESS PUBLICATION' ? (
+              <>
+                THE TAKHLEES
+                <span className="block">BUSINESS PUBLICATION</span>
+              </>
+            ) : (
+              publicationLabel
+            )}
           </p>
         </div>
 
@@ -345,10 +374,16 @@ function BusinessJournalMasthead() {
               className="hidden h-px w-8 bg-gradient-to-r from-transparent to-[#C9A45C]/75 sm:block md:w-12"
             />
             <h2 className="font-serif text-[26px] font-bold leading-none tracking-[-0.02em] text-[#063D30] dark:text-[#F4F0E8] sm:text-[32px] lg:text-[36px]">
-              Business{' '}
-              <em className="italic text-[#C9A45C] dark:text-[#E5C158]">
-                Journal
-              </em>
+              {title === 'Business Journal' ? (
+                <>
+                  Business{' '}
+                  <em className="italic text-[#C9A45C] dark:text-[#E5C158]">
+                    Journal
+                  </em>
+                </>
+              ) : (
+                title
+              )}
             </h2>
             <span
               aria-hidden="true"
@@ -357,15 +392,21 @@ function BusinessJournalMasthead() {
           </div>
 
           <p className="mt-1.5 text-[8.5px] font-semibold uppercase tracking-[0.26em] text-[#2B332E]/85 dark:text-[#B8C2BC] sm:text-[9.5px]">
-            UAE BUSINESS INSIGHTS · REGULATIONS · LICENSING · COMPLIANCE
+            {subtitle}
           </p>
         </div>
 
         {/* Right Block: Editorial Tagline */}
         <div className="order-3 flex flex-col items-center text-center md:items-end md:text-right">
           <p className="font-serif text-[12px] italic leading-snug text-[#4E5550] dark:text-[#A9B4AD]">
-            Insights for
-            <span className="block">Doing Business in the UAE</span>
+            {tagline === 'Insights for Doing Business in the UAE' ? (
+              <>
+                Insights for
+                <span className="block">Doing Business in the UAE</span>
+              </>
+            ) : (
+              tagline
+            )}
           </p>
         </div>
       </div>
@@ -378,11 +419,13 @@ export function BlogArchiveClient({
   externalQuery,
   externalCategory,
   filterVersion = 0,
+  cmsSection,
 }: {
   articles: readonly BlogArticle[];
   externalQuery?: string;
   externalCategory?: string;
   filterVersion?: number;
+  cmsSection?: PublicPageSectionPayload;
 }) {
   const [query, setQuery] = React.useState('');
   const [selectedCategory, setSelectedCategory] = React.useState('All');
@@ -463,7 +506,7 @@ export function BlogArchiveClient({
       className="space-y-3.5 [contain:layout_style]"
     >
       {/* Editorial Publication Masthead */}
-      <BusinessJournalMasthead />
+      <BusinessJournalMasthead cmsSection={cmsSection} />
 
       {/* Editorial Category Navigation & Search Bar */}
       <div className="flex flex-col gap-2.5 border-y border-[#C9A45C]/30 py-2 dark:border-[#C9A45C]/20 lg:flex-row lg:items-center lg:justify-between">
@@ -501,7 +544,11 @@ export function BlogArchiveClient({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles..."
+            placeholder={cmsText(
+              cmsSection,
+              'search_placeholder',
+              'Search articles...'
+            )}
             aria-label="Search blog articles"
             className="h-8 w-full rounded-full border border-[#C9A45C]/35 bg-[#FAF8F2] pl-8 pr-3.5 text-[11.5px] text-[#171B18] placeholder:text-[#6B706C] focus:border-[#063D30] focus:outline-none focus:ring-2 focus:ring-[#063D30]/15 dark:border-[#C9A45C]/25 dark:bg-[#0D1A13] dark:text-white dark:placeholder:text-white/45"
           />
@@ -512,10 +559,14 @@ export function BlogArchiveClient({
       {pagedArticles.length === 0 ? (
         <div className="mx-auto max-w-lg rounded-2xl border border-[#C9A45C]/30 bg-[#FAF8F2] p-8 text-center dark:border-[#C9A45C]/20 dark:bg-[#0D1A13]">
           <p className="font-serif text-lg font-semibold text-[#063D30] dark:text-white">
-            No matching articles found
+            {cmsText(cmsSection, 'empty_title', 'No matching articles found')}
           </p>
           <p className="mt-1.5 text-xs text-[#4E5550] dark:text-[#A9B4AD]">
-            Try clearing your search query or selecting a different category.
+            {cmsText(
+              cmsSection,
+              'empty_subtitle',
+              'Try clearing your search query or selecting a different category.'
+            )}
           </p>
         </div>
       ) : (

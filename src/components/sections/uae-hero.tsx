@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils';
 import { DriftWall } from '@/components/ui/drift-wall';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import { ThemeImage } from '@/components/ui/theme-image';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 const TRUST_HIGHLIGHTS = [
   { icon: Briefcase, title: 'Business Setup' },
@@ -18,7 +20,15 @@ const TRUST_HIGHLIGHTS = [
 const ROSETTE_POINTS =
   '100.0,6.0 107.7,12.3 116.3,7.4 122.8,15.0 132.1,11.7 137.2,20.2 147.0,18.6 150.5,27.9 160.4,28.0 162.2,37.8 172.0,39.6 172.1,49.5 181.4,53.0 179.8,62.8 188.3,67.9 185.0,77.2 192.6,83.7 187.7,92.3 194.0,100.0 187.7,107.7 192.6,116.3 185.0,122.8 188.3,132.1 179.8,137.2 181.4,147.0 172.1,150.5 172.0,160.4 162.2,162.2 160.4,172.0 150.5,172.1 147.0,181.4 137.2,179.8 132.1,188.3 122.8,185.0 116.3,192.6 107.7,187.7 100.0,194.0 92.3,187.7 83.7,192.6 77.2,185.0 67.9,188.3 62.8,179.8 53.0,181.4 49.5,172.1 39.6,172.0 37.8,162.2 28.0,160.4 27.9,150.5 18.6,147.0 20.2,137.2 11.7,132.1 15.0,122.8 7.4,116.3 12.3,107.7 6.0,100.0 12.3,92.3 7.4,83.7 15.0,77.2 11.7,67.9 20.2,62.8 18.6,53.0 27.9,49.5 28.0,39.6 37.8,37.8 39.6,28.0 49.5,27.9 53.0,18.6 62.8,20.2 67.9,11.7 77.2,15.0 83.7,7.4 92.3,12.3';
 
-function VintageSealStamp({ className }: { className?: string }) {
+function VintageSealStamp({
+  className,
+  topArcText = 'EMPOWERING BUSINESSES • UAE',
+  bottomArcText = '★ 10+ YEARS OF EXCELLENCE ★',
+}: {
+  className?: string;
+  topArcText?: string;
+  bottomArcText?: string;
+}) {
   return (
     <div
       role="img"
@@ -112,7 +122,7 @@ function VintageSealStamp({ className }: { className?: string }) {
           textAnchor="middle"
         >
           <textPath href="#sealUpperArc" startOffset="50%">
-            EMPOWERING BUSINESSES • UAE
+            {topArcText}
           </textPath>
         </text>
 
@@ -122,7 +132,7 @@ function VintageSealStamp({ className }: { className?: string }) {
           textAnchor="middle"
         >
           <textPath href="#sealLowerArc" startOffset="50%">
-            ★ 10+ YEARS OF EXCELLENCE ★
+            {bottomArcText}
           </textPath>
         </text>
 
@@ -224,7 +234,74 @@ function DubaiSkylineSkeleton() {
   );
 }
 
-export function UAEHero() {
+export function UAEHero({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const eyebrow = cmsText(
+    cmsSection,
+    'eyebrow',
+    'BUSINESS SETUP & PRO SERVICES IN UAE'
+  );
+  const headline = cmsText(
+    cmsSection,
+    'headline',
+    'Your Trusted Business Partner in UAE.'
+  );
+  const uaeMatch = headline.match(/^(.*?)(\bUAE\.?)$/i);
+  const headlineBeforeUae = uaeMatch ? uaeMatch[1] : headline;
+  const headlineUaeWord = uaeMatch ? uaeMatch[2] : '';
+  const subtitle = cmsText(
+    cmsSection,
+    'subtitle',
+    'Simplifying business setup, PRO services, visa & document clearing in UAE.'
+  );
+  const primaryCtaLabel = cmsText(
+    cmsSection,
+    'primary_cta_label',
+    'Get a Consultation'
+  );
+  const primaryCtaHref = cmsText(
+    cmsSection,
+    'primary_cta_href',
+    '/ae/contact'
+  );
+  const secondaryCtaLabel = cmsText(
+    cmsSection,
+    'secondary_cta_label',
+    'Explore Our Services'
+  );
+  const secondaryCtaHref = cmsText(
+    cmsSection,
+    'secondary_cta_href',
+    '/ae/services'
+  );
+  const sealTopArc = cmsText(
+    cmsSection,
+    'seal_top_arc',
+    'EMPOWERING BUSINESSES • UAE'
+  );
+  const sealBottomArc = cmsText(
+    cmsSection,
+    'seal_bottom_arc',
+    '★ 10+ YEARS OF EXCELLENCE ★'
+  );
+  const highlights = [
+    {
+      icon: Briefcase,
+      title: cmsText(cmsSection, 'highlight_1', TRUST_HIGHLIGHTS[0].title),
+    },
+    {
+      icon: ShieldCheck,
+      title: cmsText(cmsSection, 'highlight_2', TRUST_HIGHLIGHTS[1].title),
+    },
+    {
+      icon: FileCheck,
+      title: cmsText(cmsSection, 'highlight_3', TRUST_HIGHLIGHTS[2].title),
+    },
+  ];
+
   return (
     <section className="relative flex min-h-0 pt-2 pb-8 sm:pt-0 sm:pb-0 sm:min-h-[calc(100vh-78px)] lg:min-h-[calc(100vh-76px)] xl:min-h-[calc(100vh-76px)] 2xl:min-h-[calc(100vh-84px)] items-center overflow-hidden bg-transparent transition-colors duration-300">
       {/* ================= BACKGROUND ================= */}
@@ -341,20 +418,22 @@ export function UAEHero() {
             <div className="flex items-center gap-2 sm:gap-3">
               <span className="h-[2px] w-5 sm:w-7 shrink-0 rounded-full bg-[#A31C1B]" />
               <span className="text-[9.5px] min-[375px]:text-[10px] font-semibold uppercase tracking-[0.16em] min-[375px]:tracking-[0.2em] text-neutral-700 dark:text-[#F5F5F2] sm:text-[11px] sm:tracking-[0.24em]">
-                BUSINESS SETUP &amp; PRO SERVICES IN UAE
+                {eyebrow}
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-serif text-[32px] min-[375px]:text-[36px] font-bold leading-[1.06] tracking-[-0.02em] text-neutral-900 dark:text-[#F5F5F2] sm:font-sans sm:font-extrabold sm:text-[38px] lg:text-[40px] xl:text-[44px]">
-              <span className="block">Your Trusted</span>
-              <span className="block">Business Partner</span>
-              <span className="block">
-                in{' '}
+            <h1 className="text-balance font-serif text-[32px] min-[375px]:text-[36px] font-bold leading-[1.06] tracking-[-0.02em] text-neutral-900 dark:text-[#F5F5F2] sm:font-sans sm:font-extrabold sm:text-[38px] lg:text-[40px] xl:text-[44px]">
+              {headlineBeforeUae}
+              {headlineUaeWord ? (
                 <span className="relative inline-block">
-                  <span className="text-[#A31C1B]">U</span>
-                  <span>A</span>
-                  <span className="text-[#00843D] dark:text-[#16A05A]">E.</span>
+                  <span className="text-[#A31C1B]">
+                    {headlineUaeWord.slice(0, 1)}
+                  </span>
+                  <span>{headlineUaeWord.slice(1, 2)}</span>
+                  <span className="text-[#00843D] dark:text-[#16A05A]">
+                    {headlineUaeWord.slice(2)}
+                  </span>
                   {/* Single red swoosh */}
                   <svg
                     aria-hidden="true"
@@ -365,17 +444,17 @@ export function UAEHero() {
                     <path d="M2 15 C50 5 150 2 238 6 C150 9 60 18 2 15 Z" fill="#A31C1B" />
                   </svg>
                 </span>
-              </span>
+              ) : null}
             </h1>
 
             {/* Supporting Description */}
             <p className="max-w-[330px] sm:max-w-[400px] text-[13.5px] sm:text-[15px] leading-[1.55] sm:leading-relaxed text-neutral-600 dark:text-[#A5AAA7] pt-0.5">
-              Simplifying business setup, PRO services, visa &amp; document clearing in UAE.
+              {subtitle}
             </p>
 
             {/* Mobile-Only 3-Column Trust & Service Highlights */}
             <div className="grid grid-cols-3 divide-x divide-[#087A42]/12 dark:divide-white/10 pt-0.5 sm:hidden">
-              {TRUST_HIGHLIGHTS.map(({ icon: Icon, title }) => (
+              {highlights.map(({ icon: Icon, title }) => (
                 <div key={`mobile-${title}`} className="flex flex-col items-center px-1.5 text-center">
                   <span className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#087A42]/15 bg-white/85 text-[#0B6B35] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_10px_rgba(8,122,66,0.08)] dark:border-[#16A05A]/25 dark:bg-[#101C16]/85 dark:text-[#16A05A] dark:shadow-none">
                     <Icon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -389,7 +468,7 @@ export function UAEHero() {
 
             {/* Tablet & Desktop Trust & Service Highlights (Unchanged) */}
             <div className="hidden sm:flex flex-wrap items-center gap-y-3 divide-neutral-300 dark:divide-[#303432] sm:divide-x">
-              {TRUST_HIGHLIGHTS.map(({ icon: Icon, title }) => (
+              {highlights.map(({ icon: Icon, title }) => (
                 <div key={title} className="flex items-center gap-2 pr-4 sm:px-4 sm:first:pl-0 sm:last:pr-0">
                   <Icon className="h-4 w-4 shrink-0 text-[#0B6B35] dark:text-[#16A05A]" strokeWidth={2} />
                   <span className="text-xs font-bold text-neutral-900 dark:text-[#F5F5F2]">{title}</span>
@@ -400,8 +479,8 @@ export function UAEHero() {
             {/* CTAs: Full-width stacked on mobile, inline on sm+ */}
             <div className="flex w-full flex-col gap-2.5 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <LiquidButton variant="emerald" size="md" asChild className="w-full sm:w-auto h-11 sm:h-10">
-                <Link href="/ae/contact" className="group">
-                  <span>Get a Consultation</span>
+                <Link href={primaryCtaHref} className="group">
+                  <span>{primaryCtaLabel}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </LiquidButton>
@@ -411,8 +490,8 @@ export function UAEHero() {
                 asChild
                 className="w-full sm:w-auto h-11 sm:h-10 bg-[#F4EFE4]/88 hover:bg-[#ECE5D5]/92 border-[#087A42]/16 text-[#171717] dark:bg-[#101814]/85 dark:hover:bg-[#16221C]/90 dark:border-white/15 dark:text-[#F5F5F2]"
               >
-                <Link href="/ae/services">
-                  <span>Explore Our Services</span>
+                <Link href={secondaryCtaHref}>
+                  <span>{secondaryCtaLabel}</span>
                 </Link>
               </LiquidButton>
             </div>
@@ -460,7 +539,10 @@ export function UAEHero() {
 
               {/* Floating Vintage Seal Stamp */}
               <div className="absolute -bottom-2 right-1 sm:-bottom-4 sm:right-4 z-30 pointer-events-auto scale-[0.78] sm:scale-100 origin-bottom-right">
-                <VintageSealStamp />
+                <VintageSealStamp
+                  topArcText={sealTopArc}
+                  bottomArcText={sealBottomArc}
+                />
               </div>
             </div>
           </div>

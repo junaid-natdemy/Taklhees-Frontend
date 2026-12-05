@@ -11,7 +11,34 @@ const DESKTOP_ARCH_CLIP =
 const MOBILE_ARCH_CLIP =
   'M 0.03,0.26 C 0.14,0.07 0.34,0.01 0.56,0.02 C 0.78,0.03 0.94,0.13 0.97,0.29 L 0.97,0.92 C 0.72,0.97 0.34,0.96 0.03,0.88 Z';
 
-export function AboutHero() {
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
+
+export function AboutHero({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
+  const heroPhoto = cmsMedia(
+    cmsSection,
+    'hero_photo',
+    '/images/about/dubai-arch-golden-hour.webp',
+    'Golden-hour view of the Dubai skyline, Burj Khalifa, waterfront, and palm trees framed through a UAE mashrabiya stone arch'
+  );
+  const heroPhotoPosition =
+    heroPhoto.is_custom ||
+    heroPhoto.focusX !== 50 ||
+    heroPhoto.focusY !== 50
+      ? `${heroPhoto.focusX}% ${heroPhoto.focusY}%`
+      : '42% 50%';
+  const heroPhotoStyle = {
+    objectPosition: heroPhotoPosition,
+    transform:
+      heroPhoto.zoom && heroPhoto.zoom !== 1
+        ? `scale(${heroPhoto.zoom})`
+        : undefined,
+    transformOrigin: heroPhotoPosition,
+  };
   return (
     <section
       id="about-hero"
@@ -84,8 +111,8 @@ export function AboutHero() {
           }}
         >
           <Image
-            src="/images/about/dubai-arch-golden-hour.webp"
-            alt="Golden-hour view of the Dubai skyline, Burj Khalifa, waterfront, and palm trees framed through a UAE mashrabiya stone arch"
+            src={heroPhoto.url}
+            alt={heroPhoto.alt}
             fill
             priority
             loading="eager"
@@ -93,7 +120,8 @@ export function AboutHero() {
             unoptimized
             fetchPriority="high"
             sizes="58vw"
-            className="object-cover object-[42%_50%] contrast-[1.02] saturate-[0.98]"
+            style={heroPhotoStyle}
+            className="object-cover contrast-[1.02] saturate-[0.98]"
           />
           <div
             aria-hidden="true"
@@ -222,7 +250,7 @@ export function AboutHero() {
               className="h-[1.5px] w-7 rounded-full bg-[#075C3D] dark:bg-[#2EB04B]"
             />
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#454846] dark:text-[#929D95]">
-              ABOUT TAKHLEES
+              {cmsText(cmsSection, 'eyebrow', 'ABOUT TAKHLEES')}
             </span>
           </div>
 
@@ -230,30 +258,15 @@ export function AboutHero() {
             id="about-hero-heading"
             className="font-serif text-[36px] font-semibold leading-[1.09] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F4F0E8] sm:text-[46px] lg:text-[52px]"
           >
-            A Trusted Partner
-            <br />
-            in{' '}
-            <span className="relative inline-block italic font-semibold text-[#075C3D] dark:text-[#2EB04B]">
-              the UAE
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 210 14"
-                fill="none"
-                className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full"
-              >
-                <path
-                  d="M3 10.5 C 58 3.5, 148 2.5, 207 8"
-                  stroke="#C9A45C"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {cmsText(cmsSection, 'title', 'A Trusted Partner in the UAE')}
           </h1>
 
           <p className="mt-5 max-w-[480px] text-[15px] leading-[1.68] text-[#4A4E4B] dark:text-[#C1C8C1] sm:text-[16px]">
-            Empowering businesses and investors with comprehensive setup, PRO
-            and documentation support across the UAE since 2010.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              'Empowering businesses and investors with comprehensive setup, PRO and documentation support across the UAE since 2010.'
+            )}
           </p>
         </div>
 
@@ -267,14 +280,15 @@ export function AboutHero() {
             }}
           >
             <Image
-              src="/images/about/dubai-arch-golden-hour.webp"
-              alt="Golden-hour view of the Dubai skyline, Burj Khalifa, waterfront, and palm trees framed through a UAE mashrabiya stone arch"
+              src={heroPhoto.url}
+              alt={heroPhoto.alt}
               fill
               loading="eager"
               decoding="async"
               unoptimized
               sizes="96vw"
-              className="object-cover object-[42%_50%] contrast-[1.03] saturate-[1.03]"
+              style={heroPhotoStyle}
+              className="object-cover contrast-[1.03] saturate-[1.03]"
             />
             <div
               aria-hidden="true"

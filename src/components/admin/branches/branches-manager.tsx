@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { BranchFormDrawer } from '@/components/admin/branches/branch-form-drawer';
+import { AdminRowsSkeleton } from '@/components/admin/ui/admin-skeletons';
 import { useAdminBranches, useBranchMutations } from '@/hooks/useBranches';
 import type { AdminBranch } from '@/types/branch.types';
 import { cn } from '@/lib/utils';
@@ -164,10 +165,7 @@ export function BranchesManager() {
       {/* Main List / Table */}
       <div className="admin-glass-surface overflow-hidden rounded-[26px] border border-[#C9A45C]/35 shadow-[0_20px_50px_-24px_rgba(20,103,54,0.16)] dark:border-[#C9A45C]/25 dark:shadow-[0_24px_60px_-22px_rgba(0,0,0,0.85)]">
         {isLoading ? (
-          <div className="flex items-center justify-center gap-2.5 py-20 text-sm text-[#55635A] dark:text-[#98A69C]">
-            <Loader2 className="h-5 w-5 animate-spin text-[#146736] dark:text-[#2EB04B]" />
-            <span>Loading branches...</span>
-          </div>
+          <AdminRowsSkeleton count={6} />
         ) : isError ? (
           <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
             <p className="text-sm font-medium text-[#A31C1B] dark:text-[#FCA5A5]">

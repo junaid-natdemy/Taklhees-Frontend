@@ -11,28 +11,10 @@ import {
   type Variants,
 } from 'motion/react';
 import { ContactHeroBlueprint } from './contact-hero-blueprint';
+import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
-
-const LINE_ONE_WORDS = ['Let’s', 'make', 'your'] as const;
-const LINE_TWO_EMERALD_WORDS = ['next', 'move'] as const;
-const LINE_TWO_END_WORDS = ['in', 'the', 'UAE.'] as const;
-
-const wordRevealVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 18,
-  },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      delay,
-      ease: EDITORIAL_EASE,
-    },
-  }),
-};
 
 const fadeUpVariants: Variants = {
   hidden: {
@@ -50,22 +32,11 @@ const fadeUpVariants: Variants = {
   }),
 };
 
-const underlineDrawVariants: Variants = {
-  hidden: {
-    pathLength: 0,
-    opacity: 0,
-  },
-  visible: {
-    pathLength: 1,
-    opacity: 1,
-    transition: {
-      pathLength: { duration: 0.85, delay: 0.62, ease: EDITORIAL_EASE },
-      opacity: { duration: 0.25, delay: 0.62 },
-    },
-  },
-};
-
-export function ContactHero() {
+export function ContactHero({
+  cmsSection,
+}: {
+  cmsSection?: PublicPageSectionPayload;
+} = {}) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const heroRef = useRef<HTMLElement>(null);
   const [canPointerDepth, setCanPointerDepth] = useState(false);
@@ -211,7 +182,7 @@ export function ContactHero() {
               className="h-px w-10 bg-gradient-to-r from-[#C9A45C] to-[#C9A45C]/40"
             />
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#4E5751] dark:text-[#A9B5AD]">
-              GET IN TOUCH / TAKHLEES UAE
+              {cmsText(cmsSection, 'eyebrow', 'GET IN TOUCH / TAKHLEES UAE')}
             </span>
           </m.div>
 
@@ -220,70 +191,7 @@ export function ContactHero() {
             id="contact-hero-heading"
             className="font-serif text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-[#1A1D1B] dark:text-[#F4F1EA] sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem]"
           >
-            {/* Line 1 */}
-            <span className="block md:whitespace-nowrap">
-              {LINE_ONE_WORDS.map((word, index) => (
-                <m.span
-                  key={word}
-                  variants={wordRevealVariants}
-                  initial={initialState}
-                  animate="visible"
-                  custom={0.12 + index * 0.07}
-                  className="mr-[0.26em] inline-block last:mr-0"
-                >
-                  {word}
-                </m.span>
-              ))}
-            </span>
-
-            {/* Line 2: Emerald italic phrase + UAE */}
-            <span className="mt-0.5 block md:whitespace-nowrap">
-              <span className="relative mr-[0.24em] inline-block">
-                {LINE_TWO_EMERALD_WORDS.map((word, index) => (
-                  <m.span
-                    key={word}
-                    variants={wordRevealVariants}
-                    initial={initialState}
-                    animate="visible"
-                    custom={0.34 + index * 0.08}
-                    className="mr-[0.22em] inline-block italic text-[#146736] last:mr-0 dark:text-[#2EB04B]"
-                  >
-                    {word}
-                  </m.span>
-                ))}
-
-                {/* Subtle champagne-gold calligraphic stroke beneath "next move" */}
-                <svg
-                  viewBox="0 0 260 16"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full overflow-visible"
-                >
-                  <m.path
-                    d="M 4 11 Q 112 2 254 8"
-                    stroke="#C9A45C"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    variants={underlineDrawVariants}
-                    initial={initialState}
-                    animate="visible"
-                  />
-                </svg>
-              </span>
-
-              {LINE_TWO_END_WORDS.map((word, index) => (
-                <m.span
-                  key={word}
-                  variants={wordRevealVariants}
-                  initial={initialState}
-                  animate="visible"
-                  custom={0.48 + index * 0.06}
-                  className="mr-[0.26em] inline-block last:mr-0"
-                >
-                  {word}
-                </m.span>
-              ))}
-            </span>
+            {cmsText(cmsSection, 'title', "Let's make your next move in the UAE.")}
           </h1>
 
           {/* Supporting Description */}
@@ -294,8 +202,11 @@ export function ContactHero() {
             custom={0.56}
             className="mt-4 max-w-[430px] text-[15px] leading-[1.65] text-[#4C544F] dark:text-[#B5BFB8] sm:text-[15.5px]"
           >
-            Tell us what you’re building. Our team will help you find the right
-            path forward.
+            {cmsText(
+              cmsSection,
+              'subtitle',
+              "Tell us what you're building. Our team will help you find the right path forward."
+            )}
           </m.p>
 
           {/* Primary CTA */}

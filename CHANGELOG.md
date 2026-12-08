@@ -5057,3 +5057,15 @@ This document is the **single source of truth** for all architectural, database,
   - Added `*.nosync/` and `*.nosync` under `# Dependencies` in `frontend-takhlees/.gitignore`.
 * **Verification & Proof:**
   - `git status --short | wc -l` in `frontend-takhlees` dropped from `10,000+` to `116`.
+
+---
+
+### Entry #291 — Normalize Heavy `backdrop-filter` Chains in `globals.css` for Low-End Devices
+* **Date & Time:** 2026-12-08 15:46 (IST)
+* **Scope:** `frontend-takhlees/src/app/globals.css`
+* **Problem Description:**
+  - 52 `backdrop-filter` / `-webkit-backdrop-filter` declarations on liquid-glass cards and editorial surfaces used heavy `blur(12px–32px)` combined with `saturate(1.5–1.95)`, `contrast(...)`, and `brightness(...)` passes, increasing GPU load on low-end laptops and tablets.
+* **Changes Applied:**
+  - Normalized those 52 card/surface declarations to lightweight `blur(10px) saturate(1.25)` (removing `contrast()` / `brightness()` passes and reducing blur radius) while keeping `.nav-uae-pill` and `.nav-in-pill` at full `blur(24px)` and preserving all specular `::before` glass rim highlights and gradients.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.

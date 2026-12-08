@@ -13,6 +13,8 @@ export interface LiquidSelectOption {
 interface LiquidSelectProps {
   id?: string;
   value: string;
+  selectedValues?: readonly string[];
+  closeOnSelect?: boolean;
   options: readonly LiquidSelectOption[];
   onChange: (value: string) => void;
   ariaLabel?: string;
@@ -24,6 +26,8 @@ interface LiquidSelectProps {
 export function LiquidSelect({
   id,
   value,
+  selectedValues,
+  closeOnSelect = true,
   options,
   onChange,
   ariaLabel,
@@ -141,10 +145,12 @@ export function LiquidSelect({
               width: coords.width,
               transform: coords.openUp ? 'translateY(-100%)' : undefined,
             }}
-            className="z-[140] max-h-52 overflow-y-auto rounded-2xl border border-[#C9A45C]/45 bg-[#FAF6ED]/95 p-1.5 shadow-[0_20px_48px_-14px_rgba(11,59,40,0.34)] backdrop-blur-xl [scrollbar-width:thin] dark:border-[#C9A45C]/30 dark:bg-[#0D1E15]/95 dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.85)]"
+            className="z-[140] max-h-52 space-y-1 overflow-y-auto rounded-2xl border border-[#C9A45C]/45 bg-[#FAF6ED]/95 p-1.5 shadow-[0_20px_48px_-14px_rgba(11,59,40,0.34)] backdrop-blur-xl [scrollbar-width:thin] dark:border-[#C9A45C]/30 dark:bg-[#0D1E15]/95 dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.85)]"
           >
             {options.map((opt) => {
-              const isSelected = opt.value === value;
+              const isSelected = selectedValues
+                ? selectedValues.includes(opt.value)
+                : opt.value === value;
               return (
                 <button
                   key={opt.value}
@@ -154,7 +160,9 @@ export function LiquidSelect({
                   data-testid={testId ? `${testId}-option-${opt.value}` : undefined}
                   onClick={() => {
                     onChange(opt.value);
-                    setOpen(false);
+                    if (closeOnSelect) {
+                      setOpen(false);
+                    }
                   }}
                   className={cn(
                     'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors',

@@ -15,6 +15,10 @@ import {
   Phone,
 } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
+import {
+  AccentHeadingWord,
+  renderHeadingWithUaeFlag,
+} from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import { cn } from '@/lib/utils';
@@ -289,9 +293,9 @@ export function BranchInfoServicesSection({
             className="font-serif text-2xl font-semibold tracking-tight text-[#0D2318] sm:text-3xl lg:text-[38px] lg:leading-[1.15] dark:text-[#F6F1E5]"
           >
             Branch Information &amp;{' '}
-            <span className="italic font-medium text-[#C29340] dark:text-[#E2B96E]">
+            <AccentHeadingWord color="gold" className="font-semibold">
               Services
-            </span>
+            </AccentHeadingWord>
           </m.h2>
 
           <m.p
@@ -484,10 +488,10 @@ export function BranchInfoServicesSection({
               </div>
 
               <h3 className="break-words font-serif text-xl font-semibold tracking-tight text-[#0D2318] [overflow-wrap:anywhere] sm:text-[26px] sm:leading-tight dark:text-[#F6F1E5]">
-                {branch.name}{' '}
-                <span className="italic font-medium text-[#C29340] dark:text-[#E2B96E]">
+                {renderHeadingWithUaeFlag(branch.name)}{' '}
+                <AccentHeadingWord color="gold" className="font-semibold">
                   Branch
-                </span>
+                </AccentHeadingWord>
               </h3>
 
               <dl className="mt-3.5 divide-y divide-[#C89B4B]/20 dark:divide-[#C89B4B]/15">

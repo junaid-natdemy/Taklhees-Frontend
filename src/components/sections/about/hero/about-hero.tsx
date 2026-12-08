@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 
 /*
@@ -258,7 +259,10 @@ export function AboutHero({
             id="about-hero-heading"
             className="font-serif text-[36px] font-semibold leading-[1.09] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F4F0E8] sm:text-[46px] lg:text-[52px]"
           >
-            {cmsText(cmsSection, 'title', 'A Trusted Partner in the UAE')}
+            {renderHeadingWithLastAccent(
+              cmsText(cmsSection, 'title', 'A Trusted Partner in the UAE'),
+              'emerald'
+            )}
           </h1>
 
           <p className="mt-5 max-w-[480px] text-[15px] leading-[1.68] text-[#4A4E4B] dark:text-[#C1C8C1] sm:text-[16px]">

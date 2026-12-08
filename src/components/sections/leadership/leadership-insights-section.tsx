@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { m, useReducedMotion } from 'motion/react';
 import { Users } from 'lucide-react';
@@ -541,7 +542,10 @@ export function LeadershipInsightsSection({
               id="leadership-heading"
               className="text-3xl font-bold leading-[1.15] tracking-tight text-[#171717] dark:text-white sm:text-4xl lg:text-[42px]"
             >
-              {cmsText(cmsSection, 'title', 'Voices That Drive Takhlees')}
+              {renderHeadingWithLastAccent(
+                cmsText(cmsSection, 'title', 'Voices That Drive Takhlees'),
+                'emerald'
+              )}
             </h2>
 
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15px]">

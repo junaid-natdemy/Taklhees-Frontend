@@ -1,5 +1,6 @@
 'use client';
 
+import { AccentHeadingWord } from '@/components/ui/heading-accent';
 import {
   StackSpreadStage,
   type StackSpreadCard,
@@ -230,9 +231,7 @@ export function GalleryHero({
         initialHeadline === 'Inside the World of Takhlees' ? (
           <>
             Inside the World of{' '}
-            <em className="italic text-[#C99726] dark:text-[#E5C158]">
-              Takhlees
-            </em>
+            <AccentHeadingWord color="gold">Takhlees</AccentHeadingWord>
           </>
         ) : (
           initialHeadline

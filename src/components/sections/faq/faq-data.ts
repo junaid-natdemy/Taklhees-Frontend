@@ -110,7 +110,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: 'general',
     question: 'Can Takhlees assist with the complete business setup process?',
     answer:
-      'Yes. Takhlees Transactions LLC manages Mainland and Free Zone company formation, trade licence renewals, corporate PRO services, Arabic typing, attestation, and visas across Abu Dhabi, Dubai, and the UAE.',
+      'Yes. Takhlees Transactions and Typing SPC - LLC manages Mainland and Free Zone company formation, trade licence renewals, corporate PRO services, Arabic typing, attestation, and visas across Abu Dhabi, Dubai, and the UAE.',
     linkLabel: 'View Our UAE Branches',
     linkHref: '/ae/branches',
   },

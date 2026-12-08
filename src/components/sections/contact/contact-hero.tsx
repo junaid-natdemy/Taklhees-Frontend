@@ -10,6 +10,7 @@ import {
   useSpring,
   type Variants,
 } from 'motion/react';
+import { renderHeadingWithUaeFlag } from '@/components/ui/heading-accent';
 import { ContactHeroBlueprint } from './contact-hero-blueprint';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
@@ -191,7 +192,9 @@ export function ContactHero({
             id="contact-hero-heading"
             className="font-serif text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-[#1A1D1B] dark:text-[#F4F1EA] sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem]"
           >
-            {cmsText(cmsSection, 'title', "Let's make your next move in the UAE.")}
+            {renderHeadingWithUaeFlag(
+              cmsText(cmsSection, 'title', "Let's make your next move in the UAE.")
+            )}
           </h1>
 
           {/* Supporting Description */}

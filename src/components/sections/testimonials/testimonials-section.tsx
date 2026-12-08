@@ -13,6 +13,7 @@ import {
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { distributeTestimonialsIntoColumns } from '@/lib/api/testimonials';
 import { cmsText } from '@/lib/cms/section-helpers';
+import { renderHeadingWithUaeFlag } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import type { PublicTestimonial } from '@/types/testimonial.types';
 import { cn } from '@/lib/utils';
@@ -249,7 +250,9 @@ export function TestimonialsSection({
             id="testimonials-heading"
             className="text-3xl font-bold tracking-tight text-[#171717] dark:text-white sm:text-4xl lg:text-[44px] lg:leading-[1.14]"
           >
-            {cmsText(cmsSection, 'title', 'Trusted by Businesses Across the UAE.')}
+            {renderHeadingWithUaeFlag(
+              cmsText(cmsSection, 'title', 'Trusted by Businesses Across the UAE.')
+            )}
           </h2>
 
           <div className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#525252] dark:text-white/70 sm:text-[15.5px]">

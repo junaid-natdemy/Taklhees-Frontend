@@ -7,11 +7,11 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        // Stale-While-Revalidate: cached data renders instantly on revisit (no skeleton flash),
-        // while silently checking for fresh server updates on mount, window focus, or reconnect.
-        staleTime: 0,
+        // Keep cached data fresh for 60s so switching between admin tabs is
+        // 0ms instant without redundant refetches; mutations still invalidate immediately.
+        staleTime: 60 * 1000,
         gcTime: 15 * 60 * 1000,
-        refetchOnWindowFocus: true,
+        refetchOnWindowFocus: false,
         refetchOnReconnect: true,
         retry: 1,
       },

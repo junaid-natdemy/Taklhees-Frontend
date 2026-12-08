@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { cn } from '@/lib/utils';
 import { IMPACT_METRICS, type ImpactMetric } from './impact-data';
 import { ImpactGlobeBackdrop } from './impact-globe-backdrop';
@@ -232,7 +233,10 @@ export function ImpactSection({
             id="impact-section-heading"
             className="text-balance font-sans text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#171717] dark:text-white sm:text-[38px] lg:text-[42px]"
           >
-            {cmsText(cmsSection, 'title', 'Our Impact in Numbers')}
+            {renderHeadingWithLastAccent(
+              cmsText(cmsSection, 'title', 'Our Impact in Numbers'),
+              'emerald'
+            )}
           </h2>
 
           {/* Subtitle */}

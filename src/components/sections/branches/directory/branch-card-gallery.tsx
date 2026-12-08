@@ -200,7 +200,7 @@ export function BranchCardGallery({
           const seq = formatBranchSequence(branch.sequence_number);
 
           const cardGlassClasses = cn(
-            'group/branch relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
+            'group/branch relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border transition-all duration-300',
             isActive
               ? 'border-[#E6C98A]/85 bg-gradient-to-br from-[#063D2B]/95 via-[#087B4B]/90 to-[#063D2B]/95 text-[#FAF9F5] shadow-[0_22px_44px_-14px_rgba(8,123,75,0.52),0_0_24px_-4px_rgba(24,168,106,0.22),inset_0_1.5px_1px_rgba(255,255,255,0.38)] dark:border-[#E6C98A]/75 dark:from-[#063D2B]/95 dark:via-[#087B4B]/90 dark:to-[#052E20]/95'
               : 'border-[#C9A45C]/40 bg-gradient-to-br from-white/55 via-[#FAF9F5]/40 to-[#C9A45C]/[0.08] text-[#0B3B28] shadow-[0_14px_32px_-16px_rgba(11,59,40,0.16),inset_0_1.5px_1px_rgba(255,255,255,0.92)] hover:-translate-y-0.5 hover:border-[#C9A45C]/75 hover:from-white/70 dark:border-white/[0.14] dark:from-white/[0.06] dark:via-[#091D14]/55 dark:to-[#C9A45C]/[0.05] dark:text-[#F4F0E8] dark:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.68),inset_0_1.5px_1px_rgba(255,255,255,0.18)] dark:hover:border-[#C9A45C]/50'
@@ -273,7 +273,7 @@ export function BranchCardGallery({
                 {/* Glass Index Medallion */}
                 <span
                   className={cn(
-                    'absolute left-3.5 top-3.5 z-10 grid h-8 w-8 place-items-center rounded-full border font-mono text-[11px] font-semibold backdrop-blur-xl',
+                    'absolute left-3.5 top-3.5 z-10 grid h-8 w-8 place-items-center rounded-full border font-mono text-[11px] font-semibold',
                     isActive
                       ? 'border-[#E6C98A] bg-[#063D2B]/90 text-[#FAF9F5] shadow-[0_6px_14px_rgba(8,123,75,0.4)]'
                       : 'border-[#C9A45C]/55 bg-[#FAF9F5]/85 text-[#063D2B] dark:bg-[#06110C]/85 dark:text-[#E6C98A]'
@@ -285,10 +285,14 @@ export function BranchCardGallery({
 
               {/* Card Body */}
               <div className="relative z-10 flex flex-1 flex-col justify-between px-4 pb-3.5 pt-2">
-                <div>
+                <div className="min-w-0">
                   <h3
+                    title={branch.name}
                     className={cn(
-                      'truncate font-serif text-[17.5px] font-semibold leading-snug',
+                      'line-clamp-2 font-serif font-semibold leading-[1.2]',
+                      branch.name.length > 26
+                        ? 'text-[14.5px]'
+                        : 'text-[17.5px]',
                       isActive
                         ? 'text-[#FAF9F5]'
                         : 'text-[#063D2B] dark:text-[#F4F0E8]'
@@ -325,7 +329,7 @@ export function BranchCardGallery({
                     onClick={(e) => e.stopPropagation()}
                     aria-label={`View details for ${branch.name}`}
                     className={cn(
-                      'grid h-7 w-7 place-items-center rounded-full border backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18A86A]',
+                      'grid h-7 w-7 place-items-center rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18A86A]',
                       isActive
                         ? 'border-[#E6C98A]/75 bg-white/15 text-[#FAF9F5] hover:bg-[#C9A45C] hover:text-[#050B08]'
                         : 'border-[#C9A45C]/45 bg-[#FAF9F5]/90 text-[#063D2B] hover:border-[#087B4B] hover:bg-[#087B4B] hover:text-[#FAF9F5] dark:bg-[#06110C]/85 dark:text-[#E6C98A] dark:hover:border-[#C9A45C] dark:hover:bg-[#C9A45C] dark:hover:text-[#050B08]'
@@ -361,7 +365,7 @@ export function BranchCardGallery({
                       ease: [0.22, 1, 0.36, 1],
                     }
               }
-              className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-dashed border-[#C9A45C]/45 bg-gradient-to-br from-white/35 via-[#FAF9F5]/25 to-[#C9A45C]/[0.06] backdrop-blur-xl backdrop-saturate-150 dark:border-[#C9A45C]/30 dark:from-white/[0.04] dark:via-[#091D14]/40 dark:to-[#C9A45C]/[0.04]"
+              className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-dashed border-[#C9A45C]/45 bg-gradient-to-br from-white/75 via-[#FAF9F5]/65 to-[#C9A45C]/[0.08] dark:border-[#C9A45C]/30 dark:from-white/[0.06] dark:via-[#091D14]/70 dark:to-[#C9A45C]/[0.05]"
             >
               {/* Top: Matching Arched-Wave Champagne Panel */}
               <div className="relative aspect-[16/9] w-full overflow-hidden">

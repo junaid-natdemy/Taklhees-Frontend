@@ -90,29 +90,55 @@ export function AdminCardsGridSkeleton({
   );
 }
 
+const ROW_TITLE_WIDTHS = ['w-40', 'w-52', 'w-36', 'w-48', 'w-44', 'w-56'] as const;
+const ROW_SUB_WIDTHS = ['w-60', 'w-72', 'w-52', 'w-64', 'w-56', 'w-68'] as const;
+
 export function AdminRowsSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div aria-busy="true" aria-label="Loading list" className="divide-y divide-black/5 dark:divide-white/[0.06]">
-      {Array.from({ length: count }).map((_, idx) => (
-        <div
-          key={idx}
-          className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
-        >
-          <div className="flex min-w-0 flex-1 items-center gap-3.5">
-            <Bone className="h-10 w-10 shrink-0 rounded-xl" />
-            <div className="min-w-0 flex-1 space-y-2">
-              <Bone className="h-4 w-44 max-w-full" />
-              <Bone className="h-3 w-64 max-w-full" />
+    <div
+      aria-busy="true"
+      aria-label="Loading list"
+      className="divide-y divide-[#C9A45C]/15 dark:divide-white/[0.06]"
+    >
+      {/* Subtle table header placeholder on desktop to prevent vertical layout shift */}
+      <div className="hidden items-center justify-between gap-4 bg-[#F6F3EB]/60 px-5 py-3 md:flex dark:bg-white/[0.02]">
+        <div className="flex items-center gap-4">
+          <Bone className="h-3 w-6 rounded-md" />
+          <Bone className="h-3 w-20 rounded-md" />
+        </div>
+        <div className="flex items-center gap-8">
+          <Bone className="h-3 w-14 rounded-md" />
+          <Bone className="h-3 w-16 rounded-md" />
+          <Bone className="h-3 w-14 rounded-md" />
+          <Bone className="h-3 w-16 rounded-md" />
+        </div>
+      </div>
+
+      {Array.from({ length: count }).map((_, idx) => {
+        const titleW = ROW_TITLE_WIDTHS[idx % ROW_TITLE_WIDTHS.length];
+        const subW = ROW_SUB_WIDTHS[idx % ROW_SUB_WIDTHS.length];
+        return (
+          <div
+            key={idx}
+            className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+              <Bone className="hidden h-5 w-7 shrink-0 rounded-md sm:block" />
+              <Bone className="h-11 w-11 shrink-0 rounded-xl" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <Bone className={cn('h-4 max-w-full', titleW)} />
+                <Bone className={cn('h-3 max-w-full opacity-80', subW)} />
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Bone className="hidden h-6 w-16 rounded-full sm:block" />
+              <Bone className="h-6 w-18 rounded-full" />
+              <Bone className="h-8 w-8 rounded-full" />
+              <Bone className="h-8 w-8 rounded-full" />
             </div>
           </div>
-          <div className="flex items-center gap-2.5">
-            <Bone className="h-6 w-16 rounded-full" />
-            <Bone className="h-6 w-16 rounded-full" />
-            <Bone className="h-8 w-8 rounded-lg" />
-            <Bone className="h-8 w-8 rounded-lg" />
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -14,7 +14,7 @@ export function ArticleConsultationCTA({
   eyebrow = 'NEED PROFESSIONAL ASSISTANCE?',
   heading = 'Need Help Setting Up Your Business in the UAE?',
   description = 'Get expert guidance from Takhlees for trade licensing, business setup, and compliance in Abu Dhabi, Dubai, and across the UAE.',
-  ctaLabel = 'Request a Free Proposal',
+  ctaLabel = 'Request a Consultation',
   ctaHref = '/ae/contact',
 }: ArticleConsultationCTAProps) {
   return (

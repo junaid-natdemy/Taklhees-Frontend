@@ -10,6 +10,7 @@ import HowItWorks, {
   type HowItWorksStep,
   type PinTone,
 } from '@/components/ui/how-it-works';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsList, cmsText } from '@/lib/cms/section-helpers';
@@ -281,10 +282,13 @@ export function HowItWorksSection({
               id="how-it-works-heading"
               className="text-2xl font-bold leading-[1.14] tracking-tight text-[#171717] dark:text-white sm:text-3xl lg:text-[34px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'Three Simple Steps to Grow Your Business'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'Three Simple Steps to Grow Your Business'
+                ),
+                'emerald'
               )}
             </h2>
 

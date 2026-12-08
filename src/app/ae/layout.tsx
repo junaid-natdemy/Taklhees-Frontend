@@ -29,6 +29,24 @@ export const metadata: Metadata = {
     locale: 'en_AE',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Takhlees Business | PRO Services & Business Setup in UAE',
+    description:
+      'Looking for PRO services or business setup support in the UAE? Explore Takhlees services for business documentation, visa support and more.',
+    images: ['/images/takhlees-hero-visual-dark.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function UAELayout({

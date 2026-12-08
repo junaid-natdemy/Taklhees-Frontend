@@ -119,8 +119,7 @@ export async function getPublicPageContent(
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/pages/public/${encodeURIComponent(slug)}/`,
       {
-        cache: 'no-store',
-        next: { tags: ['pages-cms', `pages-cms-${slug}`] },
+        next: { tags: ['pages-cms', `pages-cms-${slug}`], revalidate: 3600 },
       }
     );
     if (!res.ok) return null;

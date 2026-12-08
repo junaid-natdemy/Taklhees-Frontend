@@ -4,7 +4,10 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import {
   Building2,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
+  Eye,
   Loader2,
   MapPin,
   Pencil,
@@ -13,21 +16,30 @@ import {
   Star,
   Trash2,
 } from 'lucide-react';
+import { BranchDetailModal } from '@/components/admin/branches/branch-detail-modal';
 import { BranchFormDrawer } from '@/components/admin/branches/branch-form-drawer';
 import { AdminRowsSkeleton } from '@/components/admin/ui/admin-skeletons';
-import { useAdminBranches, useBranchMutations } from '@/hooks/useBranches';
+import {
+  useAdminAllBranches,
+  useBranchMutations,
+} from '@/hooks/useBranches';
 import type { AdminBranch } from '@/types/branch.types';
 import { cn } from '@/lib/utils';
 
 type BranchFilter = 'ALL' | 'ACTIVE' | 'FEATURED';
 
+const INITIAL_VISIBLE_COUNT = 10;
+const PAGE_STEP = 10;
+
 export function BranchesManager() {
   const [searchInput, setSearchInput] = React.useState('');
   const [debouncedSearch, setDebouncedSearch] = React.useState('');
   const [filterMode, setFilterMode] = React.useState<BranchFilter>('ALL');
-  const [page, setPage] = React.useState(1);
+  const [visibleCount, setVisibleCount] = React.useState(INITIAL_VISIBLE_COUNT);
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [viewingBranch, setViewingBranch] =
+    React.useState<AdminBranch | null>(null);
   const [editingBranch, setEditingBranch] = React.useState<AdminBranch | null>(
     null
   );
@@ -37,27 +49,32 @@ export function BranchesManager() {
   React.useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(searchInput.trim());
-      setPage(1);
+      setVisibleCount(INITIAL_VISIBLE_COUNT);
     }, 250);
     return () => clearTimeout(timer);
   }, [searchInput]);
 
   const queryParams = React.useMemo(
     () => ({
-      page,
       search: debouncedSearch || undefined,
       is_active: filterMode === 'ACTIVE' ? true : undefined,
       is_featured: filterMode === 'FEATURED' ? true : undefined,
     }),
-    [page, debouncedSearch, filterMode]
+    [debouncedSearch, filterMode]
   );
 
-  const { data, isLoading, isError, refetch } = useAdminBranches(queryParams);
+  const {
+    data: branches = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useAdminAllBranches(queryParams);
   const { toggleBranch: toggleMutation, deleteBranch: deleteMutation } =
     useBranchMutations();
 
-  const branches = data?.results ?? [];
-  const totalCount = data?.count ?? 0;
+  const totalCount = branches.length;
+  const visibleBranches = branches.slice(0, visibleCount);
+  const remainingCount = Math.max(0, totalCount - visibleBranches.length);
   const featuredCount = branches.filter((b) => b.is_featured).length;
   const activeCount = branches.filter((b) => b.is_active).length;
 
@@ -132,7 +149,7 @@ export function BranchesManager() {
                     type="button"
                     onClick={() => {
                       setFilterMode(mode);
-                      setPage(1);
+                      setVisibleCount(INITIAL_VISIBLE_COUNT);
                     }}
                     className={cn(
                       'rounded-full px-3.5 py-1 text-[11.5px] font-semibold transition-all',
@@ -153,10 +170,10 @@ export function BranchesManager() {
               Total: {totalCount}
             </span>
             <span className="rounded-full border border-[#146736]/25 bg-[#146736]/10 px-3 py-1 text-[#146736] dark:border-[#2EB04B]/30 dark:text-[#6EE7A8]">
-              Active (page): {activeCount}
+              Active: {activeCount}
             </span>
             <span className="rounded-full border border-[#C9A45C]/40 bg-[#C9A45C]/15 px-3 py-1 text-[#8A6721] dark:text-[#E5C158]">
-              Featured (page): {featuredCount}
+              Featured: {featuredCount}
             </span>
           </div>
         </div>
@@ -202,11 +219,11 @@ export function BranchesManager() {
                     <th className="px-3 py-3.5">Contact</th>
                     <th className="px-3 py-3.5">Featured</th>
                     <th className="px-3 py-3.5">Status</th>
-                    <th className="py-3.5 pl-3 pr-6 text-right">Actions</th>
+                    <th className="py-3.5 pl-3 pr-6 text-center">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#C9A45C]/15 dark:divide-white/[0.06]">
-                  {branches.map((branch) => (
+                  {visibleBranches.map((branch) => (
                     <tr
                       key={branch.id}
                       data-testid={`branch-row-${branch.slug}`}
@@ -224,6 +241,8 @@ export function BranchesManager() {
                               <img
                                 src={branch.image}
                                 alt={branch.name}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover"
                               />
                             ) : (
@@ -319,8 +338,8 @@ export function BranchesManager() {
                         </button>
                       </td>
 
-                      <td className="py-3.5 pl-3 pr-6 text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                      <td className="py-3.5 pl-3 pr-6 text-center">
+                        <div className="inline-flex items-center justify-center gap-1.5">
                           {branch.google_maps_url && (
                             <a
                               href={branch.google_maps_url}
@@ -335,10 +354,19 @@ export function BranchesManager() {
                           )}
                           <button
                             type="button"
+                            onClick={() => setViewingBranch(branch)}
+                            aria-label={`View ${branch.name} details`}
+                            data-testid={`view-branch-${branch.slug}`}
+                            className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#35423A] hover:text-[#146736] dark:text-[#B8C4BC] dark:hover:text-[#6EE7A8]"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => handleOpenEdit(branch)}
                             aria-label={`Edit ${branch.name}`}
                             data-testid={`edit-branch-${branch.slug}`}
-                            className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#146736] hover:bg-[#146736] hover:text-white dark:text-[#6EE7A8]"
+                            className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#146736] hover:text-[#0F522B] dark:text-[#6EE7A8] dark:hover:text-[#98F5C3]"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
@@ -361,7 +389,7 @@ export function BranchesManager() {
 
             {/* Mobile Card List */}
             <div className="divide-y divide-[#C9A45C]/15 md:hidden dark:divide-white/[0.06]">
-              {branches.map((branch) => (
+              {visibleBranches.map((branch) => (
                 <div key={branch.id} className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -379,6 +407,14 @@ export function BranchesManager() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setViewingBranch(branch)}
+                        aria-label={`View ${branch.name} details`}
+                        className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#35423A] hover:text-[#146736] dark:text-[#B8C4BC] dark:hover:text-[#6EE7A8]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleOpenEdit(branch)}
@@ -408,33 +444,49 @@ export function BranchesManager() {
               ))}
             </div>
 
-            {/* Pagination Footer */}
-            {(data?.next || data?.previous) && (
-              <div className="flex items-center justify-between border-t border-[#C9A45C]/20 px-6 py-3.5 text-xs font-semibold dark:border-white/[0.08]">
-                <button
-                  type="button"
-                  disabled={!data?.previous}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-[#35423A] disabled:opacity-40 dark:text-[#D5DFD8]"
-                >
-                  Previous
-                </button>
-                <span className="text-[#5C6A61] dark:text-[#8E9B92]">
-                  Page {page}
-                </span>
-                <button
-                  type="button"
-                  disabled={!data?.next}
-                  onClick={() => setPage((p) => p + 1)}
-                  className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-[#35423A] disabled:opacity-40 dark:text-[#D5DFD8]"
-                >
-                  Next
-                </button>
+            {/* Load More / Show Less Footer */}
+            {branches.length > INITIAL_VISIBLE_COUNT && (
+              <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[#C9A45C]/20 px-6 py-4 text-xs font-semibold dark:border-white/[0.08]">
+                {remainingCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) =>
+                        Math.min(branches.length, prev + PAGE_STEP)
+                      )
+                    }
+                    className="admin-liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-[#146736] dark:text-[#6EE7A8]"
+                  >
+                    <ChevronDown className="h-3.5 w-3.5" />
+                    <span>
+                      Load More ({Math.min(PAGE_STEP, remainingCount)} of{' '}
+                      {remainingCount} remaining)
+                    </span>
+                  </button>
+                )}
+
+                {visibleCount > INITIAL_VISIBLE_COUNT && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
+                    className="admin-liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[#35423A] dark:text-[#D5DFD8]"
+                  >
+                    <ChevronUp className="h-3.5 w-3.5" />
+                    <span>Show Less</span>
+                  </button>
+                )}
               </div>
             )}
           </>
         )}
       </div>
+
+      {/* Full Branch Details Modal */}
+      <BranchDetailModal
+        branch={viewingBranch}
+        onClose={() => setViewingBranch(null)}
+        onEdit={handleOpenEdit}
+      />
 
       {/* Create / Edit Slide-Over Drawer */}
       <BranchFormDrawer

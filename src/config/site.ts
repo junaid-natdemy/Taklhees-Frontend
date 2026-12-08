@@ -26,10 +26,10 @@ export const siteConfig = {
   },
   contacts: {
     ae: {
-      phone: '+971 2 000 0000',
-      whatsapp: '+971500000000',
-      email: 'info@takhleesbusiness.com',
-      location: 'Abu Dhabi, United Arab Emirates',
+      phone: '+971 56 909 0021',
+      whatsapp: '+971569090021',
+      email: 'Info@takhleesbusiness.com',
+      location: 'Office M03, Abu Dhabi, United Arab Emirates',
     },
     in: {
       phone: '+91 70342 12238',

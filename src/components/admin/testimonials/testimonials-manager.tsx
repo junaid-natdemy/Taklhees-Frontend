@@ -9,6 +9,7 @@ import {
   ChevronUp,
   Clock,
   ExternalLink,
+  Eye,
   EyeOff,
   Loader2,
   Pencil,
@@ -19,6 +20,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import { TestimonialDetailModal } from '@/components/admin/testimonials/testimonial-detail-modal';
 import { TestimonialFormDrawer } from '@/components/admin/testimonials/testimonial-form-drawer';
 import { AdminCardsGridSkeleton } from '@/components/admin/ui/admin-skeletons';
 import {
@@ -63,6 +65,8 @@ export function TestimonialsManager() {
   const [visibleCount, setVisibleCount] = React.useState(INITIAL_VISIBLE_COUNT);
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [viewingStory, setViewingStory] =
+    React.useState<AdminTestimonial | null>(null);
   const [editingStory, setEditingStory] =
     React.useState<AdminTestimonial | null>(null);
   const [deletingStory, setDeletingStory] =
@@ -514,23 +518,30 @@ export function TestimonialsManager() {
                       </span>
                     )}
 
-                    <div className="ml-auto flex items-center gap-1">
+                    <div className="ml-auto flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setViewingStory(item)}
+                        aria-label={`View ${item.name} details`}
+                        className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#35423A] hover:text-[#146736] dark:text-[#B8C4BC] dark:hover:text-[#6EE7A8]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => openEdit(item)}
                         aria-label={`Edit ${item.name}`}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#146736] transition hover:bg-[#146736]/10 dark:text-[#6EE7A8] dark:hover:bg-[#20B765]/15"
+                        className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#146736] hover:text-[#0F522B] dark:text-[#6EE7A8] dark:hover:text-[#98F5C3]"
                       >
-                        <Pencil className="h-3 w-3" />
-                        Edit
+                        <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setDeletingStory(item)}
                         aria-label={`Delete ${item.name}`}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#C2242B] transition hover:bg-[#C2242B]/10 dark:text-[#F26B71]"
+                        className="admin-liquid-btn-danger flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#C2242B] hover:text-white"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
@@ -580,6 +591,13 @@ export function TestimonialsManager() {
         onClose={() => setDrawerOpen(false)}
       />
 
+      {/* Full Story Details Modal */}
+      <TestimonialDetailModal
+        story={viewingStory}
+        onClose={() => setViewingStory(null)}
+        onEdit={openEdit}
+      />
+
       {/* Delete Confirmation Modal */}
       {deletingStory && typeof document !== 'undefined'
         ? createPortal(
@@ -594,20 +612,20 @@ export function TestimonialsManager() {
                 }
                 className="fixed inset-0 bg-[#050B08]/55 backdrop-blur-md"
               />
-              <div className="relative z-10 w-full max-w-md space-y-4 rounded-[24px] border border-[#C2242B]/30 bg-[#FCFBF7] p-6 shadow-2xl dark:bg-[#08150F]">
-                <h3 className="font-serif text-lg font-bold text-[#1A241E] dark:text-[#F5F1E8]">
+              <div className="relative z-10 w-full max-w-[400px] rounded-[26px] border border-[#C9A45C]/40 bg-[#FCFBF7]/[0.96] p-6 shadow-2xl backdrop-blur-xl dark:border-[#C9A45C]/25 dark:bg-[#08140F]/[0.96]">
+                <h3 className="font-serif text-xl font-semibold text-[#141A15] dark:text-[#F5F1E8]">
                   Delete {deletingStory.name}&rsquo;s Story?
                 </h3>
-                <p className="text-xs leading-relaxed text-[#5D6B62] dark:text-[#96A49B]">
+                <p className="mt-2 text-xs leading-relaxed text-[#55635A] dark:text-[#98A69C]">
                   This permanently removes the testimonial from PostgreSQL and
                   from the live website.
                 </p>
-                <div className="flex justify-end gap-2">
+                <div className="mt-5 flex justify-end gap-2.5">
                   <button
                     type="button"
                     disabled={deleteTestimonial.isPending}
                     onClick={() => setDeletingStory(null)}
-                    className="rounded-xl border border-black/12 px-4 py-2 text-xs font-semibold"
+                    className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-xs font-semibold text-[#35423A] dark:text-[#D5DFD8]"
                   >
                     Cancel
                   </button>
@@ -615,12 +633,12 @@ export function TestimonialsManager() {
                     type="button"
                     disabled={deleteTestimonial.isPending}
                     onClick={handleConfirmDelete}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#C2242B] px-4 py-2 text-xs font-bold text-white"
+                    className="admin-liquid-btn-danger inline-flex items-center gap-1.5 rounded-full bg-[#C2242B] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#A31C1B] disabled:opacity-60"
                   >
                     {deleteTestimonial.isPending ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : null}
-                    Delete Story
+                    <span>Delete Story</span>
                   </button>
                 </div>
               </div>

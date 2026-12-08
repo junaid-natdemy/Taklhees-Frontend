@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { UaeFlagText } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { m, useReducedMotion } from 'motion/react';
 import {
@@ -42,10 +43,6 @@ const NAV_FLAG_BORDER_MASK_STYLE: React.CSSProperties = {
 
 const NAV_FLAG_BORDER_CLASS =
   'pointer-events-none absolute inset-0 z-20 [background:linear-gradient(90deg,rgba(0,132,61,0.85)_0%,rgba(0,132,61,0.3)_18%,rgba(33,33,33,0.18)_50%,rgba(228,0,43,0.3)_82%,rgba(228,0,43,0.85)_100%)] dark:[background:linear-gradient(90deg,rgba(22,160,90,0.85)_0%,rgba(22,160,90,0.35)_18%,rgba(255,255,255,0.18)_50%,rgba(228,0,43,0.35)_82%,rgba(228,0,43,0.85)_100%)]';
-
-/* 3-color UAE Flag gradient applied to each letter of "UAE" */
-const UAE_FLAG_LETTER_CLASS =
-  'inline-block bg-clip-text text-transparent bg-[linear-gradient(155deg,#C2242B_0%,#C2242B_30%,#00843D_38%,#00843D_64%,#171717_72%,#171717_100%)] dark:bg-[linear-gradient(155deg,#E4002B_0%,#E4002B_30%,#2EB04B_38%,#2EB04B_64%,#F5F5F2_72%,#F5F5F2_100%)]';
 
 function EditorialWaterGlassDefs() {
   return (
@@ -87,7 +84,7 @@ export function EditorialShowcaseSection({
   const description = cmsText(
     cmsSection,
     'description',
-    'Takhlees Transactions LLC delivers Mainland and Free Zone company formation, trade licensing, document clearing, visa processing and government liaison services across the UAE.'
+    'Takhlees Transactions and Typing SPC - LLC delivers Mainland and Free Zone company formation, trade licensing, document clearing, visa processing and government liaison services across the UAE.'
   );
   const ctaLabel = cmsText(cmsSection, 'cta_label', 'Get a Consultation');
   const ctaHref = cmsText(cmsSection, 'cta_href', '/ae/contact');
@@ -309,31 +306,7 @@ export function EditorialShowcaseSection({
               >
                 {titleBeforeUae}
                 {titleUaeWord ? (
-                  <span className="relative inline-block italic font-bold">
-                    <span className={UAE_FLAG_LETTER_CLASS}>
-                      {titleUaeWord.slice(0, 1)}
-                    </span>
-                    <span className={UAE_FLAG_LETTER_CLASS}>
-                      {titleUaeWord.slice(1, 2)}
-                    </span>
-                    <span className={UAE_FLAG_LETTER_CLASS}>
-                      {titleUaeWord.slice(2)}
-                    </span>
-                    {/* Subtle Champagne-Gold Underline */}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 120 12"
-                      fill="none"
-                      className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-full"
-                    >
-                      <path
-                        d="M2 9.5 C 36 3, 84 2.5, 118 6.5"
-                        stroke="#C99726"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
+                  <UaeFlagText word={titleUaeWord} underlineColor="gold" />
                 ) : null}
               </h2>
 

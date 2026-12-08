@@ -13,6 +13,7 @@
 
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { m, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import {
   EVIDENCE_CATEGORIES,
@@ -109,7 +110,10 @@ export function TrustRecognitionSection({
             id="trust-recognition-heading"
             className="font-serif text-[26px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] sm:text-[32px] lg:text-[36px]"
           >
-            {cmsText(cmsSection, 'title', 'Proof Behind Every Promise')}
+            {renderHeadingWithLastAccent(
+              cmsText(cmsSection, 'title', 'Proof Behind Every Promise'),
+              'gold'
+            )}
           </h2>
 
           <p className="mt-1.5 max-w-lg text-[13px] leading-[1.52] text-[#4A4E4B] dark:text-[#C1C8C1] lg:text-[13.5px]">

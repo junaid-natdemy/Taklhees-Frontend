@@ -4098,3 +4098,962 @@ This document is the **single source of truth** for all architectural, database,
   - Modified `frontend-takhlees/src/components/admin/testimonials/testimonial-form-drawer.tsx` & `testimonials-manager.tsx` (clarified Region choices as `UAE Website (/ae)`, `Both Websites (/ae & /in)`, and `India Academy (/in only)` so items targeting `/ae` aren't mistakenly saved as `INDIA`)
 - **Verification**:
   - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`0 warnings/errors`) passed.
+
+
+
+---
+
+## Entry #207 — Takhlees Services Page Section 01: Editorial Liquid Glass Hero, UAE Skyline Assets & Live CMS Wiring
+- **Date & Time**: 2026-12-05 12:15 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/services/services-hero.tsx`
+  - Created `frontend-takhlees/public/images/services/services-hero-skyline-light.webp`, `services-hero-skyline-dark.webp`, and `services-hero-bg-light.webp`
+  - Modified `frontend-takhlees/src/app/ae/services/page.tsx` (rendered `<ServicesHero />` and dynamic `generateMetadata()` from CMS `seo_title` / `seo_description` with canonical `https://takhleesbusiness.com/ae/services`)
+  - Modified `frontend-takhlees/src/components/admin/content/page-section-editor.tsx` (added `#service-categories` scroll anchor option to `LINK_PAGE_OPTIONS`)
+- **Problem Description**:
+  - `/ae/services` only rendered a basic centered text placeholder with no Dubai architectural visual, Liquid Glass CTAs, layered emerald/gold wave foundation, or SEO metadata integration.
+- **Changes Applied**:
+  - Built `ServicesHero` reproducing the editorial two-column composition: `Home > Services` liquid-glass breadcrumb pill, optional `OUR SERVICES` eyebrow, `Playfair Display` split headline (`"Explore Our"` + italic emerald `"Services"` with curved champagne-gold underline SVG), description, and dual `LiquidButton` CTAs (`variant="emerald"` smooth-scrolling to `#service-categories`, and `variant="glass"` linking to `/ae/contact`).
+  - Integrated custom Light (`#F7F5F0`) and Dark (`#080909`) Dubai skyline WebP assets (`Burj Khalifa`, glass towers, `Museum of the Future`, date palms) with seamless left/top/bottom gradient feathering, fine gold circular arc contour, theme-adaptive sweeping layered emerald/sage/gold bottom waves, pointer parallax (`useReducedMotion()` respected), and CMS crop/zoom/custom upload support (`skyline_visual`, `hero_bg_photo`).
+  - Verified dark-mode contrast on `LiquidButton variant="glass"` by using Tailwind's standard opacity step (`dark:bg-[#0B1D15]/85`) so `tailwind-merge` never discards dark backgrounds.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0 warnings/errors`), `npm run build` (`38/38` pages), zero `Sparkle` imports, and headless Playwright visual + DOM verification across `1440×900`, `1280×800`, `768×1024`, and `375×812` (Light & Dark modes) with `0` console/page/network errors and `0` horizontal overflow.
+
+
+
+---
+
+## Entry #208 — Sitewide Automatic CMS-to-SEO Engine, Schema.org `@graph` Markup & Security Hardening
+- **Date & Time**: 2026-12-05 12:35 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/lib/seo/cms-seo.ts`, `src/lib/seo/structured-data.ts`, and `src/components/seo/json-ld-script.tsx`
+  - Modified `frontend-takhlees/src/components/sections/services/services-hero.tsx` (locked bespoke Light/Dark skyline WebP assets in code; removed unused `services-hero-bg-light.webp`)
+  - Modified `frontend-takhlees/src/app/ae/layout.tsx`, `page.tsx`, `about/page.tsx`, `services/page.tsx`, `branches/page.tsx`, `branches/[slug]/page.tsx`, `gallery/page.tsx`, `career/page.tsx`, `blog/page.tsx`, `blog/[slug]/page.tsx`, and `contact/page.tsx`
+  - Modified `frontend-takhlees/src/app/sitemap.ts` (wired live CMS `updated_at` dates per UAE route)
+  - Modified `frontend-takhlees/src/app/api/revalidate/pages/route.ts`, `api/revalidate/branches/route.ts`, `api/contact/route.ts`, `api/newsletter/route.ts`, and `next.config.ts`
+- **Problem Description**:
+  - Public routes (`/ae/about`, `/ae/contact`, `/ae/gallery`, `/ae/career`, `/ae/blog`, etc.) used static metadata and lacked live CMS synchronization or structured JSON-LD; `/ae/career` lacked metadata entirely; `/api/revalidate/*` routes only checked session cookie presence rather than validating the admin session against Django; global security headers were absent; and Zod contact/newsletter inputs lacked explicit upper length bounds.
+- **Changes Applied**:
+  - Built `buildCmsMetadata()` + XSS-safe `<JsonLdScript />` (`serializeJsonLd()` escaping `<`, `>`, `&`, `\u2028`, `\u2029`) + dynamic Schema.org `@graph` builders (`Organization`, `LocalBusiness`, `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `AboutPage`, `ImageGallery`, `Blog` / `Article`, `ContactPage`) fed directly by live CMS content across every UAE route with zero extra Admin SEO inputs.
+  - Connected `sitemap.ts` `lastModified` dates to live CMS page `updated_at` timestamps and ensured canonical URLs + self-inclusive `hreflang` + `googleBot` max-preview directives across `/ae/*`.
+  - Hardened `/api/revalidate/pages` & `/api/revalidate/branches` with `fetchDjangoAdminSession()` + `user.is_staff` enforcement (`401` on forged cookies), added global HTTP security headers in `next.config.ts`, and added explicit `.max()` caps to contact/newsletter Zod schemas.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), `npm run build` (`38/38` pages), forged-cookie `POST /api/revalidate/*` returning `401`, HTTP security headers on `/ae/services`, and live HTML `<title>`, canonical, and `<script type="application/ld+json">` checks across all 8 `/ae/*` routes + `/sitemap.xml` + `/robots.txt` passed.
+
+
+
+---
+
+## Entry #209 — Master Verified Company Profile, 16-Vertical Schema.org Knowledge Graph, `/in` Academy Schema & `llms.txt`
+- **Date & Time**: 2026-12-05 12:50 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/lib/seo/company-profile.ts` (`TAKHLEES_COMPANY`, `TAKHLEES_AREA_SERVED`, all 16 `TAKHLEES_SERVICE_CATALOG` verticals, and 22 canonical branches)
+  - Created `frontend-takhlees/public/llms.txt` (AI search & crawler authority directory)
+  - Modified `frontend-takhlees/src/lib/seo/structured-data.ts` (populated legal name `Takhlees Transactions and Typing SPC - LLC`, founding year `2010`, `+971 56 909 0021`, `Office M03, Abu Dhabi`, CEO `Mr. Sadique Manalaya`, MD `Mr. Ramshad Ashraf`, 16-vertical `OfferCatalog`, Abu Dhabi/Al Ain/Al Dhafra/Fujairah/Dubai/KSA/India `areaServed`, and `/in` `EducationalOrganization`)
+  - Modified `frontend-takhlees/src/config/site.ts`, `src/app/ae/page.tsx`, `src/app/ae/about/page.tsx`, `src/app/ae/services/page.tsx`, `src/app/ae/branches/page.tsx`, `src/app/ae/contact/page.tsx`, `src/app/in/page.tsx`, and fallback strings in `contact-section.tsx`, `editorial-showcase-section.tsx`, `services-section.tsx`, and `faq-data.ts`
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), `npm run build` (`43/43` static/dynamic pages), `GET /llms.txt` (`4117` bytes, `200`), and live JSON-LD verification on `/ae`, `/ae/services` (`16` Service offers), `/ae/branches`, and `/in` (`EducationalOrganization`) passed.
+
+
+
+---
+
+## Entry #210 — Takhlees Services Section 02 (`ServiceCategoriesDirectory`), `FolderCard` Integration & Category Detail Pages (`/ae/services/[slug]`)
+- **Date & Time**: 2026-12-05 13:02 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/lib/api/services.ts` (typed public Services & Category API client using `cache: 'no-store'`)
+  - Created `frontend-takhlees/src/components/ui/folder-card.tsx` (integrated notched spring `FolderCard` primitive in `/components/ui`)
+  - Created `frontend-takhlees/src/components/sections/services/service-category-card.tsx` (Takhlees Liquid Glass folder card with notched forest-emerald tab + champagne-gold contour rim, 01–16 number badge, etched UAE landmark silhouette watermark, live DB service count, `View Services ->` pill, and full Dark/Light mode support)
+  - Created `frontend-takhlees/src/components/sections/services/service-categories-directory.tsx` (reused Home/Gallery masked Dubai skyline & emerald waves, CMS-driven header, `⌘K` live keyword filter across categories & deliverables, 4-col desktop / 3-col medium / 1–2-col mobile grid, and graceful empty/unavailable states)
+  - Created `frontend-takhlees/src/app/ae/services/[slug]/page.tsx` (dynamic SSR category pages showing published associated services, authority badges, deliverables checklists, consultation links, JSON-LD `Service`/`OfferCatalog`/`BreadcrumbList`, and graceful 0-service empty state)
+  - Modified `frontend-takhlees/src/app/ae/services/page.tsx`, `src/app/sitemap.ts`, and `src/app/api/revalidate/pages/route.ts`
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), `npm run build` (`42/42` pages), zero `Sparkle` imports, and Playwright visual & interactive verification across `/ae/services` Light/Dark (`1440×900`), Mobile Light (`375×812`), live search filter, and navigation to `/ae/services/business-setup` (`0` console/page/network errors, `0` horizontal overflow) passed.
+
+
+
+
+## Entry #211 — Section 02 (`ServiceCategoriesDirectory` & `ServiceCategoryCard`) Premium Liquid Glass Material Refinement
+- **Date & Time**: 2026-12-05 22:05 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css` (added `.category-liquid-glass` refractive ivory/emerald translucent surfaces, `::before` masked champagne-gold + emerald edge highlights, hover elevation/lighting shifts, `prefers-reduced-motion` support, and mobile reduced-blur selector registration)
+  - `frontend-takhlees/src/components/sections/services/service-category-card.tsx` (replaced detached opaque green tab with an embedded sculpted translucent forest-emerald glass header ribbon, removed interior line-art motifs and top-right `UAE` badge, added upper water-glass meniscus highlight and liquid specular sheen, updated CTA copy to `Explore Services`)
+  - `frontend-takhlees/src/components/sections/services/service-categories-directory.tsx` (added panoramic mid-grid masked Dubai skyline backdrop + richer atmospheric emerald/champagne radials behind translucent cards, refined translucent search capsule, switched grid responsiveness to `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`)
+- **Verification**:
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), `npm run build` (`42/42` pages), and Playwright visual + interactive verification across `/ae/services` Light/Dark (`1440×900`), Tablet (`768×1024`), Mobile (`375×812`), live `Golden Visa` search filter, and click-through to `/ae/services/business-setup` (`0` console/page/network errors, `0` horizontal overflow) all passed cleanly.
+
+## Entry #212 — True Protruding Green Folder Tab Silhouette Over Liquid-Glass Category Body
+- **Date & Time**: 2026-12-05 22:10 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css` (added `.category-folder-card` wrapper hover elevation so both protruding green tab and glass body lift smoothly together while keeping `.category-liquid-glass` on the lower folder body)
+  - `frontend-takhlees/src/components/sections/services/service-category-card.tsx` (moved `.category-liquid-glass` onto the `rounded-b-[24px] rounded-tr-[22px]` body container starting flush below the tab, so ONLY the translucent forest-emerald folder tab protrudes above the top edge)
+- **Verification**:
+  - Playwright Light/Dark (`1440×900`), Tablet (`768×1024`), Mobile (`375×812`), live filter, `/ae/services/business-setup` navigation, zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) all passed.
+
+## Entry #213 — Section 01 (`ServicesHero`) Static Skyline, Compact CTAs, Plain Text Breadcrumb & Proportions Polish
+- **Date & Time**: 2026-12-05 22:17 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/services-hero.tsx` (removed mouse-move/click parallax so skyline stays completely stationary, replaced multi-stop Tailwind fade overlay with an explicit CSS linear alpha mask to eliminate any left-edge vertical seam, stripped the capsule border/pill styling from `Home > Services` into plain small text, downsized both primary/secondary CTA pills to compact `h-10 sm:h-[42px]` proportions with `select-none`, and reduced hero height/vertical spacing to `lg:min-h-[580px] xl:min-h-[620px]`)
+- **Verification**:
+  - Playwright verification (`verify_services_hero.py`) confirmed identical pre/post click-drag skyline bounding box, sleek buttons, plain text breadcrumb, zero horizontal overflow across desktop Light/Dark (`1440×900`) and Mobile (`375×812`), and zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) all passed.
+
+## Entry #214 — URL-Based SSR Pagination & Complete Internal Link Equity on `/ae/branches` and `/ae/blog`
+- **Date & Time**: 2026-12-05 22:38 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/ae/branches/page.tsx` (added SSR `searchParams.page` parsing, paginated canonical/title metadata, and `initialPageIndex` forwarding)
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx` (synced `initialPageIndex`, wired `?page=N#branch-directory` hrefs for unfiltered navigation, added Emirate-grouped crawlable internal link directory covering all **22 UAE branch locations**)
+  - `frontend-takhlees/src/components/sections/branches/directory/branch-navigator.tsx` (upgraded Previous/Next arrows to `<Link rel="prev|next" scroll={false}>` when unfiltered while preserving identical circular Liquid Glass visuals)
+  - `frontend-takhlees/src/app/ae/blog/page.tsx` (added SSR `searchParams.page` parsing, paginated canonical/title metadata, and `initialPage` forwarding)
+  - `frontend-takhlees/src/components/sections/blog/blog-page-client.tsx` & `src/components/sections/blog/blog-archive-client.tsx` (upgraded archive pagination pills & Next/Previous links to `<Link href="/ae/blog?page=N#blog-archive" rel="prev|next" scroll={false}>` when unfiltered, plus compact **All UAE Regulatory & Business Guides** index strip)
+  - `frontend-takhlees/src/lib/seo/structured-data.ts` (removed `.slice(0, 12)` truncation in `buildBlogIndexJsonLd` so all published blog articles appear in JSON-LD `BlogPosting`)
+- **Verification**:
+  - SSR HTML probe verified `branches=22`, `blogs=8`, `relNext`, and `relPrev` links across `/ae/branches`, `/ae/branches?page=2`, `/ae/blog`, and `/ae/blog?page=2`.
+  - Playwright visual & navigation checks verified `1440×900` Light/Dark and `375×812` Mobile zero horizontal overflow, zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #215 — Removed Extra Visible Index Boxes on `/ae/branches` and `/ae/blog` While Keeping Full SSR `?page=N` SEO Pagination
+- **Date & Time**: 2026-12-05 22:43 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx` (removed the bottom pill directory box so the interactive 5-card navigator design stays clean and uncluttered while retaining `<Link href="/ae/branches?page=N" rel="prev|next">` URL pagination)
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx` (removed the bottom guide pill strip while keeping clean `<Link href="/ae/blog?page=N#blog-archive" rel="prev|next">` SSR pagination)
+- **Verification**:
+  - Playwright verified clean UI & `?page=2` navigation (`0` console/page/network errors); zero `Sparkle` imports; `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) all passed cleanly.
+
+## Entry #216 — Branch Navigator Flex Alignment & Multi-Page URL State Sync Fix
+- **Date & Time**: 2026-12-05 23:04 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx` & `src/components/sections/branches/directory/branch-navigator.tsx` (added `min-w-0` + `flex-1` across the grid column, `<ol>`, `<m.li>`, and blade flex container so long branch names never stretch blade width beyond sibling rows; locked blade height `h-[76px] sm:h-[82px]` with adaptive `line-clamp-2` wrapping so `Takhlees Business Consultancy (Abu Dhabi)` renders cleanly in full without truncation or layout shift; removed conflicting `onClick` state mutation on `<Link>` pagination arrows so `?page=1/2/3` state stays synchronized)
+  - `frontend-takhlees/src/components/sections/branches/directory/branch-card-gallery.tsx` (updated gallery card title wrapping with adaptive sizing and `line-clamp-2` for long branch names)
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx` (removed duplicate `onClick` state setters from SSR `<Link>` archive pagination pills)
+- **Verification**:
+  - Playwright alignment verification confirmed identical blade right edge (`1339.2px` across all 5 visible rows), readable full long branch name without horizontal blowout, clean `Page 1 -> Page 2 (06–10) -> Page 3 (11–15)` transitions, and zero console/page/overflow errors.
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), `npm run build` (`42/42` pages), and zero `Sparkle` imports passed cleanly.
+
+## Entry #217 — Category Detail Page (`/ae/services/[slug]`) Redesign & Dedicated Service Detail Route (`/ae/services/[slug]/[serviceSlug]`)
+- **Date & Time**: 2026-12-05 23:21 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/services/category-detail-hero.tsx` (cinematic category hero with plain breadcrumb `Home > Services > {Category}`, small liquid-glass `SERVICE CATEGORY` pill, serif headline with emerald italic split accent, CMS description, 3 frosted supporting capsules for live DB service count + UAE Wide Support + End-to-End Assistance, stationary Dubai skyline backdrop with champagne-gold arc, and layered emerald/sage waves)
+  - Created `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (full-width `Services in this Category (N)` section with zero left sidebar, liquid-glass in-category search, data-backed sorting `Default Order` / `A–Z` / `Recently Updated`, 3-column desktop / 2-column tablet / 1-column mobile `.service-item-liquid-glass` cards with deliverable pills and circular emerald arrow CTAs, SSR `?page=N` pagination support, and advisory `Get Assistance` bar)
+  - Modified `frontend-takhlees/src/app/globals.css` (added `.service-item-liquid-glass` translucent Light/Dark rules, hover elevation, reduced-motion guard, and mobile blur clamp)
+  - Modified `frontend-takhlees/src/lib/api/services.ts` (added `getPublicServiceDetail`)
+  - Modified `frontend-takhlees/src/app/ae/services/[slug]/page.tsx` (integrated hero + 3-col services directory, SSR `searchParams.page`, and `Offer.itemOffered.url` JSON-LD links)
+  - Created `frontend-takhlees/src/app/ae/services/[slug]/[serviceSlug]/page.tsx` (dedicated SSR individual service detail route with complete procedures checklist, authority badge, `Get Assistance` CTA, `Service` + `BreadcrumbList` JSON-LD, and `generateMetadata`)
+  - Modified `frontend-takhlees/src/app/sitemap.ts` & `src/app/api/revalidate/pages/route.ts` (indexed all 65 service item pages in `/sitemap.xml` and added dynamic revalidation path)
+- **Verification**:
+  - Playwright verified `/ae/services/visa-immigration` (`1440×900` Light & Dark, `768×1024` Tablet, `375×812` Mobile), search (`Golden Visa`), sort (`A–Z`), zero left category sidebar, click-through to `/ae/services/visa-immigration/domestic-worker-visa`, and zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) all passed cleanly.
+
+## Entry #218 — Category Services Listing (`/ae/services/[slug]`) Optical Liquid Glass & Skyline Refinement
+- **Date & Time**: 2026-12-07 12:56 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css` (isolated `.service-item-liquid-glass` optical water-crystal translucency, specular top/bottom meniscus bevel shadows, delicate champagne-gold & emerald masked rim borders, hover elevation & dark-mode obsidian-emerald refraction)
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (layered approved Takhlees Dubai skyline assets + emerald/champagne atmospheric lighting + champagne-gold contour arcs + bottom transition waves behind the grid; structured cards into clean Top/Middle/Bottom zones with frosted icon containers, metallic divider, deliverable glass tags + `+N more` pill, verified authority caption, aligned circular emerald arrow CTAs, restrained entrance motion respecting `prefers-reduced-motion`, and optical glass Search/Sort capsules)
+- **Verification**:
+  - Playwright visual & functional checks across `/ae/services/visa-immigration` (`1440×900` Light & Dark, `768×1024` Tablet, `375×812` Mobile), search (`Golden Visa`), sort (`A–Z`), and click-through to `/ae/services/visa-immigration/domestic-worker-visa` (`0` console/page/network/overflow errors).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #219 — Category Services Listing (`/ae/services/[slug]`) Skyline Mask Fade & Build Verification
+- **Date & Time**: 2026-12-07 13:06 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (refined upper and lower skyline radial-gradient masks to fade cleanly to transparent before container edges, eliminating any horizontal seam behind the grid)
+- **Verification**:
+  - Playwright re-verified `/ae/services/visa-immigration` (`task-22473`, `0` console/page/network errors) and `cat_grid_desktop_light.png` visually confirmed seamless skyline diffusion.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` static pages) all passed cleanly.
+
+## Entry #219 — Category Services Listing (`/ae/services/[slug]`) Crystal Glass Polish & Control Refraction
+- **Date & Time**: 2026-12-07 13:07 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/app/globals.css` (deepened `.service-item-liquid-glass` transparent optical crystal gradients, multi-layer specular meniscus bevels, and dark-mode refraction; added `.category-control-liquid-glass` for translucent optical glass search and sort capsules)
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (raised skyline backdrop visibility to `opacity-55 dark:opacity-50` upper skyline and `opacity-45 dark:opacity-45` panoramic horizon skyline behind the grid so translucent glass shows architectural silhouette refraction; wired `.category-control-liquid-glass` to Search and unselected Sort button)
+- **Verification**:
+  - Playwright visual & functional verification across `/ae/services/visa-immigration` (`1440×900` Light & Dark, `768×1024` Tablet, `375×812` Mobile), search (`Golden Visa`), sort (`A–Z`), and click-through to `/ae/services/visa-immigration/domestic-worker-visa` (`HTTP=200`, `0` console/page/network/overflow errors).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` static pages, clean exit 0) verified after final edit.
+
+## Entry #220 — Category Services Listing (`/ae/services/[slug]`) Single Skyline & Section Separation
+- **Date & Time**: 2026-12-07 13:13 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (removed duplicate upper `services-hero-skyline-*` background image so only a single panoramic `dubai-skyline-*` renders behind the grid; shifted directory surface to `#F3F0E8` / `#0B0F0D` with top/bottom borders, subtle top inset shadow, and header divider; removed colliding bottom green wave above Footer)
+  - `frontend-takhlees/src/components/sections/services/category-detail-hero.tsx` (matched bottom-most wave transition fill to `#F3F0E8` / `#0B0F0D` so Hero and Services Directory separate cleanly)
+- **Verification**:
+  - Playwright verified `/ae/services/visa-immigration` and `/ae/services/business-setup` (`0` console/page/network errors; full-page screenshot confirmed single skyline and crisp top/bottom section separation).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #221 — Category Services Listing (`/ae/services/[slug]`) Compact Card Proportions
+- **Date & Time**: 2026-12-07 13:15 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (tightened service card padding to `p-4 sm:p-[18px]`, border-radius `rounded-[18px]`, grid gap `gap-4 lg:gap-5`, icon box `h-10 w-10`, title `text-[15px]`, summary `text-[12px]`, tag pills `text-[10px]`, and emerald arrow CTA `h-8 w-8` for sleeker card proportions)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup` and `/ae/services/visa-immigration` (`0` console/page/network errors; screenshots confirmed balanced compact cards).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #222 — Category Services Listing (`/ae/services/[slug]`) Clean Ivory/Obsidian Canvas & Seamless Hero Merge
+- **Date & Time**: 2026-12-07 13:18 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (replaced the directory skyline photo backdrop with a clean luminous `#F7F5F0` / `#080909` canvas with soft emerald & warm champagne radial lighting + gold contour arcs; removed top border/inset shadow so it merges seamlessly with the Hero's bottom wave; removed unused `ThemeImage` import)
+  - `frontend-takhlees/src/components/sections/services/category-detail-hero.tsx` (matched bottom-most wave fill to `#F7F5F0` / `#080909` for seamless continuity into `CategoryServicesDirectory`)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup` and `/ae/services/visa-immigration` (`0` console/page/network errors; Light and Dark screenshots visually confirmed).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #223 — Category Services Listing (`/ae/services/[slug]`) Space-Filling Deliverable Tags (`ServiceDeliverableTags`)
+- **Date & Time**: 2026-12-07 14:15 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/category-services-directory.tsx` (replaced fixed `slice(0, 3)` tag limit with `ServiceDeliverableTags` + `packDeliverableTags` using `useLayoutEffect` and `ResizeObserver` to measure exact pill widths and fill up to 3 rows before appending `+{remaining} more`)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup` and `/ae/services/visa-immigration` (`0` console/page/network errors; screenshots confirmed `Company Formation` now fills 8 tags + `+4 more` and `Visit & Tourist Visas` renders all 5 tags without truncation).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #224 — Service Detail Page: Section 01 Editorial Hero (`ServiceDetailHero`)
+- **Date & Time**: 2026-12-07 14:30 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (editorial two-column Section 01 Hero for `/ae/services/[slug]/[serviceSlug]` featuring semantic breadcrumb, liquid-glass category badge, serif `<h1>` with emerald emphasis, CMS summary, dynamic deliverable tags, `Request Proposal` & `Contact Support` CTAs routed to `/ae/contact`, service-specific rounded visual frame via `resolveServiceVisual` + floating liquid-glass info panel, conditional CMS-only metadata strip, and flowing emerald-gold wave transition)
+  - Modified `frontend-takhlees/src/app/ae/services/[slug]/[serviceSlug]/page.tsx` (mounted `ServiceDetailHero` and removed duplicate top header/breadcrumb block so exactly one `<h1>` renders per service page)
+- **Verification**:
+  - Playwright verified 3 real CMS services (`/ae/services/business-setup/company-formation-uae`, `/ae/services/visa-immigration/uae-golden-visa`, `/ae/services/visa-immigration/medical-health-screening`) across desktop Light/Dark, tablet (`768×1024`), and mobile (`375×812`), confirming distinct service visuals, 1 `<h1>`, zero overflow, working `Request Proposal` & `Contact Support` CTAs, and zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #225 — Service Detail Hero (`/ae/services/[slug]/[serviceSlug]`) Compact Frameless Visual Refinement
+- **Date & Time**: 2026-12-07 14:40 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (removed generated `UAE SERVICE · 01.01` and `Service Reference` numbering; reduced hero vertical padding, visual height, and bottom wave height for a 15–20% more compact editorial footprint; removed outer card/gold image borders and replaced them with soft radial/gradient canvas blending and subtle gold contour arcs; refined floating `.service-item-liquid-glass` panel to translucent emerald glass showing category, title, and deliverable count; lightened horizontal `.category-control-liquid-glass` bottom strip to dynamically sized CMS-only columns)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup/company-formation-uae`, `/ae/services/visa-immigration/uae-golden-visa`, and `/ae/services/visa-immigration/medical-health-screening` across desktop Light/Dark, tablet (`768×1024`), and mobile (`375×812`) with zero console/page/network errors and working CTA navigation.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #226 — Service Detail Hero (`/ae/services/[slug]/[serviceSlug]`) Clean Unobstructed Visual
+- **Date & Time**: 2026-12-07 14:44 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (removed the floating text overlay panel from on top of the service image and lightened the bottom edge fade so the architectural visual stays 100% clean and unobstructed; upgraded the horizontal bottom CMS metadata strip to `.service-item-liquid-glass`)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup/company-formation-uae` in Light & Dark modes (`0` console/page/network errors; screenshots visually confirmed).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #227 — Service Detail Hero (`/ae/services/[slug]/[serviceSlug]`) Visible Skyline Backdrop & Sweeping Bottom Wave
+- **Date & Time**: 2026-12-07 14:48 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (repositioned `services-hero-skyline-*` across the hero horizon at `opacity-35 lg:opacity-45` with a feathered radial mask so the Dubai skyline is clearly visible behind the right visual and liquid-glass strip; upgraded the bottom transition to the sweeping multi-layered sage, emerald, and champagne-gold wave `h-[76px] sm:h-[96px] lg:h-[112px]`)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup/company-formation-uae` in Light, Dark, and Mobile (`375×812`) with zero console/page/network errors and visual confirmation of the skyline and bottom wave.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #228 — Service Detail Page: Section 01 Service Hero & Overview Redesign (`/ae/services/[slug]/[serviceSlug]`)
+- **Date & Time**: 2026-12-07 15:01 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (redesigned Section 01 into an integrated **Service Hero & Overview** featuring compact `Home → Services → Category → Service Name` breadcrumb, category badge, serif `<h1>` with emerald accent, CMS introduction, interactive `+N more` / `Show less` liquid-glass tags, compact 2-column CMS `Key Scope & Included Procedures` list, `Request Assistance` & `Contact Support` CTAs, unobstructed frameless service visual with bottom-edge translucent `.service-item-liquid-glass` highlight pill, slim CMS-only horizontal info strip, visible Dubai skyline horizon, and sweeping emerald-gold bottom wave)
+  - `frontend-takhlees/src/app/ae/services/[slug]/[serviceSlug]/page.tsx` (removed redundant lower generic overview card so the page renders cleanly as Section 01 — Service Hero & Overview)
+- **Verification**:
+  - Playwright verified 4 real CMS services (`company-formation-uae`, `uae-golden-visa`, `medical-health-screening`, `adek-adec-education-approvals`), `+N more` tag expansion, `Request Assistance` & `Contact Support` navigation, and Light/Dark/Tablet/Mobile viewports with zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #229 — Service Hero & Overview (`/ae/services/[slug]/[serviceSlug]`) Final Visual Refinement
+- **Date & Time**: 2026-12-07 15:11 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/lib/api/services.ts` (added optional `thumbnail` / `image` fields on `ServiceItemRecord` so CMS service images take precedence when provided)
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (reduced top navbar-to-content whitespace (`pt-[74px] lg:pt-[84px]`) and overall vertical cadence so the entire Hero & Overview fits cleanly in the first desktop viewport; added education/ADEK/ADEC/KHDA visual mapping to `/images/classroom-training.webp`; dissolved image edges organically into `#F7F5F0` / `#080909` via soft elliptical radial feathering without rectangular borders; positioned `.service-item-liquid-glass` highlight pill over the lower visual edge with specular highlight; slimmed horizontal bottom strip to `py-2` with `h-6 w-6` icons)
+- **Verification**:
+  - Playwright verified 4 real CMS services (`company-formation-uae`, `adek-adec-education-approvals`, `medical-health-screening`, `uae-golden-visa`) across desktop Light/Dark, tablet (`768×1024`), and mobile (`375×812`) with working `Request Assistance` navigation and zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #230 — Service Hero & Overview (`/ae/services/[slug]/[serviceSlug]`) Smooth Tag Expand & Collapse
+- **Date & Time**: 2026-12-07 15:17 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (added `AnimatePresence` height + opacity transition and staggered chip motion for the `+N more` / `Show less` deliverable tag list, with `aria-expanded` and `prefers-reduced-motion` support)
+- **Verification**:
+  - Playwright verified clicking `+8 more` -> `Show less` on `/ae/services/business-setup/company-formation-uae` (`aria-expanded` toggle, zero console/page/network errors, visual screenshot confirmed).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #231 — Service Hero & Overview (`/ae/services/[slug]/[serviceSlug]`) `Show less` Placement & Word-Boundary Visual Match
+- **Date & Time**: 2026-12-07 15:22 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (moved `Show less` button to the end of the expanded tag list inside the `AnimatePresence` container; replaced `.includes('doh')` / `.includes('dha')` with word-boundary regexes `/\bdoh\b/` and `/\bdha\b/` so `"Abu Dhabi"` no longer falsely matches healthcare imagery on business/licensing services)
+- **Verification**:
+  - Playwright verified `/ae/services/business-setup/trade-commercial-industrial-licenses` (`+8 more` → `Show less` positioned after the last tag, `corporate-towers.jpg` visual rendered, zero console/page/network errors).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #232 — Service Detail Page: Section 02 (`Requirements & Documents` + `Request a Proposal`)
+- **Date & Time**: 2026-12-07 15:30 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/services/service-requirements-proposal.tsx` (integrated two-column Section 02 featuring a warm-ivory `.category-liquid-glass` Requirements & Documents panel with CMS-only tabs/checklists and zero fabricated rows, paired with a deep emerald liquid-glass Request a Proposal form powered by `react-hook-form` + Zod, preselected read-only Service, WhatsApp `+971` input, `PDF/JPG/PNG` attachment validation up to 10 MB, and animated confirmation card)
+  - Modified `frontend-takhlees/src/app/api/contact/route.ts` (extended existing `POST /api/contact` handler to accept `multipart/form-data` with MIME/extension/10 MB validation alongside existing JSON submissions)
+  - Modified `frontend-takhlees/src/lib/api/services.ts` (added optional `required_documents`, `eligibility_criteria`, and `process_steps` types on `ServiceItemRecord`)
+  - Modified `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx` (connected `Request Assistance` CTA to `#request-proposal`)
+  - Modified `frontend-takhlees/src/app/ae/services/[slug]/[serviceSlug]/page.tsx` (mounted `ServiceRequirementsProposal` immediately below `ServiceDetailHero`)
+- **Verification**:
+  - Playwright E2E verified `/ae/services/government-approvals/adek-adec-education-approvals` across desktop Light/Dark, tablet (`768×1024`), and mobile (`375×812`), confirming inline validation, preselected service, valid PDF upload, `POST /api/contact` HTTP 201 submission, success confirmation, form reset, and zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #233 — Section 02 (`Requirements & Documents` + `Request a Proposal`) Compact Sizing
+- **Date & Time**: 2026-12-07 15:35 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-requirements-proposal.tsx` (compacted section padding `pt-2 pb-10 lg:pb-14`, panel padding `p-4 sm:p-5`, headers `h-9 w-9`, checklist rows `py-2`, form inputs `h-9`, textarea `rows={2}`, upload bar `py-2`, and submit CTA `h-10` for tighter proportions)
+- **Verification**:
+  - Playwright verified `/ae/services/government-approvals/adek-adec-education-approvals` (`0` console/page/network errors; full-page screenshot confirmed balanced compact proportions).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #234 — Section 02 Proposal Form: Custom Liquid-Glass Dropdowns, `Other` Inputs & Free-Form WhatsApp
+- **Date & Time**: 2026-12-07 15:44 (IST)
+- **Files Modified**:
+  - `frontend-takhlees/src/components/sections/services/service-requirements-proposal.tsx` (replaced native `<select>` elements with accessible custom `GlassSelectField` liquid-glass dropdowns for Nationality and Emirate; added `"Other"` option to Emirate alongside Nationality with animated inline `otherNationality` / `otherEmirate` inputs and Zod `superRefine` validation; removed static `+971` prefix from WhatsApp Number so international numbers can be entered directly)
+- **Verification**:
+  - Playwright verified opening both custom dropdowns, selecting `"Other"` in Nationality and Emirate, filling inline `"Other"` inputs + international WhatsApp number, and submitting cleanly to `POST /api/contact` with zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #235 — Career Page: Section 01 Career Hero (`/ae/career`)
+- **Date & Time**: 2026-12-07 16:11 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/components/sections/career/career-hero.tsx` (editorial two-column Section 01 Career Hero reusing Gallery Hero's `gallery-hero-bg-*` backdrop, `dubai-skyline-hero-*` silhouette, champagne-gold curves, and bottom emerald-gold wave; CMS-connected eyebrow, serif `<h1>` with emerald italic accent, subtitle, `Explore Openings` smooth-scroll CTA to `#current-opportunities`, `Life at Takhlees` CTA linking to `/ae/gallery`, blended `dubai-arch-golden-hour.webp` visual, and floating `.service-item-liquid-glass` 3-pillar panel for Growing Team, Career Growth, and Meaningful Work)
+  - Modified `frontend-takhlees/src/app/ae/career/page.tsx` (replaced placeholder header with `CareerHero` connected to `getPublicPageContent('career')`, preserving JSON-LD and metadata)
+- **Verification**:
+  - Playwright verified `/ae/career` across desktop Light/Dark (`1440×900`), tablet (`768×1024`), and mobile (`375×812`), confirming 1 `<h1>`, zero horizontal overflow, working `Life at Takhlees` navigation to `/ae/gallery`, and zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #236 — Career Hero (`/ae/career`) Visual Refinement & Dubai Corporate Office Visual
+- **Date & Time**: 2026-12-07 16:17 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/public/images/career/career-office-skyline.webp` (bespoke modern Dubai corporate boardroom overlooking the Burj Khalifa skyline in warm natural daylight)
+  - Modified `frontend-takhlees/src/components/sections/career/career-hero.tsx` (refined headline to **"Build Your Career with *Takhlees*"** with deep emerald italic emphasis and concise supporting copy while preserving CMS overrides; reduced top navbar-to-content spacing `lg:pt-[86px]` for clean first-screen fit; replaced arch photo with frameless edge-blended `career-office-skyline.webp`; upgraded `.service-item-liquid-glass` 3-pillar panel contrast & specular highlight; removed competing background SVG curves and reduced bottom-left skyline prominence)
+  - Modified `frontend-takhlees/src/app/ae/career/page.tsx` (updated SEO OpenGraph image to `/images/career/career-office-skyline.webp`)
+- **Verification**:
+  - Playwright verified `/ae/career` across desktop Light/Dark (`1440×900`), tablet (`768×1024`), and mobile (`375×812`) with zero console/page/network/overflow errors and visual inspection of all 4 screenshots.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #237 — Career Hero (`/ae/career`) Environmental Full-Bleed Image Integration
+- **Date & Time**: 2026-12-07 16:23 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-hero.tsx` (moved `career-office-skyline.webp` out of the constrained right-column container into an environmental full-bleed right-half hero layer `lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] xl:w-[60%]` with directional horizontal/top/bottom linear fades on desktop and `-mx-4 sm:-mx-6` edge-dissolved full-bleed framing on `< lg`, eliminating all rectangular/square card edges while keeping the `.service-item-liquid-glass` 3-pillar panel organically positioned over the lower visual)
+- **Verification**:
+  - Playwright verified `/ae/career` across desktop Light/Dark (`1440×900`), tablet (`768×1024`), and mobile (`375×812`) with zero horizontal overflow and zero console/page/network errors; visually inspected all 4 screenshots.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #238 — Career Page: Section 02 Current Career Opportunities (`/ae/career`)
+- **Date & Time**: 2026-12-07 16:29 (IST)
+- **Files Created / Modified**:
+  - Created `frontend-takhlees/src/types/career.types.ts` (strict TypeScript interfaces for `JobOpening`, `CareerFacets`, `CareerJobsResponse`, `CareerJobsQueryParams`)
+  - Created `frontend-takhlees/src/lib/api/careers.ts` (`getPublicJobOpenings` SSR fetcher and `fetchClientJobOpenings` client fetcher connected to `/api/v1/careers/jobs/`)
+  - Created `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (Section 02 two-column composition: search input + custom liquid-glass Department, Location, Job Type, and Sort dropdowns; compact left emerald liquid-glass "Why Work at Takhlees?" panel with blended `dubai-arch-golden-hour.webp` and 4 concise benefit rows; right "Open Positions" column with real CMS count, horizontal `.service-item-liquid-glass` job cards, CMS-backed `New`/`Featured` badges, `Apply Now` links, pagination, filtered empty state, and real zero-openings state)
+  - Modified `frontend-takhlees/src/app/ae/career/page.tsx` (parallel SSR fetch of `getPublicPageContent('career')` and `getPublicJobOpenings` and mounted `<CareerOpportunities />`)
+- **Verification**:
+  - Playwright verified `/ae/career` across desktop Light/Dark (`1440×900`), tablet (`768×1024`), mobile (`375×812`), and interactive populated states with zero horizontal overflow and zero console/page/network errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #239 — Section 02 Career Opportunities Compact Sizing (`/ae/career`)
+- **Date & Time**: 2026-12-07 16:34 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (compacted section padding `py-9 sm:py-10 lg:py-12`, header spacing, filter bar `h-10`, left "Why Work at Takhlees?" panel `h-32 sm:h-36` image + tighter benefit rows, job card padding, and empty-state card padding to `720px` total section height on desktop; standardized `h-9` / `px-5` button tokens and removed duplicate native search clear icon)
+- **Verification**:
+  - Playwright verified `720px` section height with zero horizontal overflow; zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #240 — Career Role Details (`/ae/career/[slug]`) & Job Application Experience (`/ae/career/[slug]/apply`)
+- **Date & Time**: 2026-12-07 16:50 (IST)
+- **Files Created / Modified**:
+  - Updated `frontend-takhlees/src/types/career.types.ts` and `src/lib/api/careers.ts` (`getPublicJobOpeningBySlug`, `submitJobApplication` with XHR upload progress)
+  - Updated `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (added `View Role` primary action, clickable job title link, and `Apply Now` secondary action linking to `/ae/career/[slug]/apply`)
+  - Created `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` & `src/app/ae/career/[slug]/page.tsx` (editorial Role Header with `Home -> Career -> Job Title` breadcrumb, `<h1>`, CMS-gated About/Responsibilities/Qualifications/Skills/Experience/Benefits/Additional Info sections, unique SEO metadata, and `JobPosting` JSON-LD)
+  - Created `frontend-takhlees/src/components/sections/career/job-application-experience.tsx` & `src/app/ae/career/[slug]/apply/page.tsx` (two-column Section 03 Application Experience with `Career -> Job Details -> Apply` breadcrumb, tabbed Role Overview, and deep-emerald liquid-glass form with `react-hook-form` + Zod validation, country-code selector, CV upload with progress bar & replace/remove actions, and real backend reference confirmation)
+  - Updated `frontend-takhlees/src/lib/seo/structured-data.ts` (`buildJobPostingJsonLd`) and `src/app/sitemap.ts` (added active career job detail URLs)
+- **Verification**:
+  - Playwright E2E verified `/ae/career`, `/ae/career/business-setup-consultant-dubai` (`JobPosting` JSON-LD, CMS-gated sections), and `/ae/career/business-setup-consultant-dubai/apply` (real PDF upload & `TKH-CAR-*` submission confirmation) with zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #241 — Unified Career Job Details & Inline Application Flow (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:15 (IST)
+- **Files Created / Modified / Removed**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (replaced dual `View Role` / `Apply Now` buttons with a single primary CTA **`View Role & Apply`** linking to `/ae/career/[slug]`)
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (unified editorial Role Information + collapsible same-page `#apply-for-position` Application Form; `Apply for This Position` expands, scrolls smoothly, and briefly highlights the form; form state and CV selection are preserved across collapse/expand and tied to `job.id` & `job.title`)
+  - Removed `frontend-takhlees/src/app/ae/career/[slug]/apply/page.tsx` and `src/components/sections/career/job-application-experience.tsx`
+- **Verification**:
+  - Playwright E2E verified single `View Role & Apply` CTA on `/ae/career`, same-page expand/scroll on `/ae/career/business-setup-consultant-dubai`, form state preservation across collapse/reopen, and real backend CV upload (`TKH-CAR-*`) with zero console/page/network/overflow errors.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #242 — Two-Column Tabbed Job Details & Permanently Visible Application Form (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:28 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (redesigned into a top-aligned two-column layout: 50% left light liquid-glass panel with 4 segmented tabs `About the Role` | `Responsibilities` | `Requirements` | `Skills` (`grid-cols-2 xl:grid-cols-4`), and 50% right deep-emerald permanently visible `Apply for This Position` form; switching tabs updates only the left panel while preserving all entered form fields and CV selection)
+- **Verification**:
+  - Playwright verified top-aligned parallel panels (`leftTop === rightTop === 322`), all 4 tabs, form state preservation across tab switches, real backend submission (`TKH-CAR-*`), and zero overflow across desktop Light/Dark, tablet (`768×1024`), and mobile (`375×812`).
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #243 — Compact Two-Column Career Role Detail & Application Layout (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:32 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (compacted header `pt-20 pb-4`, `h1` sizing, grid gaps `gap-5 lg:gap-6`, panel padding `p-4 sm:p-5`, form `space-y-2.5`, `h-9` input/select heights, 2-row cover letter, and `h-10` submit button; reduced total desktop section height to `817px` so the header and both parallel panels fit within a single viewport)
+- **Verification**:
+  - Playwright verified `817px` desktop height, clean `2×2` tablet tab grid (`768×1024`), and zero horizontal overflow; zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #244 — Single Phone Input & Equal-Height Parallel Panels (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:35 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (removed the separate country-code dropdown in favor of a single unified Phone Number input accepting international codes directly; updated grid to `items-stretch` with `flex h-full flex-col` on both panels so left Job Details and right Application Form containers share the exact same height)
+- **Verification**:
+  - Playwright verified equal panel heights (`548px` vs `548px`), single phone field, and zero overflow; zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #245 — Content-Sized Smooth Tab Transitions & Vertical Centering (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:41 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (changed two-column grid to `items-center`, removed `h-full` on the left Job Details panel so it sizes naturally to each tab's content while staying vertically centered against the right Application Form, and added `ResizeObserver`-backed `motion.div` height interpolation + `AnimatePresence mode="wait"` for smooth expand/collapse across tabs)
+- **Verification**:
+  - Playwright verified dynamic content heights (`About`: `418px`, `Skills`: `395px`, `Responsibilities`: `418px`), vertical centering (`centerDiffPx: 0`–`4px` during easing), and zero overflow; zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #246 — Above-the-Fold No-Scroll Compact Sizing (`/ae/career/[slug]`)
+- **Date & Time**: 2026-12-07 17:49 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/job-role-detail.tsx` (inlined status badges into the breadcrumb bar, placed `h1` and job metadata on a single baseline row, tightened header `pt-[74px] pb-3` and bottom container `pb-6 lg:pb-8`, compacted form padding `p-3.5 sm:p-4`, `space-y-2`, 1-row cover letter, `py-2` CV dropzone, and `h-9` submit button so the entire section sits at `677px` height / `739px` bottom edge and fits above the fold without scrolling)
+- **Verification**:
+  - Playwright verified `fitsAboveFold: true` (`articleHeight: 677`, `articleBottom: 739`) on both `1280×800` and `1440×900` with zero overflow; zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #247 — Compact 4-Card Career Listings, SEO Link Pagination, Equal-Height Panel & Top Wave (`/ae/career`)
+- **Date & Time**: 2026-12-07 18:00 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (removed role summary text from listing cards; reduced card height `py-2.5 sm:py-3` and `[View Role & Apply]` CTA size `h-8 px-3 text-[11.5px]`; set `PAGE_SIZE = 4`; replaced button pagination with SEO `<Link>` prev/page/next links; matched `Why Work at Takhlees?` container height to the cards column via `items-stretch` + `h-full flex-col`; added top emerald-gold wave transition)
+  - Modified `frontend-takhlees/src/app/ae/career/page.tsx` (parsed `searchParams.page` for SSR crawlable pagination with `page_size: 4` and passed `initialPage` to `<CareerOpportunities />`)
+- **Verification**:
+  - Playwright verified 4 cards per page on `/ae/career` (page 1 & page 2), zero summary paragraphs in cards, equal column heights (`387px === 387px`), SEO `<a href="/ae/career?page=2...">` pagination, top wave SVG, and zero horizontal overflow.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #248 — Eliminate Scroll Jump on Career Pagination Previous/Next (`/ae/career`)
+- **Date & Time**: 2026-12-07 20:05 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (kept Previous/Next `<Link>` elements mounted at boundaries instead of swapping to `<span>`, added `[overflow-anchor:none]` on the listings and pagination containers, and removed `#current-opportunities` hash fragments from `buildPageHref` so canonical `?page=N` SEO links never trigger scroll jumps when clicking Previous)
+- **Verification**:
+  - Playwright verified `window.scrollY` stayed locked at `426` across Next and Previous clicks (`yBefore === yAfterNext === yAfterPrev === 426`); zero `Sparkle` imports, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`42/42` pages) passed cleanly.
+
+## Entry #249 — Production Caching Architecture for Careers (React Query + Tagged ISR + On-Demand Revalidation)
+- **Date & Time**: 2026-12-07 20:30 (IST)
+- **Files Created / Modified**:
+  - Modified `frontend-takhlees/src/components/sections/career/career-opportunities.tsx` (replaced manual `useEffect` fetching with TanStack React Query `useQuery` + `keepPreviousData` + `staleTime: 2m` + `refetchOnWindowFocus: false`, hydrated from SSR `initialData` for instant zero-repeat-fetch pagination and filtering)
+  - Modified `frontend-takhlees/src/lib/api/careers.ts` (enabled tagged ISR `next: { tags: ['careers'], revalidate: 300 }` on `getPublicJobOpenings` and `getPublicJobOpeningBySlug`)
+  - Created `frontend-takhlees/src/app/api/revalidate/careers/route.ts` and updated `src/app/api/revalidate/pages/route.ts` (admin-authenticated on-demand `revalidateTag('careers')` and path invalidation for `/ae/career`, `/ae/career/[slug]`, and `/sitemap.xml`)
+- **Verification**:
+  - Playwright verified `0` repeat `/api/v1/careers/jobs/` requests when flipping `Next → Prev → Next` and `401` on unauthenticated `POST /api/revalidate/careers`.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+## Entry #250 — Site-Wide Tagged ISR Caching for Pages, Services, Branches & Testimonials
+- **Date & Time**: 2026-12-07 20:58 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/lib/api/pages.ts` (`getPublicPageContent` upgraded from `cache: 'no-store'` to `next: { tags: ['pages-cms', 'pages-cms-${slug}'], revalidate: 3600 }`; admin endpoints remain `cache: 'no-store'`)
+  - Modified `frontend-takhlees/src/lib/api/services.ts` (`getPublicServiceCategories` & `getPublicServiceCategory` upgraded to `next: { tags: ['services', ...], revalidate: 3600 }`)
+  - Modified `frontend-takhlees/src/lib/api/branches.ts` (`getPublicBranches` & `getPublicBranchBySlug` upgraded to `next: { tags: ['branches', ...], revalidate: 3600 }`)
+  - Modified `frontend-takhlees/src/lib/api/testimonials.ts` (`getPublicTestimonials` upgraded from `cache: 'no-store'` to `next: { tags: ['testimonials'], revalidate: 1800 }`)
+- **Verification**:
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages, `/sitemap.xml` ISR `5m`) passed cleanly.
+
+## Entry #251 — Executive Corporate Typography Upgrade (`Manrope` + `Plus Jakarta Sans`, Zero Italic Headings)
+- **Date & Time**: 2026-12-07 21:50 (IST)
+- **Files Modified**:
+  - Modified `frontend-takhlees/src/app/layout.tsx` (replaced `Playfair_Display` on `--font-serif` with geometric corporate `Manrope` `500–800` paired with `Plus_Jakarta_Sans` on `--font-sans`)
+  - Modified `src/components/sections/career/career-hero.tsx`, `src/components/sections/services/{services-hero,service-detail-hero,category-detail-hero,service-categories-directory}.tsx`, `src/components/sections/gallery/gallery-hero.tsx`, `src/components/sections/contact/contact-section.tsx`, `src/components/sections/branches/{branch-detail-hero,branch-info-services-section}.tsx`, `src/components/sections/about/{our-story/our-story-journey,what-sets-us-apart/what-sets-us-apart-section}.tsx`, `src/components/sections/editorial-showcase/editorial-showcase-section.tsx`, `src/components/sections/newsletter/business-briefing-section.tsx`, and `src/components/sections/blog/{blog-editorial-hero,blog-archive-client}.tsx` (removed `italic` styling from section/hero headings in favor of upright emerald/gold executive emphasis)
+- **Verification**:
+  - Playwright verified `Manrope` `font-style: normal` on `<h1>` across `/ae/career`, `/ae/career/[slug]`, and `/ae/services` with zero horizontal overflow and visual inspection of all 3 screenshots.
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #252 — Signature UAE Flag Letter Gradient & Classic Curved Underline Across Headings
+- **Date & Time**: 2026-12-07 22:00 (IST)
+- **Files Modified**:
+  - Created `frontend-takhlees/src/components/ui/heading-accent.tsx` (`UAE_FLAG_LETTER_CLASS`, `CurvedUnderline`, `UaeFlagText`, `renderHeadingWithUaeFlag`, `AccentHeadingWord`)
+  - Updated `src/components/sections/career/{career-hero,career-opportunities}.tsx`, `src/components/sections/services/{service-detail-hero,category-detail-hero,service-categories-directory}.tsx`, `src/components/sections/gallery/gallery-hero.tsx`, `src/components/sections/branches/{branch-detail-hero,branch-info-services-section}.tsx`, `src/components/sections/contact/{contact-hero,contact-section}.tsx`, `src/components/sections/testimonials/testimonials-section.tsx`, and `src/components/sections/newsletter/business-briefing-section.tsx` to render `UAE` with the 3-color UAE flag gradient + curved underline and highlighted accent words with matching emerald/gold tapered SVG curved underlines.
+- **Verification**:
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly; live SSR routes on `:3000` returned HTTP 200 with curved underline SVG markup.
+
+
+## Entry #253 — Crisp 3-Color UAE Flag Letters & About Page Curved Underlines
+- **Date & Time**: 2026-12-07 22:04 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/ui/heading-accent.tsx`: replaced `bg-clip-text` gradient on `UaeFlagText` with crisp per-letter UAE flag colors (`U` `#A31C1B` / dark `#E4002B`, `A` `text-current`, `E` `#00843D` / dark `#16A05A`) matching the Home Hero, and added `renderHeadingWithLastAccent`
+  - Updated `src/components/sections/about/{hero/about-hero,who-we-are/who-we-are-section,our-story/our-story-journey,what-sets-us-apart/what-sets-us-apart-section,trust-recognition/trust-recognition-section,within-reach/uae-within-reach-section}.tsx` and `src/components/sections/editorial-showcase/editorial-showcase-section.tsx` so all About headings and `UAE` occurrences render with 3-color flag letters and matching emerald/gold curved SVG underlines.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #254 — Site-Wide Curved Underlines Across All Pages & Sections
+- **Date & Time**: 2026-12-07 22:07 (IST)
+- **Files Modified**:
+  - Home & Shared Sections: `services-section.tsx`, `how-it-works-section.tsx`, `impact-section.tsx`, `consultation-partners-section.tsx`, `leadership-insights-section.tsx`, `blog-showcase-section.tsx`, `faq-section.tsx`, `contact-section.tsx`, `business-briefing-section.tsx`
+  - Branches, Gallery, Services & Career Subpages: `branch-hero.tsx`, `featured-branch-experience.tsx`, `branch-directory-section.tsx`, `gallery-exhibition-section.tsx`, `category-services-directory.tsx`, `service-requirements-proposal.tsx`, `job-role-detail.tsx`
+  - All page/section `<h1>` and `<h2>` headings now use `renderHeadingWithLastAccent` / `AccentHeadingWord` for matching emerald/gold curved underlines and 3-color UAE flag letters on `UAE`.
+- **Verification**:
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #255 — Full Career Page CMS Sync (`hero` + `opportunities`)
+- **Date & Time**: 2026-12-07 22:33 (IST)
+- **Files Modified**:
+  - Updated `backend-takhlees/apps/pages/schemas.py` (`career` page): replaced stale single-section defaults with synced `hero` (eyebrow, headline, subtitle, primary/secondary CTAs, 3 value pillars, and `hero_office_skyline` image slot) plus added `opportunities` section (`eyebrow`, `title`, `subtitle`, `empty_title`, `empty_subtitle`, `empty_cta_label`, `empty_cta_href`) and synced PostgreSQL `PageSection` records.
+  - Updated `frontend-takhlees/src/components/sections/career/career-hero.tsx` and `career-opportunities.tsx` to read all CTAs, value pillars, hero photo, and empty-state callout directly from `cmsSection` (removing stale `JOIN US` / `Career Opportunities` workaround overrides).
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #256 — Replace "Request a Proposal" with "Request a Consultation"
+- **Date & Time**: 2026-12-07 22:38 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/sections/services/service-requirements-proposal.tsx` (`Request a Consultation` with gold curved underline, `Submit Request`, `Submitting Request...`, `Consultation Request Received`, `Submit another request`)
+  - Updated `frontend-takhlees/src/components/sections/blog/detail/article-consultation-cta.tsx` (`Request a Consultation`)
+  - Updated `frontend-takhlees/src/app/api/contact/route.ts` (consultation request & file-limit copy)
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #257 — Hide Developer URL Paths from Career CMS Admin Form
+- **Date & Time**: 2026-12-08 09:18 (IST)
+- **Files Modified**:
+  - Updated `backend-takhlees/apps/pages/schemas.py` (`career` page): removed `primary_cta_href`, `secondary_cta_href`, and `empty_cta_href` from Admin CMS so non-technical admins only edit clean button labels (`Primary Button Label`, `Secondary Button Label`, `Empty State Button Label`), and synced PostgreSQL `PageSection` records.
+  - Updated `frontend-takhlees/src/components/sections/career/{career-hero,career-opportunities}.tsx` to keep safe internal routes (`#current-opportunities`, `/ae/gallery`, `/ae/contact?subject=Future%20Career%20Opportunities`) locked in code.
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`43/43` pages) passed cleanly.
+
+
+## Entry #258 — Careers & Recruitment Admin Workspace (`/admin/career`)
+- **Date & Time**: 2026-12-08 09:53 (IST)
+- **Files Created / Modified**:
+  - Updated `frontend-takhlees/src/types/career.types.ts`: added `AdminJobOpening`, `AdminJobOpeningPayload`, `AdminJobApplication`, `ApplicationStatus`, and non-developer preset options (`DEPARTMENT_PRESETS`, `LOCATION_PRESETS`, `EXPERIENCE_PRESETS`, `SKILL_SUGGESTIONS`, `BENEFIT_PRESETS`, `CAREER_ICON_OPTIONS`).
+  - Created `frontend-takhlees/src/services/career.service.ts` and `frontend-takhlees/src/hooks/useCareers.ts` (TanStack React Query + `/api/revalidate/careers` ISR cache busting).
+  - Created `frontend-takhlees/src/components/admin/career/{careers-manager,job-opening-form-drawer,application-detail-drawer}.tsx` and `frontend-takhlees/src/app/admin/career/page.tsx`.
+  - Enabled `'career'` in `LIVE_ADMIN_MODULES` inside `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`.
+- **Verification**:
+  - Verified `/ae/career` and `/admin/career` route compilation on Next.js dev server (`http://localhost:3000`); standalone `tsc`/`next build` timed out in the local Node process during this run.
+
+
+## Entry #259 — Polish `/admin/career` Drawers, Inline CV Preview & Dynamic Role Sorting
+- **Date & Time**: 2026-12-08 11:25 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/admin/career/application-detail-drawer.tsx`: added smooth `AnimatePresence` + `m.div` slide-over animation, `h-10` status pipeline buttons (`New`, `Reviewed`, `Shortlisted`, `Archived`) with active check icon, proper `Download CV` + `Open in new tab` actions, and inline PDF CV preview (`<iframe>`) below the CV bar.
+  - Updated `frontend-takhlees/src/components/admin/career/job-opening-form-drawer.tsx`: added smooth `AnimatePresence` + `m.div` slide-over animation and upgraded `Job Title`, `Display Order`, `Department`, `Work Location`, and `Experience` inputs to spacious `h-11` (`44px`) fields with `p-5` card padding.
+  - Updated `frontend-takhlees/src/components/admin/career/careers-manager.tsx`: added dynamic unfiltered `All Job Roles` (sorted newest-first so newly created roles appear at the top immediately) and dynamic `All Locations` `LiquidSelect` filters.
+- **Verification**:
+  - Zero `Sparkle` imports in `src/`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` passed cleanly.
+
+
+## Entry #260 — Unified Services & Categories Admin Workspace (`/admin/services`)
+- **Date & Time**: 2026-12-08 11:58 (IST)
+- **Files Created / Modified**:
+  - Updated `backend-takhlees/apps/services/{models.py,serializers.py}` + migration `0002`: added `required_documents`, `eligibility_criteria`, and `process_steps` (`JSONField`) to `ServiceItem` plus auto-slug generation on `ServiceCategory` and `ServiceItem`.
+  - Created `frontend-takhlees/src/app/api/revalidate/services/route.ts` (admin-authenticated ISR revalidation for `services`, `/ae/services`, `/ae/services/[slug]`, `/ae/services/[slug]/[serviceSlug]`, `/sitemap.xml`).
+  - Created `frontend-takhlees/src/types/service.types.ts`, `src/services/service.service.ts`, and `src/hooks/useServices.ts`.
+  - Created `frontend-takhlees/src/app/admin/services/page.tsx` and `src/components/admin/services/{services-manager,service-item-form-drawer,service-category-form-drawer}.tsx` (dual-tab workspace with non-developer presets for Issuing Authorities, UAE Required Documents with Mandatory/Optional toggles, Deliverables, Eligibility Criteria, Process Steps, Visual Icon Picker, and UAE Landmark Motif pills).
+  - Updated `src/config/admin-nav.ts` and `src/components/admin/admin-capsule-sidebar.tsx` to enable `'services'` and remove redundant placeholder links.
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check` (`0` errors), `npm run lint` (`0` warnings/errors), and `npm run build` passed cleanly.
+
+
+## Entry #261 — Service Hero Image Upload in `/admin/services`
+- **Date & Time**: 2026-12-08 12:07 (IST)
+- **Files Modified**:
+  - Updated `backend-takhlees/apps/services/{models.py,serializers.py,views.py}` + migration `0003`: added `image = models.ImageField(upload_to='services/images/', blank=True, null=True)` on `ServiceItem` and enabled `MultiPartParser, FormParser, JSONParser` on admin service item endpoints.
+  - Updated `frontend-takhlees/src/types/service.types.ts`, `src/services/service.service.ts`, and `src/components/admin/services/service-item-form-drawer.tsx` with multipart `FormData` upload, live preview, replace, and remove actions.
+- **Verification**:
+  - `python manage.py check` (`0` issues), `npm run type-check` (`0` errors), `npm run lint` (`0` warnings/errors), and `npm run build` passed cleanly.
+
+
+## Entry #262 — Remove Redundant Pill Tags Above Service Detail Scope Checklist
+- **Date & Time**: 2026-12-08 12:41 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx`: removed the redundant expandable pill tag row above the **Key Scope & Included Procedures** 2-column checklist.
+- **Verification**:
+  - `npm run type-check` (`0` errors) and `npm run lint` (`0` warnings/errors) passed cleanly.
+
+
+## Entry #263 — Luxury Liquid-Glass & Gold Architectural Frame on Service Detail Hero Image
+- **Date & Time**: 2026-12-08 12:45 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx`: replaced the frameless radial-mask hero image with a sleek `service-item-liquid-glass` + champagne-gold (`#C9A45C`) framed viewport (`rounded-[28px]` outer bezel, `rounded-[20px]` crisp photo container, specular top highlight, and bottom vignette for the floating authority/scope badge).
+- **Verification**:
+  - `npm run type-check` (`0` errors) and `npm run lint` (`0` warnings/errors) passed cleanly.
+
+
+## Entry #264 — Bespoke Asymmetric Architectural Frame on Service Detail Hero
+- **Date & Time**: 2026-12-08 12:48 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/sections/services/service-detail-hero.tsx`: replaced the generic rounded box and overlapping pill badge with a bespoke Takhlees asymmetric UAE architectural frame (`rounded-tl-[52px] rounded-tr-[16px] rounded-br-[52px] rounded-bl-[16px]`) + outer champagne-gold hairline rim (`#C9A45C`), keeping the photo 100% unobstructed while the 3-column strip below displays Issuing Authority & Scope count cleanly.
+- **Verification**:
+  - `npm run type-check` (`0` errors) and `npm run lint` (`0` warnings/errors) passed cleanly.
+
+
+## Entry #265 — Enforce Responsive Character Limits & Live Counters on Services & Categories Drawers
+- **Date & Time**: 2026-12-08 12:52 (IST)
+- **Files Modified**:
+  - Updated `frontend-takhlees/src/components/admin/services/service-item-form-drawer.tsx`: added Zod + HTML `maxLength` + live `count / max` counters (`title`: `80`, `authority`: `60`, `summary`: `280`, bullet items: `120`).
+  - Updated `frontend-takhlees/src/components/admin/services/service-category-form-drawer.tsx`: added Zod + HTML `maxLength` + live `count / max` counters (`name`: `80`, `short_tab_label`: `32`, `description`: `240`, `search_keywords`: `240`).
+- **Verification**:
+  - `npm run type-check` (`0` errors) and `npm run lint` (`0` warnings/errors) passed cleanly.
+
+---
+
+### Entry #266 — Branch Form Available Services Live Catalog Dropdown & Multi-Select
+* **Date & Time:** 2026-12-08 13:02 (IST)
+* **Scope:** `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx`
+* **Problem Description:**
+  - The `Available Services` section in the `/admin/branches` create/edit drawer rendered 4 hardcoded mock items (`DEFAULT_BRANCH_SERVICES`) instead of pulling real service categories from the backend catalog, and lacked a dropdown picker.
+* **Changes Applied:**
+  - Integrated `useAdminServiceCategories({ is_active: true })` from `@/hooks/useServices` to populate `catalogServices` with real UAE service categories (`id: cat.slug`, `title: cat.name`, `href: /ae/services#${cat.slug}`, and mapped `BranchServiceIconKey` via `mapCategoryIcon`), falling back to `DEFAULT_BRANCH_SERVICES` only when the catalog is empty or unavailable.
+  - Preserved any legacy/previously saved `branch.services` entries in `allKnownServices` so editing existing branches never drops stored services.
+  - Replaced the static 4-button grid with a `LiquidSelect` dropdown (`testId="branch-services-select"`) to add services, `Select all` / `Clear` quick actions, and a removable emerald chip grid for selected services.
+* **Verification & Proof:**
+  - `npm run type-check` (`tsc --noEmit`) and `npm run lint` (`next lint`) passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #267 — Multi-Select Stay-Open Support on `LiquidSelect` for Branch Services
+* **Date & Time:** 2026-12-08 13:05 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/ui/liquid-select.tsx`
+  - `frontend-takhlees/src/components/admin/branches/branch-form-drawer.tsx`
+* **Problem Description:**
+  - Selecting a service in the `Available Services` dropdown closed the menu immediately after each click, forcing the admin to reopen the dropdown for every additional service.
+* **Changes Applied:**
+  - Added optional `selectedValues?: readonly string[]` and `closeOnSelect?: boolean` (default `true`) props to `LiquidSelect`, plus `space-y-1` spacing between listbox options so multi-selected items separate cleanly.
+  - Updated `BranchFormModalContent` to pass `selectedValues={selectedServiceIds}`, `closeOnSelect={false}`, and all `catalogServices` options to `LiquidSelect`, toggling selection on click while keeping the dropdown open until clicking outside or pressing `Escape`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #268 — Unified Liquid-Glass Edit/Delete Buttons & Delete Modals Across Career, Services, and Stories
+* **Date & Time:** 2026-12-08 13:10 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/career/careers-manager.tsx`
+  - `frontend-takhlees/src/components/admin/services/services-manager.tsx`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx`
+* **Problem Description:**
+  - Edit buttons, Delete icon buttons, and Delete confirmation modal actions in Career, Services, and Stories used flat/plain button and modal styles instead of the liquid-glass styling established in `/admin/branches`.
+* **Changes Applied:**
+  - Standardized all Edit buttons to `admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#146736] hover:bg-[#146736] hover:text-white dark:text-[#6EE7A8]`.
+  - Standardized all Delete icon buttons to `admin-liquid-btn-danger flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#C2242B] hover:text-white`.
+  - Upgraded all Delete confirmation modals (Job Opening, Application, Service, Category, and Story) to match `/admin/branches`: `z-[100]` portaled backdrop (`bg-[#050B08]/55 backdrop-blur-md`), `max-w-[400px] rounded-[26px]` frosted gold-rimmed card, `admin-liquid-btn-glass` Cancel pill, and `admin-liquid-btn-danger` Delete pill.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #269 — Fix Admin Edit Button Hover Contrast on Liquid-Glass Pill
+* **Date & Time:** 2026-12-08 13:12 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/branches/branches-manager.tsx`
+  - `frontend-takhlees/src/components/admin/career/careers-manager.tsx`
+  - `frontend-takhlees/src/components/admin/services/services-manager.tsx`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx`
+* **Problem Description:**
+  - `.admin-liquid-btn-glass:hover` sets a light frosted gradient via `background:`, which overrode Tailwind's `hover:bg-[#146736]` (`background-color:`), while `hover:text-white` turned the pencil icon white against the light glass background, making it invisible on hover.
+* **Changes Applied:**
+  - Replaced `hover:bg-[#146736] hover:text-white` with `hover:text-[#0F522B] dark:text-[#6EE7A8] dark:hover:text-[#98F5C3]` across all 5 Edit buttons in Branches, Career, Services, and Stories so the pencil icon remains high-contrast in both Light and Dark themes on hover.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #270 — Persistent Admin Workspace Layout & Zero-Jank Tab Navigation
+* **Date & Time:** 2026-12-08 13:20 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+  - `frontend-takhlees/src/components/admin/admin-dashboard-overview.tsx`
+  - `frontend-takhlees/src/components/admin/content/content-pages-grid.tsx`
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/layout.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/loading.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/branches/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/career/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/content/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/content/[pageSlug]/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/services/page.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/success-stories/page.tsx`
+  - `frontend-takhlees/src/providers/query-provider.tsx`
+* **Problem Description:**
+  - Every `/admin/*` workspace page ran `force-dynamic` + `fetchDjangoAdminSession()` and rendered `AdminShell` individually while `src/app/admin/loading.tsx` rendered a full-screen `AdminWorkspaceLoadingSkeleton` (including a duplicate fake sidebar/navbar), causing full-screen skeleton flashes and sidebar jerking on every navigation even when TanStack Query had already cached the data.
+* **Changes Applied:**
+  - Added `AdminSessionContext` (`useAdminSession`, `useOptionalAdminSession`) to `AdminShell` and extracted `AdminDashboardOverview` so workspace pages do not require per-page server auth calls.
+  - Moved all 7 workspace routes into the `src/app/admin/(workspace)/` route group under a single `AdminWorkspaceLayout` that verifies `fetchDjangoAdminSession` once and keeps `AdminShell` persistently mounted (excluding `/admin/login`).
+  - Replaced `src/app/admin/loading.tsx` with an inner-only `src/app/admin/(workspace)/loading.tsx` (`AdminRowsSkeleton`) so the sidebar and navbar never unmount or flash during navigation.
+  - Tuned `QueryClient` defaults in `src/providers/query-provider.tsx` to `staleTime: 60 * 1000` and `refetchOnWindowFocus: false` so cached admin tabs render in `0ms` without redundant background refetches.
+* **Verification & Proof:**
+  - `npx next typegen`, `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`44/44` static pages) all passed with exit code `0`.
+
+---
+
+### Entry #271 — Switch Public `/ae/*` Pages from `force-dynamic` to ISR (`revalidate = 300`)
+* **Date & Time:** 2026-12-08 14:12 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/ae/page.tsx`
+  - `frontend-takhlees/src/app/ae/about/page.tsx`
+  - `frontend-takhlees/src/app/ae/contact/page.tsx`
+  - `frontend-takhlees/src/app/ae/gallery/page.tsx`
+  - `frontend-takhlees/src/app/ae/services/page.tsx`
+  - `frontend-takhlees/src/app/ae/services/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/ae/services/[slug]/[serviceSlug]/page.tsx`
+  - `frontend-takhlees/src/app/ae/branches/page.tsx`
+  - `frontend-takhlees/src/app/ae/branches/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/ae/career/page.tsx`
+  - `frontend-takhlees/src/app/ae/career/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/ae/blog/page.tsx`
+* **Problem Description:**
+  - Every public `/ae/*` route exported `dynamic = 'force-dynamic'`, bypassing both Next.js Full Route Cache and `fetch()` Data Cache (`next: { tags, revalidate }`) on every visitor request even though `/api/revalidate/*` webhooks were already wired.
+* **Changes Applied:**
+  - Replaced `export const dynamic = 'force-dynamic';` with `export const revalidate = 300;` across all 12 `/ae/*` routes so static/SSG routes (`/ae`, `/ae/about`, `/ae/contact`, `/ae/gallery`, `/ae/services`, `/ae/branches/[slug]`) serve cached ISR HTML (`5m` revalidate) and `searchParams` / dynamic slug routes honor `fetch` tag-based Data Cache while staying immediately updatable via `/api/revalidate/*`.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint` (`0` warnings/errors), and `npm run build` (`52/52` static pages, `5m` ISR confirmed on `/ae`, `/ae/about`, `/ae/contact`, `/ae/gallery`, `/ae/services`, `/ae/branches/[slug]`) exited with code `0`.
+
+---
+
+### Entry #272 — Optical Glass Glide Page Transitions & Emerald-Gold Navigation Progress Bar
+* **Date & Time:** 2026-12-08 14:22 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/ui/page-transition.tsx`
+  - `frontend-takhlees/src/app/layout.tsx`
+  - `frontend-takhlees/src/app/ae/layout.tsx`
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+* **Problem Description:**
+  - Route transitions between public `/ae/*` pages and `/admin/*` workspace tabs swapped abruptly without tactile click feedback or cohesive motion choreography.
+* **Changes Applied:**
+  - Created `NavigationProgressBar` in `src/components/ui/page-transition.tsx` (wrapped in `<Suspense>`) mounted globally in `src/app/layout.tsx`: triggers on internal same-origin `<a>` clicks and sweeps a luminous `#146736 -> #C9A45C -> #2EB04B` hairline across the top edge until the destination route settles.
+  - Created `PageTransition` in `src/components/ui/page-transition.tsx` using `motion/react` keyed by `usePathname()`, applying a `280ms` (`public`) / `220ms` (`admin`) cubic-bezier `[0.22, 1, 0.36, 1]` upward glide with subtle optical de-blur (`blur(4px)` → `0`), clearing `transform` and `filter` on `transitionEnd` so `sticky`/`fixed` descendants remain unaffected, and honoring `prefers-reduced-motion: reduce`.
+  - Wired `<PageTransition variant="public">` into `src/app/ae/layout.tsx` and `<PageTransition variant="admin">` into `src/components/admin/admin-shell.tsx`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #273 — Luxury 3D Editorial Spine Page-Turn Transition
+* **Date & Time:** 2026-12-08 14:26 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - User preferred a tactile book page-turn transition over the vertical optical glide.
+* **Changes Applied:**
+  - Updated `PageTransition` to a 3D editorial book-spine hinge (`perspective: 1800px`, `transformOrigin: 0% 50%`, `rotateY: 10deg -> 0` public / `7deg -> 0` admin, `x: 20px -> 0` / `12px -> 0`, `scale: 0.985 -> 1` in `320ms` / `240ms`), paired with an emerald-gold page-turn sheen sweep (`65vw -> -10vw`) and `transitionEnd: { transform: 'none' }` so `sticky`/`fixed` descendants remain intact.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #274 — Simplify `PageTransition` to Clean Smooth Fade-In
+* **Date & Time:** 2026-12-08 14:28 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - User preferred a clean, unobtrusive smooth open without 3D rotation or sweeping overlay effects.
+* **Changes Applied:**
+  - Simplified `PageTransition` to a clean opacity fade (`0 → 1` in `200ms` public / `160ms` admin) with no `rotateY`, `blur`, `scale`, or sheen overlay, keeping the top `NavigationProgressBar` hairline.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #275 — Calm, Peaceful Fade-In Timing on `PageTransition`
+* **Date & Time:** 2026-12-08 14:30 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - `160ms` / `200ms` fade-in felt too abrupt.
+* **Changes Applied:**
+  - Tuned `PageTransition` to a gentle, peaceful fade-in (`420ms` on `/ae/*`, `340ms` on `/admin/*`) with `[0.25, 0.1, 0.25, 1]` easing.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #276 — Peaceful Soft Veil Crossfade Page Transition
+* **Date & Time:** 2026-12-08 14:34 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - Starting the incoming route at `opacity: 0` felt abrupt when leaving the previous page.
+* **Changes Applied:**
+  - Coordinated `NavigationProgressBar` and `PageTransition` via `takhlees:nav-start` / `takhlees:nav-end` events so a soft frosted theme-matched veil (`#F7F5F0/90` light / `#080909/90` dark with subtle `backdrop-blur`) gently bridges the route swap via `AnimatePresence` (`340ms` public / `260ms` admin) while the new page settles peacefully from `opacity: 0.92 → 1` (`420ms` / `320ms`) without ever flashing blank.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #277 — Magic-Powder Optical Blur-Dissolve Page Transition
+* **Date & Time:** 2026-12-08 14:38 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - User requested a seamless "magic powder" blur-dissolve transition where clicking a link softens into blur and the next page materializes out of the blur without feeling like an abrupt page jump.
+* **Changes Applied:**
+  - Added an `AnimatePresence` optical blur mist (`backdrop-blur-[14px]` public / `backdrop-blur-[10px]` admin with translucent canvas tint) that blooms in on navigation start and dissolves smoothly on arrival.
+  - Paired it with incoming content materializing from `blur(10px)` / `opacity: 0.72` / `scale: 0.994` to sharp `blur(0px)` / `opacity: 1` / `scale: 1` over `460ms` (`public`) and `340ms` (`admin`), clearing `filter` and `transform` on `transitionEnd`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #278 — Scope Magic-Powder Page Transition Exclusively to Admin Portal
+* **Date & Time:** 2026-12-08 14:42 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/ae/layout.tsx`
+  - `frontend-takhlees/src/app/layout.tsx`
+  - `frontend-takhlees/src/app/admin/layout.tsx`
+* **Problem Description:**
+  - User requested the magic-powder blur-dissolve transition only in `/admin/*`, keeping public `/ae/*` navigation completely untouched.
+* **Changes Applied:**
+  - Removed `PageTransition` from `src/app/ae/layout.tsx` and moved `NavigationProgressBar` out of root `src/app/layout.tsx` into `src/app/admin/layout.tsx`, so the effect runs exclusively inside the Admin Portal (`AdminShell`).
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #279 — Skip Blur on Initial Admin Load, Activate Only on Navigation
+* **Date & Time:** 2026-12-08 14:46 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - On initial admin page load / refresh, the blur transition ran on top of the data-loading skeleton.
+* **Changes Applied:**
+  - Added `initialPathnameRef` + `hasNavigated` state in `PageTransition` so the initial mount uses `initial={false}` (zero blur, crisp skeleton while data loads), and only client-side navigations trigger the magic-powder blur-dissolve.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #280 — Remove Full-Screen Blur Mist & Keep Crisp Inner Workspace Transition
+* **Date & Time:** 2026-12-08 14:50 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - The `fixed inset-0 z-[25]` blur mist blurred the sidebar/navbar and obscured first-visit data-loading skeletons during navigation.
+* **Changes Applied:**
+  - Removed the `fixed inset-0` blur mist and `blur()` filter from `PageTransition`, keeping only a clean, peaceful inner opacity fade (`0.45 → 1` over `280ms` on `/admin/*`, `initial={false}` on first mount) alongside the top `NavigationProgressBar`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #281 — Remove Top Progress Line from Admin Navigation
+* **Date & Time:** 2026-12-08 14:52 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/admin/layout.tsx`
+  - `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - User requested removing the top emerald-gold progress line during admin route transitions.
+* **Changes Applied:**
+  - Removed `<NavigationProgressBar />` from `src/app/admin/layout.tsx` and stripped the unused progress-bar code from `src/components/ui/page-transition.tsx`, keeping only the clean inner `PageTransition` fade.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #282 — Scoped Inner-Content Blur-Dissolve on Admin Navigation
+* **Date & Time:** 2026-12-08 14:55 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - Removing `blur()` completely left only a plain opacity fade without the soft blur-dissolve feel during admin tab navigation.
+* **Changes Applied:**
+  - Added scoped `filter: blur(6px) → blur(0px)` (`opacity: 0.65 → 1`, `320ms` on `/admin/*`, `transitionEnd: { filter: 'none' }`) strictly on the inner `<main>` `PageTransition` wrapper after `hasNavigated`, without any `fixed inset-0` overlay so the sidebar and navbar stay sharp and initial hard reloads remain unblurred.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #283 — Blur-Dissolve Only on Cached Revisits, Crisp Skeleton on First Visit
+* **Date & Time:** 2026-12-08 14:58 (IST)
+* **Scope:** `frontend-takhlees/src/components/ui/page-transition.tsx`
+* **Problem Description:**
+  - Navigating to an unvisited admin section for the first time triggered the blur animation over its initial data-loading skeleton.
+* **Changes Applied:**
+  - Replaced `hasNavigated` with a session `visitedPathsRef` `Set<string>` in `PageTransition`: the first visit to any route (`!visitedPathsRef.current.has(pathname)`) uses `initial={false}` so its skeleton renders razor-sharp, while any revisit to a previously loaded/cached route smoothly dissolves in from `blur(6px)` / `opacity: 0.65` → sharp `opacity: 1`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #284 — Luxury Shimmer Wave Skeletons Across All Admin Modules
+* **Date & Time:** 2026-12-08 15:02 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/globals.css`
+  - `frontend-takhlees/src/components/admin/ui/admin-skeletons.tsx`
+* **Problem Description:**
+  - Admin data-loading skeletons used Tailwind's flat `animate-pulse` opacity blink instead of a smooth luxury shimmer wave.
+* **Changes Applied:**
+  - Added `.admin-shimmer` and `@keyframes admin-shimmer-sweep` (`1.55s` smooth sweep with warm ivory-gold specular highlight in Light mode and emerald-pearl highlight in Dark mode, honoring `prefers-reduced-motion: reduce`) in `src/app/globals.css`.
+  - Updated `Bone` in `src/components/admin/ui/admin-skeletons.tsx` to use `.admin-shimmer` (upgrading Branches, Services, Career, Stories, Content Cards, and Content Editor skeletons simultaneously) and rounded the row action bones to `rounded-full` to match the circular Edit/Delete pills.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #285 — Remove Shimmer Sweep & Refine Proportion-Matched Admin Skeletons
+* **Date & Time:** 2026-12-08 15:05 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/globals.css`
+  - `frontend-takhlees/src/components/admin/ui/admin-skeletons.tsx`
+* **Problem Description:**
+  - User preferred clean `animate-pulse` skeletons without the sweeping shimmer effect, with tighter structural alignment to the real admin tables/lists.
+* **Changes Applied:**
+  - Removed `.admin-shimmer` and `@keyframes admin-shimmer-sweep` from `src/app/globals.css` and restored clean `animate-pulse` on `Bone`.
+  - Upgraded `AdminRowsSkeleton` with a desktop table-header placeholder row (preventing vertical shift), sequence badge + `h-11 w-11` thumbnail bones, varied natural title/subtitle widths (`ROW_TITLE_WIDTHS` / `ROW_SUB_WIDTHS`), status pill bones, and circular `h-8 w-8 rounded-full` action button bones.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #286 — Branches Load More / Show Less & Read-Only Eye Detail Modals Across All Admin Sections
+* **Date & Time:** 2026-12-08 15:18 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/ui/admin-detail-modal.tsx`
+  - `frontend-takhlees/src/services/branch.service.ts`
+  - `frontend-takhlees/src/hooks/useBranches.ts`
+  - `frontend-takhlees/src/components/admin/branches/branch-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/branches/branches-manager.tsx`
+  - `frontend-takhlees/src/components/admin/services/service-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/services/services-manager.tsx`
+  - `frontend-takhlees/src/components/admin/career/job-opening-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/career/careers-manager.tsx`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonial-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/testimonials/testimonials-manager.tsx`
+* **Problem Description:**
+  - Branches used `Previous`/`Next` pagination and decoded 20 full-res thumbnails synchronously on scroll, and none of Branches, Services, Categories, Job Openings, or Stories had a read-only full-detail (`Eye`) preview modal without opening Edit.
+* **Changes Applied:**
+  - Added `branchService.listAll` + `useAdminAllBranches` and replaced `Previous`/`Next` in `BranchesManager` with `Load More` / `Show Less` (`INITIAL_VISIBLE_COUNT = 10`, `PAGE_STEP = 10`), plus `loading="lazy"` and `decoding="async"` on branch row thumbnails.
+  - Created shared `AdminDetailModal` + `DetailField` (`src/components/admin/ui/admin-detail-modal.tsx`) in liquid-glass style with Escape/backdrop close, optional `View Live` link, and `Edit` shortcut button.
+  - Built `BranchDetailModal`, `ServiceItemDetailModal`, `ServiceCategoryDetailModal`, `JobOpeningDetailModal`, and `TestimonialDetailModal`, and added circular `Eye` (`admin-liquid-btn-glass`) action buttons across Branches (desktop + mobile), Services, Categories, Job Openings, and Stories.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #287 — Center `Actions` Table Header Above Action Buttons in Branches
+* **Date & Time:** 2026-12-08 15:20 (IST)
+* **Scope:** `frontend-takhlees/src/components/admin/branches/branches-manager.tsx`
+* **Problem Description:**
+  - The `Actions` column header was right-aligned (`text-right`), sitting at the far right edge instead of centered over the row action buttons.
+* **Changes Applied:**
+  - Updated both `<th>Actions</th>` and the actions `<td>` wrapper in `branches-manager.tsx` to `text-center` with `justify-center`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #288 — Eliminate Nested `backdrop-filter` Compositor Stall on Fast Admin Table Scroll
+* **Date & Time:** 2026-12-08 15:24 (IST)
+* **Scope:** `frontend-takhlees/src/app/globals.css`
+* **Problem Description:**
+  - Scrolling quickly down the Branches table caused action buttons/pills (`admin-liquid-btn-glass`) on newly visible rows (`Al Falah`, `Baniyas`, `Khalis`) to disappear/paint late due to 50+ nested `backdrop-filter: blur(12px)` layers inside `.admin-glass-surface`.
+* **Changes Applied:**
+  - Removed nested `backdrop-filter` / `-webkit-backdrop-filter` from `.admin-liquid-btn-glass` while keeping the identical frosted ivory/gold gradient, gold border, and specular inset shadows, and narrowed `transition` from `all` to explicit visual properties.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #289 — Low-End Device & GPU Compositor Optimization Across Admin and Public Web
+* **Date & Time:** 2026-12-08 15:28 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/globals.css`
+  - `frontend-takhlees/src/components/admin/admin-shell.tsx`
+  - `frontend-takhlees/src/components/sections/branches/directory/branch-card-gallery.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-showcase-section.tsx`
+* **Problem Description:**
+  - Heavy `blur-3xl` ambient orbs, `.admin-glass-surface` `blur(22px) saturate(1.55)` on large scrolling admin tables, and 60+ nested `backdrop-blur-xl` / `backdrop-saturate-150` layers on repeating branch/blog cards caused GPU compositor bottlenecks and dropped frames on low-end devices.
+* **Changes Applied:**
+  - Replaced `backdrop-filter: blur(22px) saturate(1.55)` on `.admin-glass-surface` with crisp `rgba(..., 0.92)` frosted surfaces and added a `@media (max-width: 768px), (prefers-reduced-motion: reduce)` rule disabling `backdrop-filter` on repeating `.testimonial-liquid-glass`, `.partners-liquid-glass`, `.service-liquid-glass`, `.category-liquid-glass`, and `.service-item-liquid-glass` cards on mobile/low-power devices.
+  - Replaced all 3 `blur-3xl` ambient orbs in `AdminShell` with zero-blur CSS `radial-gradient(...)` layers for Light and Dark modes.
+  - Removed nested `backdrop-blur-*` and `backdrop-saturate-150` from repeating cards and inner badges in `branch-card-gallery.tsx` and `blog-showcase-section.tsx`, keeping `backdrop-blur` strictly on single floating navbars, modals, and lightboxes.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #290 — Add `*.nosync` Ignore Rules to `frontend-takhlees/.gitignore`
+* **Date & Time:** 2026-12-08 15:32 (IST)
+* **Scope:** `frontend-takhlees/.gitignore`
+* **Problem Description:**
+  - `frontend-takhlees` has its own `.git` repository, so `node_modules.nosync/` (created to prevent iCloud dataless eviction) showed 10,000+ untracked files in Source Control because `*.nosync` was only listed in the root `.gitignore`.
+* **Changes Applied:**
+  - Added `*.nosync/` and `*.nosync` under `# Dependencies` in `frontend-takhlees/.gitignore`.
+* **Verification & Proof:**
+  - `git status --short | wc -l` in `frontend-takhlees` dropped from `10,000+` to `116`.

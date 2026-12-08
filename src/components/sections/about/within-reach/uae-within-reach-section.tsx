@@ -18,6 +18,7 @@
 import { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import {
   m,
   useMotionValue,
@@ -321,10 +322,13 @@ export function UaeWithinReachSection({
               id="uae-within-reach-heading"
               className="font-serif text-[31px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#242321] dark:text-[#F4F0E8] sm:text-[38px] lg:text-[36px] xl:text-[44px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'Your UAE Business Journey Starts Here.'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'Your UAE Business Journey Starts Here.'
+                ),
+                'gold'
               )}
             </h2>
 

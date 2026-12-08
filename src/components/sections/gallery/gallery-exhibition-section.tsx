@@ -7,6 +7,7 @@ import { GalleryCategoryNavigation } from '@/components/sections/gallery/gallery
 import { GalleryLightbox } from '@/components/sections/gallery/gallery-lightbox';
 import { GalleryPagination } from '@/components/sections/gallery/gallery-pagination';
 import { GallerySectionHeading } from '@/components/sections/gallery/gallery-section-heading';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useWarmImages } from '@/hooks/use-warm-images';
 import {
@@ -253,7 +254,10 @@ export function GalleryExhibitionSection({
               id="gallery-exhibition-heading"
               className="font-serif text-[26px] font-bold leading-[1.08] tracking-[-0.02em] text-[#063D29] dark:text-[#F4F0E8] sm:text-[32px] lg:text-[36px]"
             >
-              {cmsText(cmsSection, 'title', 'Our Journey in Pictures')}
+              {renderHeadingWithLastAccent(
+                cmsText(cmsSection, 'title', 'Our Journey in Pictures'),
+                'gold'
+              )}
             </h2>
 
             <p className="mx-auto mt-1.5 max-w-lg text-[12.5px] font-normal leading-relaxed text-[#454846] dark:text-[#C1C8C1] sm:text-[13.5px]">

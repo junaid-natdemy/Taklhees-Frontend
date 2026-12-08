@@ -4,6 +4,7 @@ import { type MouseEvent } from 'react';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
@@ -196,7 +197,10 @@ export function BranchHero({
             }
             className="font-serif text-[34px] font-semibold leading-[1.06] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[42px] md:text-[44px] lg:text-[50px] xl:text-[54px]"
           >
-            {cmsText(cmsSection, 'title', 'Find Your Nearest Takhlees Branch')}
+            {renderHeadingWithLastAccent(
+              cmsText(cmsSection, 'title', 'Find Your Nearest Takhlees Branch'),
+              'gold'
+            )}
           </m.h1>
 
           {/* Supporting Description */}

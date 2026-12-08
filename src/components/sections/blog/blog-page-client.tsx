@@ -103,11 +103,13 @@ function JournalSectionWave({ position }: { position: 'top' | 'bottom' }) {
 
 export function BlogPageClient({
   articles,
+  initialPage = 1,
   heroSection,
   featuredSection,
   archiveSection,
 }: {
   articles: readonly BlogArticle[];
+  initialPage?: number;
   heroSection?: PublicPageSectionPayload;
   featuredSection?: PublicPageSectionPayload;
   archiveSection?: PublicPageSectionPayload;
@@ -135,7 +137,11 @@ export function BlogPageClient({
         <JournalSectionWave position="top" />
 
         <div className="mx-auto max-w-[1160px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
-          <BlogArchiveClient articles={articles} cmsSection={archiveSection} />
+          <BlogArchiveClient
+            articles={articles}
+            initialPage={initialPage}
+            cmsSection={archiveSection}
+          />
         </div>
 
         <JournalSectionWave position="bottom" />

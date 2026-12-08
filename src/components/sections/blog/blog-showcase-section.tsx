@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { useWarmImages } from '@/hooks/use-warm-images';
@@ -102,7 +103,7 @@ function SupportingArticleCard({
         delay: prefersReducedMotion ? 0 : 0.05 * (index + 1),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative isolate flex h-full flex-col justify-between overflow-hidden ${shape.card} bg-[linear-gradient(148deg,rgba(255,254,250,0.86)_0%,rgba(249,245,233,0.74)_56%,rgba(232,243,236,0.68)_100%)] p-2.5 shadow-[0_14px_32px_-12px_rgba(12,38,24,0.12)] backdrop-blur-md backdrop-saturate-150 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_20px_38px_-14px_rgba(12,38,24,0.16)] dark:bg-[linear-gradient(148deg,rgba(16,32,24,0.84)_0%,rgba(11,22,17,0.76)_60%,rgba(7,26,18,0.84)_100%)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.52)]`}
+      className={`group relative isolate flex h-full flex-col justify-between overflow-hidden ${shape.card} bg-[linear-gradient(148deg,rgba(255,254,250,0.92)_0%,rgba(249,245,233,0.88)_56%,rgba(232,243,236,0.84)_100%)] p-2.5 shadow-[0_14px_32px_-12px_rgba(12,38,24,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_20px_38px_-14px_rgba(12,38,24,0.16)] dark:bg-[linear-gradient(148deg,rgba(16,32,24,0.92)_0%,rgba(11,22,17,0.88)_60%,rgba(7,26,18,0.92)_100%)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.52)]`}
     >
       {/* Bevel, Contact-style Specular + Caustic Reflections, Subtle Golden Sheen & Emerald-Gold Edge */}
       <div
@@ -155,7 +156,7 @@ function SupportingArticleCard({
               decoding="async"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.035]"
             />
-            <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#085A30]/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-sm backdrop-blur-md">
+            <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#085A30]/95 px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-sm">
               <CategoryIcon icon={article.categoryIcon} />
               <span>{article.category}</span>
             </span>
@@ -503,7 +504,10 @@ export function BlogShowcaseSection({
               id="blog-showcase-heading"
               className="font-serif text-[26px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[30px] lg:text-[34px]"
             >
-              {cmsText(cmsSection, 'title', 'Insights That Move Business Forward')}
+              {renderHeadingWithLastAccent(
+                cmsText(cmsSection, 'title', 'Insights That Move Business Forward'),
+                'gold'
+              )}
             </h2>
 
             <p className="mx-auto mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[13px]">
@@ -569,7 +573,7 @@ export function BlogShowcaseSection({
                   {/* ── 1. FEATURED EDITORIAL ARTICLE ── */}
                   {pagination.featured && (
                     <article
-                      className={`group relative isolate overflow-hidden ${FEATURED_ORGANIC_RADIUS} bg-[linear-gradient(148deg,rgba(255,254,250,0.86)_0%,rgba(249,245,233,0.74)_54%,rgba(230,242,235,0.68)_100%)] p-2.5 shadow-[0_18px_40px_-14px_rgba(12,38,24,0.14)] backdrop-blur-md backdrop-saturate-150 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_46px_-14px_rgba(12,38,24,0.18)] dark:bg-[linear-gradient(148deg,rgba(16,32,24,0.86)_0%,rgba(11,22,17,0.78)_60%,rgba(7,26,18,0.86)_100%)] dark:shadow-[0_20px_44px_-14px_rgba(0,0,0,0.58)] sm:p-3`}
+                      className={`group relative isolate overflow-hidden ${FEATURED_ORGANIC_RADIUS} bg-[linear-gradient(148deg,rgba(255,254,250,0.92)_0%,rgba(249,245,233,0.88)_54%,rgba(230,242,235,0.84)_100%)] p-2.5 shadow-[0_18px_40px_-14px_rgba(12,38,24,0.14)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_46px_-14px_rgba(12,38,24,0.18)] dark:bg-[linear-gradient(148deg,rgba(16,32,24,0.92)_0%,rgba(11,22,17,0.88)_60%,rgba(7,26,18,0.92)_100%)] dark:shadow-[0_20px_44px_-14px_rgba(0,0,0,0.58)] sm:p-3`}
                     >
                       {/* Shared LiquidButton Bevel + Contact-style Multi-Layer Glass Reflections + Emerald-Gold Rim */}
                       <div
@@ -627,7 +631,7 @@ export function BlogShowcaseSection({
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
                           />
-                          <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#085A30]/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-md">
+                          <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#085A30]/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
                             <CategoryIcon
                               icon={pagination.featured.categoryIcon}
                             />

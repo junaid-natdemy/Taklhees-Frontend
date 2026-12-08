@@ -17,6 +17,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { cn } from '@/lib/utils';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { STORY_MILESTONES, type StoryMilestone } from './our-story-data';
 import {
   OurStoryArchFrame,
@@ -362,7 +363,10 @@ export function OurStoryJourney({
                 id="our-story-heading"
                 className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] lg:text-[38px]"
               >
-                {cmsText(cmsSection, 'title', 'A Journey Built on Trust.')}
+                {renderHeadingWithLastAccent(
+                  cmsText(cmsSection, 'title', 'A Journey Built on Trust.'),
+                  'gold'
+                )}
               </h2>
 
               <p className="mx-auto mt-2 max-w-[530px] text-[13.5px] leading-[1.58] text-[#4A4E4B] dark:text-[#C1C8C1] lg:text-[14.5px]">
@@ -668,7 +672,7 @@ export function OurStoryJourney({
               'A Journey Built on Trust.' ? (
                 <>
                   A Journey Built on{' '}
-                  <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
+                  <span className="relative inline-block font-semibold text-[#063D29] dark:text-[#2EB04B]">
                     Trust.
                     <svg
                       aria-hidden="true"

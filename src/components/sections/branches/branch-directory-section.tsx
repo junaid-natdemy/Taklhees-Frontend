@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { LayoutGrid } from 'lucide-react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import {
   formatBranchSequence,
@@ -23,13 +24,20 @@ import { cmsText } from '@/lib/cms/section-helpers';
 
 const PAGE_SIZE = 5;
 
+function buildBranchPageHref(oneBasedPage: number): string {
+  if (oneBasedPage <= 1) return '/ae/branches#branch-directory';
+  return `/ae/branches?page=${oneBasedPage}#branch-directory`;
+}
+
 interface BranchDirectorySectionProps {
   branches: readonly BranchItem[];
+  initialPageIndex?: number;
   cmsSection?: PublicPageSectionPayload;
 }
 
 export function BranchDirectorySection({
   branches,
+  initialPageIndex = 0,
   cmsSection,
 }: BranchDirectorySectionProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -41,7 +49,11 @@ export function BranchDirectorySection({
   const [viewMode, setViewMode] = useState<'navigator' | 'expanded'>(
     'navigator'
   );
-  const [pageIndex, setPageIndex] = useState(0);
+  const [pageIndex, setPageIndex] = useState(initialPageIndex);
+
+  useEffect(() => {
+    setPageIndex(initialPageIndex);
+  }, [initialPageIndex]);
   const [selectedBranchId, setSelectedBranchId] = useState<string | number>(
     () => branches[0]?.id ?? ''
   );
@@ -120,6 +132,15 @@ export function BranchDirectorySection({
     query.trim().length > 0 ||
     selectedFilter !== 'all' ||
     sortBy !== 'default';
+
+  const prevPageHref =
+    !hasActiveFilters && hasPrevPage
+      ? buildBranchPageHref(safePageIndex)
+      : undefined;
+  const nextPageHref =
+    !hasActiveFilters && hasNextPage
+      ? buildBranchPageHref(safePageIndex + 2)
+      : undefined;
 
   const handleQueryChange = (next: string) => {
     setQuery(next);
@@ -332,7 +353,10 @@ export function BranchDirectorySection({
                   id="branch-directory-heading"
                   className="font-serif text-[32px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[38px] lg:text-[42px]"
                 >
-                  {cmsText(cmsSection, 'title', 'Explore All Takhlees Branches')}
+                  {renderHeadingWithLastAccent(
+                    cmsText(cmsSection, 'title', 'Explore All Takhlees Branches'),
+                    'gold'
+                  )}
                 </h2>
 
                 <p className="mt-3.5 max-w-[440px] text-[14.5px] leading-[1.62] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15.5px]">
@@ -397,7 +421,7 @@ export function BranchDirectorySection({
               </div>
 
               {/* RIGHT COLUMN: Sculpted Liquid-Glass Vertical Navigator */}
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 {matchingCount > 0 ? (
                   <BranchNavigator
                     branches={visibleBranches}
@@ -408,6 +432,8 @@ export function BranchDirectorySection({
                     hasNextPage={hasNextPage}
                     nextCount={nextCount}
                     remainingAfterCount={remainingAfterCount}
+                    prevPageHref={prevPageHref}
+                    nextPageHref={nextPageHref}
                     onPrevPage={handlePrevPage}
                     onNextPage={handleNextPage}
                     comingSoonSlots={Math.max(

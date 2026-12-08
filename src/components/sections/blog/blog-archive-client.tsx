@@ -19,6 +19,11 @@ import { cmsText } from '@/lib/cms/section-helpers';
 
 const EDITORIAL_PAGE_SIZE = 5;
 
+function buildBlogPageHref(pageNumber: number): string {
+  if (pageNumber <= 1) return '/ae/blog#blog-archive';
+  return `/ae/blog?page=${pageNumber}#blog-archive`;
+}
+
 function selectEditorialSlots(articles: readonly BlogArticle[]): {
   featured: BlogArticle | null;
   left: BlogArticle[];
@@ -377,7 +382,7 @@ function BusinessJournalMasthead({
               {title === 'Business Journal' ? (
                 <>
                   Business{' '}
-                  <em className="italic text-[#C9A45C] dark:text-[#E5C158]">
+                  <em className="not-italic text-[#C9A45C] dark:text-[#E5C158]">
                     Journal
                   </em>
                 </>
@@ -416,12 +421,14 @@ function BusinessJournalMasthead({
 
 export function BlogArchiveClient({
   articles,
+  initialPage = 1,
   externalQuery,
   externalCategory,
   filterVersion = 0,
   cmsSection,
 }: {
   articles: readonly BlogArticle[];
+  initialPage?: number;
   externalQuery?: string;
   externalCategory?: string;
   filterVersion?: number;
@@ -429,13 +436,19 @@ export function BlogArchiveClient({
 }) {
   const [query, setQuery] = React.useState('');
   const [selectedCategory, setSelectedCategory] = React.useState('All');
-  const [page, setPage] = React.useState(1);
+  const [page, setPage] = React.useState(initialPage);
+
+  React.useEffect(() => {
+    setPage(initialPage);
+  }, [initialPage]);
 
   React.useEffect(() => {
     if (filterVersion === 0) return;
     if (externalQuery !== undefined) setQuery(externalQuery);
     if (externalCategory !== undefined) setSelectedCategory(externalCategory);
   }, [filterVersion, externalQuery, externalCategory]);
+
+  const isFiltered = query.trim().length > 0 || selectedCategory !== 'All';
 
   const categories = React.useMemo(() => {
     const unique = Array.from(new Set(articles.map((a) => a.category)));
@@ -467,8 +480,12 @@ export function BlogArchiveClient({
   );
 
   React.useEffect(() => {
-    setPage(1);
-  }, [query, selectedCategory]);
+    if (isFiltered) {
+      setPage(1);
+    } else {
+      setPage(initialPage);
+    }
+  }, [query, selectedCategory, isFiltered, initialPage]);
 
   const { featured, left, right } = React.useMemo(
     () => selectEditorialSlots(pagedArticles),
@@ -653,30 +670,58 @@ export function BlogArchiveClient({
           aria-label="Blog archive pagination"
           className="flex flex-wrap items-center justify-center gap-2 border-t border-[#C9A45C]/25 pt-3.5 dark:border-[#C9A45C]/15"
         >
-          <button
-            type="button"
-            disabled={currentPage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#FAF7F0] px-3.5 text-[11px] font-semibold text-[#171B18] transition-colors hover:border-[#063D30] hover:text-[#063D30] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#C9A45C]/25 dark:bg-[#101C16] dark:text-[#E9DFCF]"
-          >
-            <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            <span>Previous</span>
-          </button>
+          {!isFiltered && currentPage > 1 ? (
+            <Link
+              href={buildBlogPageHref(currentPage - 1)}
+              scroll={false}
+              rel="prev"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#FAF7F0] px-3.5 text-[11px] font-semibold text-[#171B18] transition-colors hover:border-[#063D30] hover:text-[#063D30] dark:border-[#C9A45C]/25 dark:bg-[#101C16] dark:text-[#E9DFCF]"
+            >
+              <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+              <span>Previous</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled={currentPage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#FAF7F0] px-3.5 text-[11px] font-semibold text-[#171B18] transition-colors hover:border-[#063D30] hover:text-[#063D30] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#C9A45C]/25 dark:bg-[#101C16] dark:text-[#E9DFCF]"
+            >
+              <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+          )}
 
           <div className="flex items-center gap-1">
             {visiblePages.map((pageNum) => {
               const isCurrent = pageNum === currentPage;
+              const pillClasses = `inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold transition-colors ${
+                isCurrent
+                  ? 'bg-[#063D30] text-white shadow-sm dark:bg-[#0E6B47]'
+                  : 'border border-[#C9A45C]/35 bg-[#FAF7F0] text-[#171B18] hover:border-[#063D30] hover:text-[#063D30] dark:border-[#C9A45C]/25 dark:bg-[#101C16] dark:text-[#E9DFCF]'
+              }`;
+
+              if (!isFiltered) {
+                return (
+                  <Link
+                    key={pageNum}
+                    href={buildBlogPageHref(pageNum)}
+                    scroll={false}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={pillClasses}
+                  >
+                    {pageNum}
+                  </Link>
+                );
+              }
+
               return (
                 <button
                   key={pageNum}
                   type="button"
                   aria-current={isCurrent ? 'page' : undefined}
                   onClick={() => setPage(pageNum)}
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold transition-colors ${
-                    isCurrent
-                      ? 'bg-[#063D30] text-white shadow-sm dark:bg-[#0E6B47]'
-                      : 'border border-[#C9A45C]/35 bg-[#FAF7F0] text-[#171B18] hover:border-[#063D30] hover:text-[#063D30] dark:border-[#C9A45C]/25 dark:bg-[#101C16] dark:text-[#E9DFCF]'
-                  }`}
+                  className={pillClasses}
                 >
                   {pageNum}
                 </button>
@@ -684,15 +729,27 @@ export function BlogArchiveClient({
             })}
           </div>
 
-          <button
-            type="button"
-            disabled={currentPage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#063D30] px-3.5 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-[#0B4A38] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#0E6B47] dark:hover:bg-[#128257]"
-          >
-            <span>Next</span>
-            <ArrowRight className="h-3 w-3" aria-hidden="true" />
-          </button>
+          {!isFiltered && currentPage < totalPages ? (
+            <Link
+              href={buildBlogPageHref(currentPage + 1)}
+              scroll={false}
+              rel="next"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#063D30] px-3.5 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-[#0B4A38] dark:bg-[#0E6B47] dark:hover:bg-[#128257]"
+            >
+              <span>Next</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled={currentPage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#063D30] px-3.5 text-[11px] font-semibold text-white shadow-sm transition-colors hover:bg-[#0B4A38] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#0E6B47] dark:hover:bg-[#128257]"
+            >
+              <span>Next</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </button>
+          )}
         </nav>
       )}
     </section>

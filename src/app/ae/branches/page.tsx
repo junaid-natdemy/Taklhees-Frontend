@@ -4,88 +4,92 @@ import {
   BranchHero,
   FeaturedBranchExperience,
 } from '@/components/sections/branches';
+import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { MaintenanceView } from '@/components/shared/maintenance-view';
 import {
   getPublicBranches,
   toFeaturedBranchItems,
 } from '@/lib/api/branches';
 import { getPublicPageContent } from '@/lib/api/pages';
+import { cmsText } from '@/lib/cms/section-helpers';
+import { buildCmsMetadata } from '@/lib/seo/cms-seo';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 const BASE_URL = 'https://takhleesbusiness.com';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'UAE Branches | 17 Corporate & PRO Service Centers | Takhlees Business',
-  },
-  description:
-    'Locate your nearest Takhlees Business branch across the UAE including Abu Dhabi, Al Ain, MBZ 12, Mussafah, Madina Zayed, Khalidiya, and Al Zahiyah for business setup and corporate PRO services.',
-  keywords: [
-    'Takhlees Branches UAE',
-    'Takhlees Abu Dhabi Branches',
-    'PRO Services MBZ 12 Abu Dhabi',
-    'Takhlees Al Ain Branch',
-    'Takhlees Madina Zayed',
-    'Takhlees Mussafah Branch',
-    'Takhlees Khalidiya',
-    'Government Document Clearing Centers UAE',
-    'Typing Center Near Me UAE',
-  ],
-  alternates: {
-    canonical: `${BASE_URL}/ae/branches`,
-    languages: {
-      'en-AE': `${BASE_URL}/ae/branches`,
-      'x-default': `${BASE_URL}/ae/branches`,
-    },
-  },
-  openGraph: {
-    title: 'UAE Branches | 17 Corporate & PRO Service Centers | Takhlees Business',
-    description:
-      'Explore all 17 Takhlees Business locations across the United Arab Emirates for trade licence setup, visa processing, attestation, and corporate PRO support.',
-    url: `${BASE_URL}/ae/branches`,
-    siteName: 'Takhlees Business',
-    images: [
-      {
-        url: '/images/branches/branch-hero-desktop.webp',
-        width: 1376,
-        height: 768,
-        alt: 'Takhlees Business UAE architectural branch pavilion and network',
-      },
-    ],
-    locale: 'en_AE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'UAE Branches | Takhlees Business Service Network',
-    description:
-      'Explore all 17 Takhlees Business locations across the UAE for corporate PRO services, visas, and business setup.',
-    images: ['/images/branches/branch-hero-desktop.webp'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-};
+interface BranchesPageProps {
+  searchParams: Promise<{ page?: string }>;
+}
 
-export default async function BranchesPage() {
-  const [{ branches, unavailable }, cms] = await Promise.all([
+function parsePositivePage(raw: string | undefined): number {
+  const parsed = Number.parseInt(raw ?? '1', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: BranchesPageProps): Promise<Metadata> {
+  const [{ branches }, cms, resolvedSearch] = await Promise.all([
     getPublicBranches(),
     getPublicPageContent('branches'),
+    searchParams,
+  ]);
+  const hero = cms?.sections?.hero;
+  const branchCount = branches.length || 22;
+  const currentPage = parsePositivePage(resolvedSearch?.page);
+  const route =
+    currentPage > 1 ? `/ae/branches?page=${currentPage}` : '/ae/branches';
+  const title =
+    currentPage > 1
+      ? `UAE Branches (Page ${currentPage}) | ${branchCount} Corporate & PRO Service Centers`
+      : `UAE Branches | ${branchCount} Corporate & PRO Service Centers`;
+  const description = cmsText(
+    hero,
+    'subtitle',
+    `Locate your nearest Takhlees Business branch across ${branchCount} UAE locations including Abu Dhabi (Khalidiya, Al Zahiyah, Al Wahdah, Madinat Zayed, Khaleefa St, ADNEC, MBZ 12, Shabiya), Al Ain, Asharij, Al Dhafra Mall, Bada Zayed, Al Sila, and Fujairah.`
+  );
+
+  return buildCmsMetadata({
+    route,
+    title,
+    description,
+    noTemplate: true,
+    image: '/images/branches/branch-hero-desktop.webp',
+    imageAlt: 'Takhlees Business UAE architectural branch pavilion and network',
+    keywords: [
+      'Takhlees Branches UAE',
+      'Takhlees Abu Dhabi Branches',
+      'Typing Center Khalidiya Abu Dhabi',
+      'Typing Center Al Zahiyah TCA',
+      'Takhlees Al Wahdah Mall',
+      'Takhlees Madinat Zayed & Al Dhafra Mall',
+      'Takhlees MBZ 12 & Shabiya',
+      'Takhlees Al Ain & Asharij',
+      'Takhlees Fujairah',
+      'PRO Services Khaleefa Street & ADNEC',
+      'Takhlees Baniyas & Al Shahama',
+    ],
+  });
+}
+
+export default async function BranchesPage({
+  searchParams,
+}: BranchesPageProps) {
+  const [{ branches, unavailable }, cms, resolvedSearch] = await Promise.all([
+    getPublicBranches(),
+    getPublicPageContent('branches'),
+    searchParams,
   ]);
 
   if (unavailable) {
     return <MaintenanceView />;
   }
 
+  const initialPageIndex = Math.max(
+    0,
+    parsePositivePage(resolvedSearch?.page) - 1
+  );
   const featuredBranches = toFeaturedBranchItems(branches);
 
   const branchesJsonLd = {
@@ -144,10 +148,7 @@ export default async function BranchesPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(branchesJsonLd) }}
-      />
+      <JsonLdScript data={branchesJsonLd} />
       <BranchHero cmsSection={cms?.sections?.hero} />
       <FeaturedBranchExperience
         featuredBranches={featuredBranches}
@@ -155,6 +156,7 @@ export default async function BranchesPage() {
       />
       <BranchDirectorySection
         branches={branches}
+        initialPageIndex={initialPageIndex}
         cmsSection={cms?.sections?.directory_header}
       />
     </>

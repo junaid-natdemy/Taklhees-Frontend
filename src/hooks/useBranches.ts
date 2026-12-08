@@ -27,6 +27,22 @@ export function useAdminBranches(params: AdminBranchListParams = {}) {
   });
 }
 
+export function useAdminAllBranches(
+  params: Omit<AdminBranchListParams, 'page'> = {}
+) {
+  return useQuery({
+    queryKey: [
+      ...ADMIN_BRANCHES_QUERY_KEY,
+      'all',
+      params.search ?? '',
+      params.is_featured,
+      params.is_active,
+      params.country,
+    ],
+    queryFn: () => branchService.listAll(params),
+  });
+}
+
 export function useBranchMutations() {
   const queryClient = useQueryClient();
 

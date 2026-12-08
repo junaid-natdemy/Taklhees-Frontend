@@ -20,6 +20,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useOptionalAdminSession } from '@/components/admin/admin-shell';
 import { AdminContentEditorSkeleton } from '@/components/admin/ui/admin-skeletons';
 import { buildAdminHref } from '@/config/admin-nav';
 import {
@@ -43,6 +44,7 @@ const LINK_PAGE_OPTIONS = [
   { label: 'Home Page', route: '/ae' },
   { label: 'About Us', route: '/ae/about' },
   { label: 'Services', route: '/ae/services' },
+  { label: 'Service Categories (Scroll Anchor)', route: '#service-categories' },
   { label: 'Branches', route: '/ae/branches' },
   { label: 'Gallery', route: '/ae/gallery' },
   { label: 'Career', route: '/ae/career' },
@@ -874,7 +876,7 @@ function initMediaEdits(
 
 interface PageSectionEditorProps {
   pageSlug: string;
-  isSubdomain: boolean;
+  isSubdomain?: boolean;
 }
 
 function SectionNavItem({
@@ -934,8 +936,10 @@ function SectionNavItem({
 
 export function PageSectionEditor({
   pageSlug,
-  isSubdomain,
+  isSubdomain: isSubdomainProp,
 }: PageSectionEditorProps) {
+  const session = useOptionalAdminSession();
+  const isSubdomain = isSubdomainProp ?? session?.isSubdomain ?? false;
   const queryClient = useQueryClient();
   const {
     data: pageDetail,

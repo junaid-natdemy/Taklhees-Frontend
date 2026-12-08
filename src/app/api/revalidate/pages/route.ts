@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import {
   DJANGO_ACCESS_COOKIE,
   DJANGO_REFRESH_COOKIE,
+  fetchDjangoAdminSession,
 } from '@/lib/auth/admin-api';
 
 const PAGE_ROUTE_MAP: Record<string, string> = {
@@ -25,22 +26,34 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
+  const { user } = await fetchDjangoAdminSession(request.headers.get('cookie'));
+  if (!user || !user.is_staff) {
+    return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
+  }
+
   let slug = '';
   try {
-    const body = (await request.json()) as { slug?: string };
-    slug = typeof body.slug === 'string' ? body.slug : '';
+    const body = (await request.json()) as { slug?: unknown };
+    slug =
+      typeof body.slug === 'string' && body.slug.length <= 40 ? body.slug : '';
   } catch {
     slug = '';
   }
 
   revalidateTag('pages-cms');
   revalidateTag('testimonials');
-  if (slug && PAGE_ROUTE_MAP[slug]) {
+  revalidateTag('services');
+  revalidateTag('careers');
+  if (slug && Object.prototype.hasOwnProperty.call(PAGE_ROUTE_MAP, slug)) {
     revalidateTag(`pages-cms-${slug}`);
     revalidatePath(PAGE_ROUTE_MAP[slug]);
   } else {
     Object.values(PAGE_ROUTE_MAP).forEach((route) => revalidatePath(route));
   }
+  revalidatePath('/ae/services/[slug]', 'page');
+  revalidatePath('/ae/services/[slug]/[serviceSlug]', 'page');
+  revalidatePath('/ae/career/[slug]', 'page');
+  revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ revalidated: true });
 }

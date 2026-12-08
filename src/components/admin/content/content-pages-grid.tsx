@@ -16,6 +16,7 @@ import {
   Newspaper,
   ShieldCheck,
 } from 'lucide-react';
+import { useOptionalAdminSession } from '@/components/admin/admin-shell';
 import { AdminCardsGridSkeleton } from '@/components/admin/ui/admin-skeletons';
 import { buildAdminHref } from '@/config/admin-nav';
 import { fetchAdminPageCards } from '@/lib/api/pages';
@@ -45,10 +46,14 @@ function formatUpdated(iso: string | null): string {
 }
 
 interface ContentPagesGridProps {
-  isSubdomain: boolean;
+  isSubdomain?: boolean;
 }
 
-export function ContentPagesGrid({ isSubdomain }: ContentPagesGridProps) {
+export function ContentPagesGrid({
+  isSubdomain: isSubdomainProp,
+}: ContentPagesGridProps) {
+  const session = useOptionalAdminSession();
+  const isSubdomain = isSubdomainProp ?? session?.isSubdomain ?? false;
   const {
     data: pages = [],
     isLoading: loading,

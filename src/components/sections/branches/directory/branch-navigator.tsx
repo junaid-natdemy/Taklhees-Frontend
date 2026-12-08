@@ -28,6 +28,8 @@ interface BranchNavigatorProps {
   hasNextPage: boolean;
   nextCount: number;
   remainingAfterCount: number;
+  prevPageHref?: string;
+  nextPageHref?: string;
   onPrevPage: () => void;
   onNextPage: () => void;
   comingSoonSlots?: number;
@@ -63,6 +65,8 @@ export function BranchNavigator({
   hasNextPage,
   nextCount,
   remainingAfterCount,
+  prevPageHref,
+  nextPageHref,
   onPrevPage,
   onNextPage,
   comingSoonSlots = 0,
@@ -84,9 +88,9 @@ export function BranchNavigator({
     totalSlots > 1 ? Math.round((activeIdx / (totalSlots - 1)) * 100) : 50;
 
   return (
-    <div className="relative">
+    <div className="relative w-full min-w-0">
       {/* Sculpted Flowing Glass Branch Ribbons (In-Place 3D Card-Flip Replacement) */}
-      <div className="relative min-h-[540px] [perspective:1100px]">
+      <div className="relative min-h-[540px] w-full min-w-0 [perspective:1100px]">
         <AnimatePresence mode="wait" initial={false}>
           <m.ol
             key={pageIndex}
@@ -103,7 +107,7 @@ export function BranchNavigator({
                   }
             }
             transition={{ duration: 0.2 }}
-            className="relative z-10 flex flex-col gap-2.5 [transform-style:preserve-3d]"
+            className="relative z-10 flex w-full min-w-0 flex-col gap-2.5 [transform-style:preserve-3d]"
           >
           {/* Curved Champagne-Metal Architectural Rail Passing Through All Medallions (sm+) */}
           {totalSlots > 1 ? (
@@ -196,7 +200,7 @@ export function BranchNavigator({
                         ease: [0.22, 1, 0.36, 1],
                       }
                 }
-                className="group/branch relative flex items-center gap-3 [backface-visibility:hidden] [contain:layout_style] sm:gap-3"
+                className="group/branch relative flex w-full min-w-0 items-center gap-3 [backface-visibility:hidden] [contain:layout_style] sm:gap-3"
               >
                 {/* Glass / Champagne-Metal Sequence Medallion Following the Curve */}
                 <div className="relative z-10 hidden w-16 shrink-0 items-center sm:flex">
@@ -221,7 +225,7 @@ export function BranchNavigator({
                 <div
                   onClick={() => onSelectBranch(branch.id)}
                   className={cn(
-                    'relative w-full cursor-pointer transition-all duration-300',
+                    'relative min-w-0 flex-1 cursor-pointer transition-all duration-300',
                     isActive
                       ? 'shadow-[0_10px_20px_-10px_rgba(8,123,75,0.38)] md:shadow-none md:drop-shadow-[0_16px_30px_rgba(8,123,75,0.42)]'
                       : 'shadow-[0_8px_18px_-10px_rgba(11,59,40,0.12)] md:shadow-none md:drop-shadow-[0_12px_24px_rgba(11,59,40,0.14)] dark:md:drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)]'
@@ -247,7 +251,7 @@ export function BranchNavigator({
                   <div
                     style={{ clipPath: LEFT_BLADE_CLIP_PATH }}
                     className={cn(
-                      'relative flex w-full items-center justify-between overflow-hidden rounded-r-full border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
+                      'relative flex h-[76px] w-full items-center justify-between overflow-hidden rounded-r-full border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 sm:h-[82px]',
                       isActive
                         ? 'border-[#E6C98A]/85 bg-gradient-to-r from-[#063D2B]/95 via-[#087B4B]/90 to-[#063D2B]/95 text-[#FAF9F5] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.44),inset_0_0_28px_rgba(24,168,106,0.22),inset_0_-1.5px_2px_rgba(0,0,0,0.28)] dark:border-[#E6C98A]/75 dark:from-[#063D2B]/95 dark:via-[#087B4B]/90 dark:to-[#052E20]/95'
                         : 'border-white/75 bg-gradient-to-r from-white/35 via-[#FAF9F5]/25 to-[#C9A45C]/[0.08] text-[#0B3B28] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.94),inset_0_-1.5px_2px_rgba(11,59,40,0.08),inset_0_0_0_1px_rgba(201,164,92,0.28)] hover:border-[#C9A45C]/75 hover:from-white/50 hover:via-[#FAF9F5]/35 dark:border-white/[0.14] dark:from-white/[0.06] dark:via-[#0A2016]/35 dark:to-[#C9A45C]/[0.05] dark:text-[#F4F0E8] dark:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.20),inset_0_0_0_1px_rgba(201,164,92,0.20)] dark:hover:border-[#C9A45C]/45'
@@ -301,10 +305,14 @@ export function BranchNavigator({
                     </div>
 
                   {/* Middle: Branch Name, Location & Verified Contact (if present) */}
-                  <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-center px-3 py-2 sm:px-4">
+                  <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-center px-3 py-1.5 sm:px-4">
                     <h3
+                      title={branch.name}
                       className={cn(
-                        'truncate font-serif text-[17px] font-semibold leading-tight sm:text-[18.5px]',
+                        'line-clamp-2 font-serif font-semibold leading-[1.16] tracking-[-0.01em]',
+                        branch.name.length > 26
+                          ? 'text-[14px] sm:text-[15.5px]'
+                          : 'text-[16.5px] sm:text-[18px]',
                         isActive
                           ? 'text-[#FAF9F5]'
                           : 'text-[#0B3B28] dark:text-[#F4F0E8]'
@@ -313,10 +321,10 @@ export function BranchNavigator({
                       {branch.name}
                     </h3>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <div className="mt-0.5 flex min-w-0 items-center gap-x-3">
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 text-[12px] font-medium',
+                          'inline-flex min-w-0 items-center gap-1 text-[11.5px] font-medium sm:text-[12px]',
                           isActive
                             ? 'text-[#D8E5DD]'
                             : 'text-[#545955] dark:text-[#A4B0A8]'
@@ -337,7 +345,7 @@ export function BranchNavigator({
                   </div>
 
                   {/* Right: Illuminated Circular Detail Arrow */}
-                  <div className="relative z-10 pr-3 sm:pr-4">
+                  <div className="relative z-10 shrink-0 pr-3 sm:pr-4">
                     <Link
                       href={(`/ae/branches/${branch.slug}`)}
                       onClick={(e) => e.stopPropagation()}
@@ -492,37 +500,81 @@ export function BranchNavigator({
       {/* Circular Liquid-Glass Bottom Navigation Arrows (Zero Heavy Text, Fixed Height) */}
       <div className="relative z-10 mt-4 flex min-h-[36px] items-center gap-3 pl-0 sm:pl-0">
         {hasPrevPage ? (
-          <LiquidButton
-            type="button"
-            variant="glass"
-            size="icon"
-            onClick={onPrevPage}
-            aria-label="Show previous 5 branches"
-            className="group/prev h-9 w-9 border-[#C9A45C]/50 bg-white/60 text-[#0B3B28] dark:border-[#C9A45C]/40 dark:bg-[#0B1D15]/75 dark:text-[#D2B475]"
-          >
-            <ArrowUp
-              className="h-4 w-4 transition-transform duration-300 group-hover/prev:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </LiquidButton>
+          prevPageHref ? (
+            <LiquidButton
+              asChild
+              variant="glass"
+              size="icon"
+              className="group/prev h-9 w-9 border-[#C9A45C]/50 bg-white/60 text-[#0B3B28] dark:border-[#C9A45C]/40 dark:bg-[#0B1D15]/75 dark:text-[#D2B475]"
+            >
+              <Link
+                href={prevPageHref}
+                scroll={false}
+                rel="prev"
+                aria-label="Show previous 5 branches"
+              >
+                <ArrowUp
+                  className="h-4 w-4 transition-transform duration-300 group-hover/prev:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </LiquidButton>
+          ) : (
+            <LiquidButton
+              type="button"
+              variant="glass"
+              size="icon"
+              onClick={onPrevPage}
+              aria-label="Show previous 5 branches"
+              className="group/prev h-9 w-9 border-[#C9A45C]/50 bg-white/60 text-[#0B3B28] dark:border-[#C9A45C]/40 dark:bg-[#0B1D15]/75 dark:text-[#D2B475]"
+            >
+              <ArrowUp
+                className="h-4 w-4 transition-transform duration-300 group-hover/prev:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </LiquidButton>
+          )
         ) : null}
 
         {hasNextPage ? (
-          <LiquidButton
-            type="button"
-            variant="glass"
-            size="icon"
-            onClick={onNextPage}
-            aria-label={`Show next ${nextCount} ${
-              nextCount === 1 ? 'branch' : 'branches'
-            } (${remainingAfterCount} remaining)`}
-            className="group/next h-9 w-9 border-[#C9A45C]/55 bg-white/65 text-[#0B3B28] shadow-[0_10px_24px_-8px_rgba(11,59,40,0.28),0_0_14px_rgba(201,164,92,0.18)] dark:border-[#C9A45C]/45 dark:bg-[#0B2419]/80 dark:text-[#E6C98A]"
-          >
-            <ArrowDown
-              className="h-4 w-4 transition-transform duration-300 group-hover/next:translate-y-0.5"
-              aria-hidden="true"
-            />
-          </LiquidButton>
+          nextPageHref ? (
+            <LiquidButton
+              asChild
+              variant="glass"
+              size="icon"
+              className="group/next h-9 w-9 border-[#C9A45C]/55 bg-white/65 text-[#0B3B28] shadow-[0_10px_24px_-8px_rgba(11,59,40,0.28),0_0_14px_rgba(201,164,92,0.18)] dark:border-[#C9A45C]/45 dark:bg-[#0B2419]/80 dark:text-[#E6C98A]"
+            >
+              <Link
+                href={nextPageHref}
+                scroll={false}
+                rel="next"
+                aria-label={`Show next ${nextCount} ${
+                  nextCount === 1 ? 'branch' : 'branches'
+                } (${remainingAfterCount} remaining)`}
+              >
+                <ArrowDown
+                  className="h-4 w-4 transition-transform duration-300 group-hover/next:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </LiquidButton>
+          ) : (
+            <LiquidButton
+              type="button"
+              variant="glass"
+              size="icon"
+              onClick={onNextPage}
+              aria-label={`Show next ${nextCount} ${
+                nextCount === 1 ? 'branch' : 'branches'
+              } (${remainingAfterCount} remaining)`}
+              className="group/next h-9 w-9 border-[#C9A45C]/55 bg-white/65 text-[#0B3B28] shadow-[0_10px_24px_-8px_rgba(11,59,40,0.28),0_0_14px_rgba(201,164,92,0.18)] dark:border-[#C9A45C]/45 dark:bg-[#0B2419]/80 dark:text-[#E6C98A]"
+            >
+              <ArrowDown
+                className="h-4 w-4 transition-transform duration-300 group-hover/next:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </LiquidButton>
+          )
         ) : null}
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { m, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { DIFFERENTIATION_PILLARS } from './what-sets-us-apart-data';
 import { WhatSetsUsApartPillar } from './what-sets-us-apart-pillar';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -130,10 +131,13 @@ export function WhatSetsUsApartSection({
               id="what-sets-us-apart-heading"
               className="font-serif text-[26px] font-semibold leading-[1.09] tracking-[-0.015em] text-[#222321] dark:text-[#F4F0E8] lg:text-[34px] xl:text-[38px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'Beyond Business Services. Built Around Your Success.'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'Beyond Business Services. Built Around Your Success.'
+                ),
+                'gold'
               )}
             </h2>
 
@@ -319,7 +323,7 @@ export function WhatSetsUsApartSection({
             ) === 'Beyond Business Services. Built Around Your Success.' ? (
               <>
                 Beyond Business Services. Built Around{' '}
-                <span className="relative inline-block italic font-semibold text-[#063D29] dark:text-[#2EB04B]">
+                <span className="relative inline-block font-semibold text-[#063D29] dark:text-[#2EB04B]">
                   Your Success.
                   <svg
                     aria-hidden="true"

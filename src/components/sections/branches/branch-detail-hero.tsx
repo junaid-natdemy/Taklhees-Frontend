@@ -6,6 +6,10 @@ import { ArrowLeft, Navigation, Phone } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
+import {
+  AccentHeadingWord,
+  renderHeadingWithUaeFlag,
+} from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import { FramedBranchImage } from '@/components/sections/branches/framed-branch-image';
 import {
@@ -207,9 +211,11 @@ export function BranchDetailHero({ branch }: BranchDetailHeroProps) {
                 : 'text-[clamp(2.4rem,4.3vw,3.9rem)]'
             )}
           >
-            <span className="block">{branch.name}</span>
-            <span className="mt-0.5 block font-normal italic text-[#B88E44] dark:text-[#D2B475]">
-              Branch
+            <span className="block">{renderHeadingWithUaeFlag(branch.name)}</span>
+            <span className="mt-0.5 block">
+              <AccentHeadingWord color="gold" className="font-medium">
+                Branch
+              </AccentHeadingWord>
             </span>
           </m.h1>
 

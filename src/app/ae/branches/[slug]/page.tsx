@@ -4,6 +4,7 @@ import {
   BranchDetailHero,
   BranchInfoServicesSection,
 } from '@/components/sections/branches';
+import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { MaintenanceView } from '@/components/shared/maintenance-view';
 import { siteConfig } from '@/config/site';
 import {
@@ -16,7 +17,7 @@ import {
   getPublicBranches,
 } from '@/lib/api/branches';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 const BASE_URL = 'https://takhleesbusiness.com';
 
@@ -215,10 +216,7 @@ export default async function BranchDetailPage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(branchJsonLd) }}
-      />
+      <JsonLdScript data={branchJsonLd} />
       <BranchDetailHero branch={branch} />
       <BranchInfoServicesSection branch={branch} />
     </>

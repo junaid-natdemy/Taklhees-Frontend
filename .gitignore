@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+*.nosync/
+*.nosync
 .pnpm-store/
 
 # Next.js

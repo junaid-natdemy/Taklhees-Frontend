@@ -105,6 +105,13 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   const data = getApiErrorData(error);
   if (data?.message) return data.message;
   if (data?.detail) return data.detail;
+  if (data?.errors && typeof data.errors === 'object') {
+    const firstKey = Object.keys(data.errors)[0];
+    const firstVal = firstKey ? data.errors[firstKey] : undefined;
+    if (Array.isArray(firstVal) && firstVal[0]) {
+      return `${firstKey}: ${firstVal[0]}`;
+    }
+  }
   if (axios.isAxiosError(error) && error.message) return error.message;
   return fallback;
 }

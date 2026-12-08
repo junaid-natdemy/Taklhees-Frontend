@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
 
@@ -115,10 +116,13 @@ export function WhoWeAreSection({
               id="who-we-are-heading"
               className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F4F0E8] sm:text-[36px] lg:text-[42px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'More Than Services. A Partner in Your Business Journey.'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'More Than Services. A Partner in Your Business Journey.'
+                ),
+                'emerald'
               )}
             </h2>
 

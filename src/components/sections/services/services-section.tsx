@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -416,10 +417,13 @@ export function ServicesSection({
             id="services-heading"
             className="text-2xl font-bold leading-[1.13] tracking-tight text-[#171717] dark:text-white sm:text-3xl lg:text-[36px]"
           >
-            {cmsText(
-              cmsSection,
-              'title',
-              'Providing Comprehensive Solutions for Our Clients'
+            {renderHeadingWithLastAccent(
+              cmsText(
+                cmsSection,
+                'title',
+                'Providing Comprehensive Solutions for Our Clients'
+              ),
+              'emerald'
             )}
           </h2>
 
@@ -427,7 +431,7 @@ export function ServicesSection({
             {cmsText(
               cmsSection,
               'subtitle',
-              'Takhlees Transactions LLC offers licenses, approvals, and documentation for seamless company setup and regulatory support in the UAE.'
+              'Takhlees Transactions and Typing SPC - LLC offers licenses, approvals, and documentation for seamless company setup and regulatory support in the UAE.'
             )}
           </p>
         </m.div>

@@ -8,6 +8,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { FaqInteractivePanel } from './faq-interactive-panel';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -224,10 +225,13 @@ export function FaqSection({
               id="faq-heading"
               className="font-serif text-[24px] font-semibold leading-[1.14] tracking-[-0.015em] text-[#171717] dark:text-[#F5F5F2] sm:text-[28px] lg:text-[30px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'Everything You Need to Know About Doing Business in the UAE.'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'Everything You Need to Know About Doing Business in the UAE.'
+                ),
+                'emerald'
               )}
             </h2>
 

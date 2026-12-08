@@ -3,10 +3,32 @@
 import * as React from 'react';
 import { AdminCapsuleNavbar } from '@/components/admin/admin-capsule-navbar';
 import { AdminCapsuleSidebar } from '@/components/admin/admin-capsule-sidebar';
+import { PageTransition } from '@/components/ui/page-transition';
 import type { DjangoAdminUser } from '@/lib/auth/admin-api';
 import { cn } from '@/lib/utils';
 
 const SIDEBAR_STORAGE_KEY = 'takhlees_admin_sidebar_collapsed';
+
+interface AdminSessionContextValue {
+  user: DjangoAdminUser;
+  isSubdomain: boolean;
+}
+
+const AdminSessionContext = React.createContext<AdminSessionContextValue | null>(
+  null
+);
+
+export function useAdminSession(): AdminSessionContextValue {
+  const ctx = React.useContext(AdminSessionContext);
+  if (!ctx) {
+    throw new Error('useAdminSession must be used inside AdminShell');
+  }
+  return ctx;
+}
+
+export function useOptionalAdminSession(): AdminSessionContextValue | null {
+  return React.useContext(AdminSessionContext);
+}
 
 interface AdminShellProps {
   user: DjangoAdminUser;
@@ -45,16 +67,61 @@ export function AdminShell({
     });
   }, []);
 
+  const sessionValue = React.useMemo(
+    () => ({ user, isSubdomain }),
+    [user, isSubdomain]
+  );
+
   return (
-    <div className="relative flex h-screen w-full overflow-hidden bg-[#F6F3EB] text-[#171B18] dark:bg-[#050B08] dark:text-[#F4F1EA]">
-      {/* Ambient architectural lighting canvas for glass refraction */}
+    <AdminSessionContext.Provider value={sessionValue}>
+      <div className="relative flex h-screen w-full overflow-hidden bg-[#F6F3EB] text-[#171B18] dark:bg-[#050B08] dark:text-[#F4F1EA]">
+      {/* Ambient architectural lighting canvas (zero-blur radial gradients for 60fps on low-end GPUs) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -left-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#146736]/[0.11] blur-3xl dark:bg-[#20B765]/[0.13]" />
-        <div className="absolute left-[42%] top-[12%] h-[360px] w-[360px] rounded-full bg-[#C9A45C]/[0.12] blur-3xl dark:bg-[#E5C158]/[0.07]" />
-        <div className="absolute -bottom-28 right-[-60px] h-[440px] w-[440px] rounded-full bg-[#146736]/[0.09] blur-3xl dark:bg-[#0B6B45]/[0.16]" />
+        <div
+          className="absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full dark:hidden"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(20,103,54,0.12) 0%, rgba(20,103,54,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute left-[42%] top-[12%] h-[420px] w-[420px] rounded-full dark:hidden"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(201,164,92,0.13) 0%, rgba(201,164,92,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-28 right-[-60px] h-[500px] w-[500px] rounded-full dark:hidden"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(20,103,54,0.1) 0%, rgba(20,103,54,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute -left-24 -top-24 hidden h-[520px] w-[520px] rounded-full dark:block"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(32,183,101,0.14) 0%, rgba(32,183,101,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute left-[42%] top-[12%] hidden h-[420px] w-[420px] rounded-full dark:block"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(229,193,88,0.08) 0%, rgba(229,193,88,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-28 right-[-60px] hidden h-[500px] w-[500px] rounded-full dark:block"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(11,107,69,0.18) 0%, rgba(11,107,69,0) 70%)',
+          }}
+        />
       </div>
 
       {/* Curved Glass Capsule Sidebar (Collapsed = Connected L-Curve; Expanded = Separate Capsules) */}
@@ -81,9 +148,10 @@ export function AdminShell({
             isCollapsed ? 'lg:pl-5 lg:pr-4' : 'lg:pl-3.5 lg:pr-4'
           )}
         >
-          {children}
+          <PageTransition variant="admin">{children}</PageTransition>
         </main>
       </div>
     </div>
+    </AdminSessionContext.Provider>
   );
 }

@@ -13,8 +13,7 @@ export async function getPublicTestimonials(
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/testimonials/?country=${encodeURIComponent(country)}`,
       {
-        cache: 'no-store',
-        next: { tags: ['testimonials'] },
+        next: { tags: ['testimonials'], revalidate: 1800 },
       }
     );
     if (!res.ok) return { testimonials: [], unavailable: true };

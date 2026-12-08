@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { m, useReducedMotion } from 'motion/react';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { GOVERNMENT_PARTNERS } from './partners-data';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsMedia, cmsText } from '@/lib/cms/section-helpers';
@@ -339,10 +340,13 @@ export function ConsultationPartnersSection({
               id="consultation-heading"
               className="text-[28px] font-bold leading-[1.16] tracking-tight text-[#171717] dark:text-white sm:text-[34px] lg:text-[38px]"
             >
-              {cmsText(
-                cmsSection,
-                'title',
-                'Make an Appointment with Our Consultant'
+              {renderHeadingWithLastAccent(
+                cmsText(
+                  cmsSection,
+                  'title',
+                  'Make an Appointment with Our Consultant'
+                ),
+                'emerald'
               )}
             </h2>
 

@@ -543,7 +543,7 @@ export function BlogEditorialHero({
                   {featuredTitle === defaultFeaturedTitle ? (
                     <>
                       {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
-                      <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                      <em className="relative inline-block not-italic text-[#C5A36A] dark:text-[#E5C158]">
                         {BLOG_HERO_COPY.expandedHeadingAccent}
                         <GoldAccentUnderline />
                       </em>
@@ -579,7 +579,7 @@ export function BlogEditorialHero({
                       <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
                       <span className="block">
                         {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
-                        <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                        <em className="relative inline-block not-italic text-[#C5A36A] dark:text-[#E5C158]">
                           {BLOG_HERO_COPY.headlineAccent}
                           <GoldAccentUnderline />
                         </em>
@@ -729,7 +729,7 @@ export function BlogEditorialHero({
                 <span className="block">{BLOG_HERO_COPY.headlineLine1}</span>
                 <span className="block">
                   {BLOG_HERO_COPY.headlineLine2Prefix}{' '}
-                  <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                  <em className="relative inline-block not-italic text-[#C5A36A] dark:text-[#E5C158]">
                     {BLOG_HERO_COPY.headlineAccent}
                     <GoldAccentUnderline />
                   </em>
@@ -753,7 +753,7 @@ export function BlogEditorialHero({
               {featuredTitle === defaultFeaturedTitle ? (
                 <>
                   {BLOG_HERO_COPY.expandedHeadingPrefix}{' '}
-                  <em className="relative inline-block italic text-[#C5A36A] dark:text-[#E5C158]">
+                  <em className="relative inline-block not-italic text-[#C5A36A] dark:text-[#E5C158]">
                     {BLOG_HERO_COPY.expandedHeadingAccent}
                     <GoldAccentUnderline />
                   </em>

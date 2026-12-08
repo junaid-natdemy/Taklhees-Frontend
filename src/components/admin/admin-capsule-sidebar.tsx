@@ -28,6 +28,8 @@ const LIVE_ADMIN_MODULES = new Set([
   'branches',
   'success-stories',
   'content',
+  'career',
+  'services',
 ]);
 
 export function AdminCapsuleSidebar({

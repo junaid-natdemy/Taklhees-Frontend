@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import {
   DJANGO_ACCESS_COOKIE,
   DJANGO_REFRESH_COOKIE,
+  fetchDjangoAdminSession,
 } from '@/lib/auth/admin-api';
 
 export async function POST(request: NextRequest) {
@@ -11,6 +12,11 @@ export async function POST(request: NextRequest) {
     request.cookies.has(DJANGO_REFRESH_COOKIE);
 
   if (!hasSessionCookie) {
+    return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
+  }
+
+  const { user } = await fetchDjangoAdminSession(request.headers.get('cookie'));
+  if (!user || !user.is_staff) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 

@@ -6,6 +6,7 @@ const newsletterSchema = z.object({
     .string()
     .trim()
     .min(1, 'Please enter your business email address.')
+    .max(254, 'Email address is too long.')
     .email('Please enter a valid business email address.'),
 });
 

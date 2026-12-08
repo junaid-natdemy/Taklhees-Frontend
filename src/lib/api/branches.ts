@@ -36,7 +36,7 @@ export async function getPublicBranches(): Promise<{
 }> {
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/branches/`, {
-      cache: 'no-store',
+      next: { tags: ['branches'], revalidate: 3600 },
     });
     if (!res.ok) return { branches: [], unavailable: true };
     const data = (await res.json()) as BranchItem[];
@@ -55,7 +55,7 @@ export async function getPublicBranchBySlug(slug: string): Promise<{
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/branches/${encodeURIComponent(slug)}/`,
-      { cache: 'no-store' }
+      { next: { tags: ['branches', `branches-${slug}`], revalidate: 3600 } }
     );
     if (res.status === 404) return { branch: null, unavailable: false };
     if (!res.ok) return { branch: null, unavailable: true };

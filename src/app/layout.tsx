@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
+import { Manrope, Plus_Jakarta_Sans } from 'next/font/google';
 import { Providers } from '@/providers';
 import './globals.css';
 
@@ -9,11 +9,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const playfairDisplay = Playfair_Display({
+const manropeDisplay = Manrope({
   subsets: ['latin'],
   variable: '--font-serif',
+  weight: ['500', '600', '700', '800'],
   display: 'swap',
-  style: ['normal', 'italic'],
 });
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${playfairDisplay.variable}`}
+      className={`${plusJakartaSans.variable} ${manropeDisplay.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
         <script

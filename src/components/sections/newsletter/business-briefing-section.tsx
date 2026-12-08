@@ -1,6 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import {
+  AccentHeadingWord,
+  renderHeadingWithLastAccent,
+} from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
@@ -368,7 +372,10 @@ export function BusinessBriefingSection({
                 id="briefing-heading"
                 className="font-serif text-[38px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[46px] lg:text-[48px] xl:text-[52px]"
               >
-                {cmsText(cmsSection, 'title', 'Stay Ahead. Stay Informed.')}
+                {renderHeadingWithLastAccent(
+                  cmsText(cmsSection, 'title', 'Stay Ahead. Stay Informed.'),
+                  'gold'
+                )}
               </h2>
 
               {/* Supporting Description */}
@@ -585,9 +592,9 @@ export function BusinessBriefingSection({
 
                               <h3 className="mt-2 font-serif text-[21px] font-bold leading-[1.16] tracking-[-0.015em] text-[#171717] dark:text-white sm:text-[23px]">
                                 Subscription{' '}
-                                <span className="italic text-[#087A42] dark:text-[#2EB04B]">
+                                <AccentHeadingWord color="emerald">
                                   Confirmed
-                                </span>
+                                </AccentHeadingWord>
                               </h3>
 
                               <p className="mt-1.5 max-w-[380px] text-[12.5px] leading-[1.5] text-[#454D47] dark:text-white/78 sm:text-[13px]">

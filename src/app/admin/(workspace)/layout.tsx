@@ -1,18 +1,16 @@
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { AdminShell } from '@/components/admin/admin-shell';
-import { PageSectionEditor } from '@/components/admin/content/page-section-editor';
 import { buildAdminHref } from '@/config/admin-nav';
 import { fetchDjangoAdminSession, isAdminHost } from '@/lib/auth/admin-api';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminContentDetailPage({
-  params,
+export default async function AdminWorkspaceLayout({
+  children,
 }: {
-  params: Promise<{ pageSlug: string }>;
+  children: React.ReactNode;
 }) {
-  const { pageSlug } = await params;
   const headerStore = await headers();
   const cookieStore = await cookies();
   const hostHeader =
@@ -34,7 +32,7 @@ export default async function AdminContentDetailPage({
 
   return (
     <AdminShell user={user} isSubdomain={onAdminHost}>
-      <PageSectionEditor pageSlug={pageSlug} isSubdomain={onAdminHost} />
+      {children}
     </AdminShell>
   );
 }

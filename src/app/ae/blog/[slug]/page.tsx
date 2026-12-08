@@ -4,6 +4,9 @@ import {
   getBlogArticleBySlug,
   getBlogArticles,
 } from '@/features/blog/data';
+import { JsonLdScript } from '@/components/seo/json-ld-script';
+import { buildCmsMetadata } from '@/lib/seo/cms-seo';
+import { buildBlogArticleJsonLd } from '@/lib/seo/structured-data';
 import {
   extractArticleHeadings,
   getNormalizedArticleBlocks,
@@ -30,19 +33,22 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getBlogArticleBySlug(slug);
   if (!article) {
-    return { title: 'Article Not Found | Takhlees Journal' };
+    return {
+      title: 'Article Not Found | Takhlees Journal',
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  return buildCmsMetadata({
+    route: `/ae/blog/${article.slug}`,
     title: `${article.title} | Takhlees Journal`,
     description: article.excerpt,
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      images: [{ url: article.image, alt: article.imageAlt }],
-      type: 'article',
-    },
-  };
+    image: article.image,
+    imageAlt: article.imageAlt,
+    ogType: 'article',
+    noTemplate: true,
+    keywords: [article.category, article.title, 'Takhlees Business UAE'],
+  });
 }
 
 export default async function BlogArticleDetailPage({
@@ -62,7 +68,9 @@ export default async function BlogArticleDetailPage({
   const hasToc = tocItems.length > 0;
 
   return (
-    <article className="relative bg-[#F7F5F0] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909]">
+    <>
+      <JsonLdScript data={buildBlogArticleJsonLd(article)} />
+      <article className="relative bg-[#F7F5F0] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909]">
       <ArticleEditorialHero article={article} />
 
       {/* Atmospheric Editorial Canvas (Ambient Emerald & Champagne Glows + Subtle Margin Curves) */}
@@ -182,5 +190,6 @@ export default async function BlogArticleDetailPage({
         </svg>
       </div>
     </article>
+    </>
   );
 }

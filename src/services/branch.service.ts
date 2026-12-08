@@ -69,6 +69,21 @@ export const branchService = {
     return response.data;
   },
 
+  listAll: async (
+    params: Omit<AdminBranchListParams, 'page'> = {}
+  ): Promise<AdminBranch[]> => {
+    const all: AdminBranch[] = [];
+    let page = 1;
+    // Fetch paginated results sequentially until exhausted (typically 1-2 requests)
+    while (page <= 20) {
+      const data = await branchService.list({ ...params, page });
+      all.push(...data.results);
+      if (!data.next || data.results.length === 0) break;
+      page += 1;
+    }
+    return all;
+  },
+
   create: async (payload: AdminBranchPayload): Promise<AdminBranch> => {
     const body = payload.image_file ? buildBranchFormData(payload) : payload;
     const response = await apiClient.post<AdminBranch>('/branches/admin', body);

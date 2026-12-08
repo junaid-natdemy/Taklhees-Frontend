@@ -14,6 +14,7 @@ import PolaroidLineCarousel, {
   pad2,
   type Slide,
 } from '@/components/ui/polaroid-line-carousel';
+import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { FeaturedBranchItem } from '@/features/branches/branches-data';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -162,7 +163,10 @@ export function FeaturedBranchExperience({
             id="featured-branches-heading"
             className="font-serif text-[30px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[36px] md:text-[40px]"
           >
-            {cmsText(cmsSection, 'title', 'Explore Our Key Branches')}
+            {renderHeadingWithLastAccent(
+              cmsText(cmsSection, 'title', 'Explore Our Key Branches'),
+              'gold'
+            )}
           </h2>
 
           <p className="mx-auto mt-3 max-w-[510px] text-[14px] leading-[1.6] text-[#3F4441] dark:text-[#C9D1CA] sm:text-[15px]">

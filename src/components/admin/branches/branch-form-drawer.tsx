@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Building2,
-  Check,
   FileText,
   ImagePlus,
   Landmark,
@@ -29,6 +28,7 @@ import {
   type BranchServiceItem,
 } from '@/features/branches/branches-data';
 import { useBranchMutations } from '@/hooks/useBranches';
+import { useAdminServiceCategories } from '@/hooks/useServices';
 import { getApiErrorData, getApiErrorMessage } from '@/lib/axios';
 import {
   BRANCH_FIELD_LIMITS,
@@ -65,11 +65,38 @@ const INPUT_CLASS =
 const LABEL_CLASS =
   'mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#35423A] dark:text-[#B8C4BC]';
 
+function mapCategoryIcon(iconName?: string): BranchServiceIconKey {
+  const normalized = (iconName || '').toLowerCase();
+  if (
+    normalized.includes('file') ||
+    normalized.includes('doc') ||
+    normalized.includes('pro')
+  ) {
+    return 'file-text';
+  }
+  if (
+    normalized.includes('layer') ||
+    normalized.includes('visa') ||
+    normalized.includes('stack')
+  ) {
+    return 'layers';
+  }
+  if (
+    normalized.includes('land') ||
+    normalized.includes('gov') ||
+    normalized.includes('bank') ||
+    normalized.includes('shield')
+  ) {
+    return 'landmark';
+  }
+  return 'building';
+}
+
 function getInitialServiceIds(branch: AdminBranch | null): string[] {
   if (branch?.services && branch.services.length > 0) {
     return branch.services.map((s) => s.id);
   }
-  return DEFAULT_BRANCH_SERVICES.map((s) => s.id);
+  return [];
 }
 
 export function BranchFormDrawer({
@@ -104,6 +131,36 @@ function BranchFormModalContent({
   const [previewUrl, setPreviewUrl] = React.useState<string>(
     branch?.image || ''
   );
+  const { data: serviceCategories = [], isLoading: categoriesLoading } =
+    useAdminServiceCategories({ is_active: true });
+
+  const catalogServices = React.useMemo<BranchServiceItem[]>(() => {
+    if (serviceCategories.length > 0) {
+      return serviceCategories.map((cat) => ({
+        id: cat.slug,
+        title: cat.name,
+        href: `/ae/services#${cat.slug}`,
+        icon: mapCategoryIcon(cat.icon_name),
+      }));
+    }
+    return [...DEFAULT_BRANCH_SERVICES];
+  }, [serviceCategories]);
+
+  const allKnownServices = React.useMemo<BranchServiceItem[]>(() => {
+    const map = new Map<string, BranchServiceItem>();
+    for (const svc of catalogServices) {
+      map.set(svc.id, svc);
+    }
+    if (branch?.services) {
+      for (const svc of branch.services) {
+        if (!map.has(svc.id)) {
+          map.set(svc.id, svc);
+        }
+      }
+    }
+    return Array.from(map.values());
+  }, [catalogServices, branch?.services]);
+
   const [selectedServiceIds, setSelectedServiceIds] = React.useState<string[]>(
     () => getInitialServiceIds(branch)
   );
@@ -193,7 +250,7 @@ function BranchFormModalContent({
 
   const onSubmit = async (values: BranchFormValues) => {
     setServerError(null);
-    const chosenServices: BranchServiceItem[] = DEFAULT_BRANCH_SERVICES.filter(
+    const chosenServices: BranchServiceItem[] = allKnownServices.filter(
       (svc) => selectedServiceIds.includes(svc.id)
     );
 
@@ -397,52 +454,102 @@ function BranchFormModalContent({
               </div>
             </div>
 
-            {/* Available Services Multi-Select */}
+            {/* Available Services Dropdown & Multi-Select */}
             <div className="rounded-2xl border border-[#C9A45C]/30 bg-white/55 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={LABEL_CLASS}>Available Services</span>
-                <span className="mb-1.5 text-[11px] font-medium text-[#5C6A61] dark:text-[#8E9B92]">
-                  {selectedServiceIds.length} of {DEFAULT_BRANCH_SERVICES.length}{' '}
-                  selected
-                </span>
+                <div className="mb-1.5 flex items-center gap-2.5 text-[11px] font-medium text-[#5C6A61] dark:text-[#8E9B92]">
+                  <span>
+                    {selectedServiceIds.length} of {allKnownServices.length}{' '}
+                    selected
+                  </span>
+                  {catalogServices.length > 0 &&
+                    selectedServiceIds.length < catalogServices.length && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedServiceIds(
+                            catalogServices.map((svc) => svc.id)
+                          )
+                        }
+                        className="font-semibold text-[#146736] hover:underline dark:text-[#2EB04B]"
+                      >
+                        Select all
+                      </button>
+                    )}
+                  {selectedServiceIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedServiceIds([])}
+                      className="font-semibold text-[#C2242B] hover:underline dark:text-red-400"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <div className="mt-1 grid gap-2.5 sm:grid-cols-2">
-                {DEFAULT_BRANCH_SERVICES.map((service) => {
-                  const Icon = SERVICE_ICONS[service.icon] || Building2;
-                  const selected = selectedServiceIds.includes(service.id);
-                  return (
-                    <button
-                      key={service.id}
-                      type="button"
-                      onClick={() => toggleService(service.id)}
-                      aria-pressed={selected}
-                      data-testid={`branch-service-${service.id}`}
-                      className={cn(
-                        'flex items-center justify-between gap-2.5 rounded-2xl px-3.5 py-2.5 text-left text-[12.5px] font-semibold transition-all',
-                        selected
-                          ? 'admin-liquid-btn-emerald'
-                          : 'admin-liquid-btn-glass text-[#2E3A32] dark:text-[#D5DFD8]'
-                      )}
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span className="truncate">{service.title}</span>
-                      </span>
-                      <span
-                        className={cn(
-                          'flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border',
-                          selected
-                            ? 'border-white/50 bg-white/20 text-white'
-                            : 'border-[#C9A45C]/40 bg-transparent text-transparent'
-                        )}
-                      >
-                        <Check className="h-3 w-3" />
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="mt-1">
+                <LiquidSelect
+                  id="branch-services-select"
+                  testId="branch-services-select"
+                  ariaLabel="Select available services"
+                  value=""
+                  selectedValues={selectedServiceIds}
+                  closeOnSelect={false}
+                  placeholder={
+                    categoriesLoading
+                      ? 'Loading services from catalog...'
+                      : selectedServiceIds.length > 0
+                        ? `${selectedServiceIds.length} selected — click to add or remove...`
+                        : 'Select services from catalog...'
+                  }
+                  options={catalogServices.map((svc) => ({
+                    value: svc.id,
+                    label: svc.title,
+                  }))}
+                  onChange={(serviceId) => {
+                    if (serviceId) {
+                      toggleService(serviceId);
+                    }
+                  }}
+                />
               </div>
+
+              {selectedServiceIds.length > 0 ? (
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {allKnownServices
+                    .filter((svc) => selectedServiceIds.includes(svc.id))
+                    .map((service) => {
+                      const Icon = SERVICE_ICONS[service.icon] || Building2;
+                      return (
+                        <div
+                          key={service.id}
+                          data-testid={`branch-service-${service.id}`}
+                          className="admin-liquid-btn-emerald flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-[12.5px] font-semibold"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Icon className="h-4 w-4 shrink-0" />
+                            <span className="truncate">{service.title}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleService(service.id)}
+                            aria-label={`Remove ${service.title}`}
+                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                </div>
+              ) : (
+                <p className="mt-2.5 text-[12px] text-[#5C6A61] dark:text-[#8E9B92]">
+                  No services selected yet. Choose services from the dropdown
+                  above.
+                </p>
+              )}
             </div>
 
             {/* Contact & Hours */}

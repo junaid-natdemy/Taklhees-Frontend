@@ -2,6 +2,10 @@
 
 import * as React from 'react';
 import Image from 'next/image';
+import {
+  AccentHeadingWord,
+  renderHeadingWithLastAccent,
+} from '@/components/ui/heading-accent';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -639,7 +643,10 @@ export function ContactSection({
               id="contact-heading"
               className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[36px] lg:text-[42px]"
             >
-              {cmsText(cmsSection, 'title', "Let's Have a Conversation")}
+              {renderHeadingWithLastAccent(
+                cmsText(cmsSection, 'title', "Let's Have a Conversation"),
+                'emerald'
+              )}
             </HeadingTag>
 
             <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[14.5px]">
@@ -751,7 +758,7 @@ export function ContactSection({
                             {cmsText(
                               cmsSection,
                               'address_line_1',
-                              'Mussafah Ind. Area M-10'
+                              'Office M03, Abu Dhabi'
                             )}
                             <br />
                             {cmsText(
@@ -761,7 +768,7 @@ export function ContactSection({
                             )}
                           </p>
                           <a
-                            href="https://maps.google.com/?q=Mussafah+Industrial+Area+M-10+Abu+Dhabi+UAE"
+                            href="https://maps.google.com/?q=Office+M03+Abu+Dhabi+Takhlees+Business+Consultancy"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
@@ -1002,9 +1009,9 @@ export function ContactSection({
 
                           <h3 className="mt-3 font-serif text-[23px] font-bold leading-[1.18] tracking-[-0.015em] text-[#171717] dark:text-white sm:text-[27px]">
                             Message{' '}
-                            <span className="italic text-[#087A42] dark:text-[#2EB04B]">
+                            <AccentHeadingWord color="emerald">
                               Successfully
-                            </span>{' '}
+                            </AccentHeadingWord>{' '}
                             Sent
                           </h3>
 

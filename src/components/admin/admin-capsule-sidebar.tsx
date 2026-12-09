@@ -25,11 +25,18 @@ interface AdminCapsuleSidebarProps {
 const EASE_SMOOTH = 'duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0';
 const LIVE_ADMIN_MODULES = new Set([
   'dashboard',
+  'proposals',
+  'contact',
+  'newsletter',
   'branches',
   'success-stories',
+  'certificates',
   'content',
   'career',
   'services',
+  'gallery',
+  'hero-showcase',
+  'blog',
 ]);
 
 export function AdminCapsuleSidebar({

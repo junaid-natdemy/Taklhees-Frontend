@@ -7,6 +7,7 @@ export interface CmsScalarFieldSchema {
     | 'url'
     | 'number'
     | 'range'
+    | 'toggle'
     | 'hidden_id'
     | 'metric_select';
   max_length: number;
@@ -207,4 +208,29 @@ export async function resetAdminPageSection(
     body: JSON.stringify({ slug: pageSlug }),
   }).catch(() => undefined);
   return payload;
+}
+
+export interface PublicDriftWallItem {
+  id: number;
+  column_index: number;
+  sequence_number: number;
+  image: string;
+  title?: string;
+  category?: string;
+  tone?: 'emerald' | 'gold' | 'crimson';
+  href?: string;
+  featured?: boolean;
+}
+
+export async function getPublicDriftWallCards(): Promise<PublicDriftWallItem[]> {
+  try {
+    const res = await fetch(`${getDjangoOrigin()}/api/v1/pages/driftwall/`, {
+      next: { tags: ['pages'], revalidate: 300 },
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as PublicDriftWallItem[];
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }

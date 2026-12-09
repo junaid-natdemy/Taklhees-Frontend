@@ -11,11 +11,11 @@ import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
 import { useWarmImages } from '@/hooks/use-warm-images';
 import {
+  ALL_GALLERY_CATEGORY,
   GALLERY_PAGE_SIZE,
-  getGalleryCategoryMeta,
-  getPhotosByCategory,
   paginateGallery,
   type GalleryCategoryId,
+  type GalleryCategoryMeta,
   type GalleryPhotoItem,
 } from '@/features/gallery/data';
 
@@ -131,8 +131,12 @@ import { cmsText } from '@/lib/cms/section-helpers';
  */
 export function GalleryExhibitionSection({
   cmsSection,
+  categories = [ALL_GALLERY_CATEGORY],
+  items = [],
 }: {
   cmsSection?: PublicPageSectionPayload;
+  categories?: readonly GalleryCategoryMeta[];
+  items?: readonly GalleryPhotoItem[];
 } = {}) {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -142,13 +146,19 @@ export function GalleryExhibitionSection({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const categoryMeta = useMemo(
-    () => getGalleryCategoryMeta(activeCategory),
-    [activeCategory]
+    () =>
+      categories.find((item) => item.id === activeCategory) ??
+      categories[0] ??
+      ALL_GALLERY_CATEGORY,
+    [categories, activeCategory]
   );
 
   const categoryPhotos = useMemo(
-    () => getPhotosByCategory(activeCategory),
-    [activeCategory]
+    () =>
+      activeCategory === 'all'
+        ? items
+        : items.filter((item) => item.category === activeCategory),
+    [items, activeCategory]
   );
 
   const pagination = useMemo(
@@ -271,6 +281,7 @@ export function GalleryExhibitionSection({
         </div>
 
         <GalleryCategoryNavigation
+          categories={categories}
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
         />
@@ -280,20 +291,33 @@ export function GalleryExhibitionSection({
           totalCount={pagination.totalItems}
         />
 
-        <AsymmetricGalleryGrid
-          photos={pagination.pageItems}
-          currentPage={pagination.currentPage}
-          onSelectPhoto={handleSelectPhoto}
-        />
+        {pagination.pageItems.length > 0 ? (
+          <>
+            <AsymmetricGalleryGrid
+              photos={pagination.pageItems}
+              currentPage={pagination.currentPage}
+              onSelectPhoto={handleSelectPhoto}
+            />
 
-        <GalleryPagination
-          currentPage={pagination.currentPage}
-          totalPages={pagination.totalPages}
-          startIndex={pagination.startIndex}
-          endIndex={pagination.endIndex}
-          totalItems={pagination.totalItems}
-          onPageChange={handlePageChange}
-        />
+            <GalleryPagination
+              currentPage={pagination.currentPage}
+              totalPages={pagination.totalPages}
+              startIndex={pagination.startIndex}
+              endIndex={pagination.endIndex}
+              totalItems={pagination.totalItems}
+              onPageChange={handlePageChange}
+            />
+          </>
+        ) : (
+          <div className="mx-auto my-8 max-w-md rounded-2xl border border-[#C99726]/25 bg-white/75 px-6 py-10 text-center dark:border-white/10 dark:bg-[#0D1A13]/80">
+            <p className="font-serif text-lg font-semibold text-[#063D29] dark:text-[#F4F0E8]">
+              No Photographs Published Yet
+            </p>
+            <p className="mt-1.5 text-xs text-[#454846] dark:text-[#C1C8C1]">
+              Photos added in the Takhlees Admin Gallery will appear here.
+            </p>
+          </div>
+        )}
       </div>
 
       <GalleryLightbox

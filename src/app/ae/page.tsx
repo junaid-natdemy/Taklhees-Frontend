@@ -14,7 +14,10 @@ import { ContactSection } from '@/components/sections/contact/contact-section';
 import { BusinessBriefingSection } from '@/components/sections/newsletter/business-briefing-section';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { getLandingBlogArticles } from '@/features/blog/data';
-import { getPublicPageContent } from '@/lib/api/pages';
+import {
+  getPublicDriftWallCards,
+  getPublicPageContent,
+} from '@/lib/api/pages';
 import { getPublicTestimonials } from '@/lib/api/testimonials';
 import { cmsText } from '@/lib/cms/section-helpers';
 import { buildCmsMetadata } from '@/lib/seo/cms-seo';
@@ -74,10 +77,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function UAEPage() {
-  const [articles, cms, testimonialsResult] = await Promise.all([
+  const [articles, cms, testimonialsResult, driftWallItems] = await Promise.all([
     getLandingBlogArticles(),
     getPublicPageContent('home'),
     getPublicTestimonials('UAE'),
+    getPublicDriftWallCards(),
   ]);
   const { seoTitle, seoDescription } = deriveHomeSeo(cms);
 
@@ -91,7 +95,10 @@ export default async function UAEPage() {
           faqItems: FAQ_ITEMS,
         })}
       />
-      <UAEHero cmsSection={cms?.sections?.hero} />
+      <UAEHero
+        cmsSection={cms?.sections?.hero}
+        driftWallItems={driftWallItems}
+      />
       <ImpactSection cmsSection={cms?.sections?.impact} />
       <EditorialShowcaseSection cmsSection={cms?.sections?.editorial_showcase} />
       <ServicesSection cmsSection={cms?.sections?.services_header} />

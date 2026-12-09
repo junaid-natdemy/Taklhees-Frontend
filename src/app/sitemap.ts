@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getBlogArticles } from '@/features/blog/data';
+import { getAllSitemapBlogArticles } from '@/features/blog/data';
 import { getPublicBranches } from '@/lib/api/branches';
 import { getPublicJobOpenings } from '@/lib/api/careers';
 import { getPublicPageContent } from '@/lib/api/pages';
@@ -35,7 +35,7 @@ function parseDateOrNow(iso: string | null | undefined, fallback: Date): Date {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const [articles, { branches }, { categories }, jobsRes, cmsPages] = await Promise.all([
-    getBlogArticles(),
+    getAllSitemapBlogArticles(),
     getPublicBranches(),
     getPublicServiceCategories(),
     getPublicJobOpenings({ page_size: 50 }),

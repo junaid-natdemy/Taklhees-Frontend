@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   CSSProperties,
   useCallback,
@@ -412,6 +413,90 @@ export function DriftWall({
     const isFeatured = item.featured;
     const toneBar = TONE_BAR_CLASS[item.tone ?? 'gold'];
 
+    const cardContent = (
+      <span
+        style={{
+          borderRadius: isFeatured ? `${radius + 4}px` : `${radius}px`,
+          margin: `${gap / 2}px`,
+        }}
+        className={cx(
+          'pointer-events-none absolute inset-0 block overflow-hidden',
+          isFeatured
+            ? 'border-2 border-[#E5C158]/45 dark:border-[#E5C158]/35 shadow-[0_14px_32px_rgba(4,42,23,0.18)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.65)]'
+            : 'border border-white/55 dark:border-white/15 shadow-[0_8px_22px_rgba(4,42,23,0.12)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.5)]',
+          'opacity-[var(--dw-dim)] [backface-visibility:hidden]',
+          !useCssDrift &&
+            'transition-[transform,opacity,box-shadow,border-color] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:opacity-100 group-[.is-active]/tile:border-[#E5C158]/75 group-[.is-active]/tile:[transform:translateZ(var(--dw-lift))] group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(4,42,23,0.38)] dark:group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(0,0,0,0.85)]'
+        )}
+      >
+        <Image
+          src={item.image}
+          alt={item.title ?? 'TAKHLEES UAE'}
+          fill
+          loading="eager"
+          decoding="async"
+          sizes="(max-width: 768px) 180px, 240px"
+          draggable={false}
+          className={cx(
+            'block h-full w-full select-none object-cover transition-transform duration-500 ease-out group-[.is-active]/tile:scale-[1.04]',
+            grayscale &&
+              '[filter:grayscale(var(--dw-gray))_saturate(1.05)] transition-[filter,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.15)]'
+          )}
+        />
+
+        {/* Glossy Bevel Reflection Highlight */}
+        <span
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60"
+          aria-hidden="true"
+        />
+
+        {/* Option 1: Emerald-Gold Architectural Scrim Overlay (always legible, zero boxes) */}
+        <span
+          aria-hidden="true"
+          className={cx(
+            'pointer-events-none absolute inset-x-0 bottom-0',
+            isWideCol
+              ? 'h-[64%] bg-gradient-to-t from-[#031F12]/[0.94] via-[#063A21]/[0.72] to-transparent'
+              : 'h-[72%] bg-gradient-to-t from-[#031F12]/[0.95] via-[#063A21]/[0.76] to-transparent'
+          )}
+        />
+
+        {/* Always-Visible Service Title Overlay */}
+        {item.title && (
+          <span
+            className={cx(
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end',
+              isWideCol ? 'px-3.5 pb-3' : 'px-2.5 pb-2'
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cx(
+                'mb-1 h-[2px] rounded-full bg-gradient-to-r transition-all duration-300',
+                toneBar,
+                isWideCol ? 'w-5 group-[.is-active]/tile:w-8' : 'w-3.5 group-[.is-active]/tile:w-6'
+              )}
+            />
+            {isWideCol && item.category && (
+              <span className="mb-0.5 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#F5DDA0]/95">
+                {item.category}
+              </span>
+            )}
+            <span
+              className={cx(
+                'block font-semibold text-[#FAF8F2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]',
+                isWideCol
+                  ? 'text-[12.5px] font-bold leading-snug tracking-[-0.01em]'
+                  : 'text-[10px] leading-[1.2] tracking-[-0.005em]'
+              )}
+            >
+              {item.title}
+            </span>
+          </span>
+        )}
+      </span>
+    );
+
     return (
       <div
         key={id}
@@ -421,92 +506,24 @@ export function DriftWall({
         style={{ height: `${colH + gap}px` }}
         className={cx(
           'group/tile relative block flex-none outline-none w-full',
+          item.href && 'cursor-pointer',
           !useCssDrift && '[transform-style:preserve-3d]',
           activeId === id && 'is-active',
           !useCssDrift && (isFeatured ? 'z-20 [transform:translateZ(18px)]' : 'z-10')
         )}
       >
-        <span
-          style={{
-            borderRadius: isFeatured ? `${radius + 4}px` : `${radius}px`,
-            margin: `${gap / 2}px`,
-          }}
-          className={cx(
-            'pointer-events-none absolute inset-0 block overflow-hidden',
-            isFeatured
-              ? 'border-2 border-[#E5C158]/45 dark:border-[#E5C158]/35 shadow-[0_14px_32px_rgba(4,42,23,0.18)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.65)]'
-              : 'border border-white/55 dark:border-white/15 shadow-[0_8px_22px_rgba(4,42,23,0.12)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.5)]',
-            'opacity-[var(--dw-dim)] [backface-visibility:hidden]',
-            !useCssDrift &&
-              'transition-[transform,opacity,box-shadow,border-color] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:opacity-100 group-[.is-active]/tile:border-[#E5C158]/75 group-[.is-active]/tile:[transform:translateZ(var(--dw-lift))] group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(4,42,23,0.38)] dark:group-[.is-active]/tile:shadow-[0_24px_60px_-10px_rgba(0,0,0,0.85)]'
-          )}
-        >
-          <Image
-            src={item.image}
-            alt={item.title ?? 'TAKHLEES UAE'}
-            fill
-            loading="eager"
-            decoding="async"
-            sizes="(max-width: 768px) 180px, 240px"
-            draggable={false}
-            className={cx(
-              'block h-full w-full select-none object-cover transition-transform duration-500 ease-out group-[.is-active]/tile:scale-[1.04]',
-              grayscale &&
-                '[filter:grayscale(var(--dw-gray))_saturate(1.05)] transition-[filter,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.15)]'
-            )}
-          />
-
-          {/* Glossy Bevel Reflection Highlight */}
-          <span
-            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60"
-            aria-hidden="true"
-          />
-
-          {/* Option 1: Emerald-Gold Architectural Scrim Overlay (always legible, zero boxes) */}
-          <span
-            aria-hidden="true"
-            className={cx(
-              'pointer-events-none absolute inset-x-0 bottom-0',
-              isWideCol
-                ? 'h-[64%] bg-gradient-to-t from-[#031F12]/[0.94] via-[#063A21]/[0.72] to-transparent'
-                : 'h-[72%] bg-gradient-to-t from-[#031F12]/[0.95] via-[#063A21]/[0.76] to-transparent'
-            )}
-          />
-
-          {/* Always-Visible Service Title Overlay */}
-          {item.title && (
-            <span
-              className={cx(
-                'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end',
-                isWideCol ? 'px-3.5 pb-3' : 'px-2.5 pb-2'
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cx(
-                  'mb-1 h-[2px] rounded-full bg-gradient-to-r transition-all duration-300',
-                  toneBar,
-                  isWideCol ? 'w-5 group-[.is-active]/tile:w-8' : 'w-3.5 group-[.is-active]/tile:w-6'
-                )}
-              />
-              {isWideCol && item.category && (
-                <span className="mb-0.5 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#F5DDA0]/95">
-                  {item.category}
-                </span>
-              )}
-              <span
-                className={cx(
-                  'block font-semibold text-[#FAF8F2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]',
-                  isWideCol
-                    ? 'text-[12.5px] font-bold leading-snug tracking-[-0.01em]'
-                    : 'text-[10px] leading-[1.2] tracking-[-0.005em]'
-                )}
-              >
-                {item.title}
-              </span>
-            </span>
-          )}
-        </span>
+        {item.href ? (
+          <Link
+            href={item.href}
+            tabIndex={!isPrimaryCopy ? -1 : undefined}
+            aria-label={item.title ?? 'Explore UAE service'}
+            className="absolute inset-0 block"
+          >
+            {cardContent}
+          </Link>
+        ) : (
+          cardContent
+        )}
       </div>
     );
   };

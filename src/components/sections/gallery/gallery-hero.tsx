@@ -6,7 +6,7 @@ import {
   type StackSpreadCard,
 } from '@/components/ui/stack-spread-stage';
 import { ThemeImage } from '@/components/ui/theme-image';
-import { TAKHLEES_GALLERY_HERO_ITEMS } from '@/features/gallery/data';
+import type { GalleryPhotoItem } from '@/features/gallery/data';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
 
@@ -88,24 +88,32 @@ const SPATIAL_CONSTELLATION: readonly CardGeometry[] = [
   },
 ] as const;
 
-const GALLERY_HERO_CARDS: readonly StackSpreadCard[] =
-  TAKHLEES_GALLERY_HERO_ITEMS.slice(0, SPATIAL_CONSTELLATION.length).map(
-    (item, idx) => {
-      const geom = SPATIAL_CONSTELLATION[idx % SPATIAL_CONSTELLATION.length];
-      return {
-        item: {
-          src: item.src,
-          alt: item.alt,
-          objectPosition: item.objectPosition,
-        },
-        linearOffset: geom.linearOffset,
-        linearRotate: geom.linearRotate,
-        target: geom.target,
-        targetSm: geom.targetSm,
-        z: geom.z,
-      };
-    }
-  );
+function buildHeroCards(
+  items: readonly GalleryPhotoItem[]
+): readonly StackSpreadCard[] {
+  if (items.length === 0) return [];
+  const featured = items.filter((item) => item.isFeatured);
+  // Always supply 8 cards for the 8-card constellation: featured first, pad if needed
+  const pool =
+    featured.length >= SPATIAL_CONSTELLATION.length
+      ? featured
+      : [...featured, ...items.filter((item) => !item.isFeatured)];
+  return pool.slice(0, SPATIAL_CONSTELLATION.length).map((item, idx) => {
+    const geom = SPATIAL_CONSTELLATION[idx % SPATIAL_CONSTELLATION.length];
+    return {
+      item: {
+        src: item.src,
+        alt: item.alt,
+        objectPosition: item.objectPosition,
+      },
+      linearOffset: geom.linearOffset,
+      linearRotate: geom.linearRotate,
+      target: geom.target,
+      targetSm: geom.targetSm,
+      z: geom.z,
+    };
+  });
+}
 
 function GalleryHeroBackdrop() {
   return (
@@ -210,9 +218,12 @@ function GalleryHeroBottomWave() {
  */
 export function GalleryHero({
   cmsSection,
+  items = [],
 }: {
   cmsSection?: PublicPageSectionPayload;
+  items?: readonly GalleryPhotoItem[];
 } = {}) {
+  const heroCards = buildHeroCards(items);
   const initialHeadline = cmsText(
     cmsSection,
     'initial_headline',
@@ -221,7 +232,7 @@ export function GalleryHero({
 
   return (
     <StackSpreadStage
-      cards={GALLERY_HERO_CARDS}
+      cards={heroCards}
       initialEyebrow={cmsText(
         cmsSection,
         'initial_eyebrow',

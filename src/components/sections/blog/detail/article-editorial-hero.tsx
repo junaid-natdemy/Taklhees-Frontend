@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, ChevronRight, Clock, Home } from 'lucide-react';
 import { ThemeImage } from '@/components/ui/theme-image';
+import { ArticleReadStatus } from '@/components/sections/blog/article-read-status';
 import type { BlogArticle } from '@/features/blog/types';
 
 const FALLBACK_ARTICLE_IMAGE = '/images/services/pro-service.webp';
@@ -223,15 +224,17 @@ export function ArticleEditorialHero({ article }: ArticleEditorialHeroProps) {
               </span>
             )}
 
-            {article.readingTimeMinutes > 0 && (
-              <span className="inline-flex items-center gap-1.5">
-                <Clock
-                  className="h-4 w-4 text-[#146736] dark:text-[#6EE7A8]"
-                  aria-hidden="true"
-                />
-                <span>{article.readingTimeMinutes} min read</span>
-              </span>
-            )}
+            <span className="inline-flex items-center gap-1.5">
+              <Clock
+                className="h-4 w-4 text-[#146736] dark:text-[#6EE7A8]"
+                aria-hidden="true"
+              />
+              <ArticleReadStatus
+                slug={article.slug}
+                fallbackMinutes={article.readingTimeMinutes}
+                markReadOnMount
+              />
+            </span>
 
             {article.updatedAt && (
               <span className="text-xs text-[#6B726D] dark:text-white/55">

@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { LiquidSelect } from '@/components/admin/ui/liquid-select';
+import { GalleryImageCropper } from '@/components/admin/gallery/gallery-image-cropper';
 import { useServiceMutations } from '@/hooks/useServices';
 import { getApiErrorMessage } from '@/lib/axios';
 import type {
@@ -234,6 +235,10 @@ export function ServiceItemFormDrawer({
   const [stepTitle, setStepTitle] = React.useState('');
   const [stepDesc, setStepDesc] = React.useState('');
   const [imageFile, setImageFile] = React.useState<File | null>(null);
+  const [cropTarget, setCropTarget] = React.useState<{
+    src: string;
+    fileName: string;
+  } | null>(null);
   const [imagePreviewUrl, setImagePreviewUrl] = React.useState<string | null>(
     null
   );
@@ -649,10 +654,12 @@ export function ServiceItemFormDrawer({
                               className="sr-only"
                               onChange={(e) => {
                                 const file = e.target.files?.[0];
+                                e.target.value = '';
                                 if (!file) return;
-                                setImageFile(file);
-                                setRemoveExistingImage(false);
-                                setImagePreviewUrl(URL.createObjectURL(file));
+                                setCropTarget({
+                                  src: URL.createObjectURL(file),
+                                  fileName: file.name,
+                                });
                               }}
                             />
                           </label>
@@ -989,6 +996,23 @@ export function ServiceItemFormDrawer({
                 </button>
               </div>
             </form>
+
+            <GalleryImageCropper
+              open={Boolean(cropTarget)}
+              imageSrc={cropTarget?.src ?? ''}
+              fileName={cropTarget?.fileName}
+              outputWidth={1600}
+              outputHeight={1000}
+              frameLabel="Exact 16:10 Service Hero Frame"
+              applyLabel="Apply 16:10 Crop"
+              onCancel={() => setCropTarget(null)}
+              onCropComplete={(croppedFile, croppedUrl) => {
+                setImageFile(croppedFile);
+                setRemoveExistingImage(false);
+                setImagePreviewUrl(croppedUrl);
+                setCropTarget(null);
+              }}
+            />
           </m.div>
         </m.div>
       ) : null}

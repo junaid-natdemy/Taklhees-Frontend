@@ -21,6 +21,7 @@ import {
   type LiquidSelectOption,
 } from '@/components/admin/ui/liquid-select';
 import { BranchImageFramer } from '@/components/admin/branches/branch-image-framer';
+import { GalleryImageCropper } from '@/components/admin/gallery/gallery-image-cropper';
 import { WorkingHoursPicker } from '@/components/admin/branches/working-hours-picker';
 import {
   DEFAULT_BRANCH_SERVICES,
@@ -232,12 +233,19 @@ function BranchFormModalContent({
     };
   }, [isSubmitting, onClose]);
 
+  const [cropTarget, setCropTarget] = React.useState<{
+    src: string;
+    fileName: string;
+  } | null>(null);
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
-    setSelectedFile(file);
-    const objectUrl = URL.createObjectURL(file);
-    setPreviewUrl(objectUrl);
+    setCropTarget({
+      src: URL.createObjectURL(file),
+      fileName: file.name,
+    });
   };
 
   const toggleService = (serviceId: string) => {
@@ -785,6 +793,22 @@ function BranchFormModalContent({
           </div>
         </form>
       </div>
+
+      <GalleryImageCropper
+        open={Boolean(cropTarget)}
+        imageSrc={cropTarget?.src ?? ''}
+        fileName={cropTarget?.fileName}
+        outputWidth={1600}
+        outputHeight={900}
+        frameLabel="Exact 16:9 Branch Card Frame"
+        applyLabel="Apply 16:9 Crop"
+        onCancel={() => setCropTarget(null)}
+        onCropComplete={(croppedFile, croppedUrl) => {
+          setSelectedFile(croppedFile);
+          setPreviewUrl(croppedUrl);
+          setCropTarget(null);
+        }}
+      />
     </div>,
     document.body
   );

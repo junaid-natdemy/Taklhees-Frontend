@@ -7,11 +7,7 @@
  * fabricated regulatory approvals.
  * =================================================================== */
 
-export type EvidenceCategoryKey =
-  | 'certifications'
-  | 'partnerships'
-  | 'recognition'
-  | 'client-trust';
+export type EvidenceCategoryKey = string;
 
 export interface EvidenceDocument {
   id: string;
@@ -24,7 +20,8 @@ export interface EvidenceDocument {
   issueDate: string;
   validUntil: string;
   refNo: string;
-  status: 'sample';
+  imageUrl?: string;
+  status: 'sample' | 'verified';
 }
 
 export interface EvidenceCategory {

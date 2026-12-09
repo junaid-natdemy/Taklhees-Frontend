@@ -5069,3 +5069,345 @@ This document is the **single source of truth** for all architectural, database,
   - Normalized those 52 card/surface declarations to lightweight `blur(10px) saturate(1.25)` (removing `contrast()` / `brightness()` passes and reducing blur radius) while keeping `.nav-uae-pill` and `.nav-in-pill` at full `blur(24px)` and preserving all specular `::before` glass rim highlights and gradients.
 * **Verification & Proof:**
   - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #292 — End-to-End Gallery Portal (`/admin/gallery` + Live `/ae/gallery` + Revalidation)
+* **Date & Time:** 2026-12-08 16:45 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/lib/api/gallery.ts`
+  - `frontend-takhlees/src/app/api/revalidate/gallery/route.ts`
+  - `frontend-takhlees/src/features/gallery/data.ts`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-category-navigation.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-exhibition-section.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-hero.tsx`
+  - `frontend-takhlees/src/app/ae/gallery/page.tsx`
+  - `frontend-takhlees/src/types/gallery.types.ts`
+  - `frontend-takhlees/src/schemas/gallery.schema.ts`
+  - `frontend-takhlees/src/services/gallery.service.ts`
+  - `frontend-takhlees/src/hooks/useGallery.ts`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-category-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-item-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-manager.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/gallery/page.tsx`
+* **Changes Applied:**
+  - Built `/api/v1/gallery/` public SSR/ISR integration (`getPublicGalleryData` + `/api/revalidate/gallery`) and wired live DB categories & photos into `GalleryHero` and `GalleryExhibitionSection` on `/ae/gallery` with graceful static fallback.
+  - Built `/admin/gallery` with Photos & Categories tabs, search, category & visibility filters, `Load More / Show Less`, multipart image upload with focal-point presets, `Eye` detail modals, liquid-glass `Edit` & `Delete` buttons, and automatic ISR revalidation on mutations.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+  - `GET http://127.0.0.1:8000/api/v1/gallery/` verified returning `4` categories and `30` items.
+
+---
+
+### Entry #293 — Remove Hardcoded Static Gallery Data (`100%` DB-Driven `/ae/gallery`)
+* **Date & Time:** 2026-12-08 16:50 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/features/gallery/data.ts`
+  - `frontend-takhlees/src/lib/api/gallery.ts`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-category-navigation.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-hero.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-exhibition-section.tsx`
+* **Problem Description:**
+  - `TAKHLEES_GALLERY_ITEMS` and `GALLERY_CATEGORIES` remained in `src/features/gallery/data.ts` as fallback data, which could display static mock items if the DB were empty or unreachable.
+* **Changes Applied:**
+  - Removed `TAKHLEES_GALLERY_ITEMS` and `GALLERY_CATEGORIES` from `src/features/gallery/data.ts`, keeping only TypeScript interfaces, `ALL_GALLERY_CATEGORY`, `GALLERY_PAGE_SIZE`, and `paginateGallery`.
+  - Updated `getPublicGalleryData`, `GalleryHero`, `GalleryCategoryNavigation`, and `GalleryExhibitionSection` to be `100%` DB-driven and render a clean `"No Photographs Published Yet"` empty state when the DB has `0` published items.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #294 — Enable `gallery` in `LIVE_ADMIN_MODULES` Sidebar Navigation
+* **Date & Time:** 2026-12-08 16:54 (IST)
+* **Scope:** `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+* **Problem Description:**
+  - `'gallery'` was not yet added to `LIVE_ADMIN_MODULES`, so clicking Gallery in the Admin sidebar did not navigate to `/admin/gallery`.
+* **Changes Applied:**
+  - Added `'gallery'` to `LIVE_ADMIN_MODULES` in `admin-capsule-sidebar.tsx`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #295 — Fix `/admin/gallery` Trailing-Slash Redirect Error
+* **Date & Time:** 2026-12-08 16:58 (IST)
+* **Scope:** `frontend-takhlees/src/services/gallery.service.ts`
+* **Problem Description:**
+  - `Next.js` rewrite/proxy stripped the trailing slash on `/api/v1/gallery/admin/items/` and `/categories/`, causing Django `APPEND_SLASH` to issue a `301` redirect and break authenticated requests (`Could not load gallery photos from Django API`).
+* **Changes Applied:**
+  - Updated `galleryService` endpoints to omit trailing slashes (`/gallery/admin/categories`, `/gallery/admin/items`), matching `branchService` and `serviceService`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #296 — Bypass Cached `301` on Gallery Admin Endpoints via Clean `/admin/photos` & `/admin/category-list`
+* **Date & Time:** 2026-12-08 17:04 (IST)
+* **Scope:** `frontend-takhlees/src/services/gallery.service.ts`
+* **Problem Description:**
+  - Chrome's permanent HTTP `301` cache for XHR URLs kept intercepting `/gallery/admin/items` and `/gallery/admin/categories` even after adding no-slash Django URLs.
+* **Changes Applied:**
+  - Switched `galleryService` list/create calls to `/gallery/admin/photos` and `/gallery/admin/category-list` (fresh no-slash routes that never returned a `301`).
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #297 — WhatsApp-Style Interactive 4:3 Crop, Rotate & Flip Editor for Admin Gallery
+* **Date & Time:** 2026-12-08 17:10 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/gallery/gallery-image-cropper.tsx`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-item-form-drawer.tsx`
+* **Problem Description:**
+  - Gallery photo uploads only offered static focal-point presets (`object_position`), without exact `4:3` cropping, zooming, rotation, or horizontal/vertical flip matching the live `/ae/gallery` exhibition frame.
+* **Changes Applied:**
+  - Built `GalleryImageCropper` (`src/components/admin/gallery/gallery-image-cropper.tsx`): interactive `aspect-[4/3]` viewport with rule-of-thirds grid, pointer drag/pan clamping, `1x–3x` slider & wheel zoom, `-90°`/`+90°` rotation, horizontal/vertical flip toggles, reset, and high-res `1600×1200` WebP canvas export (`File`).
+  - Integrated `GalleryImageCropper` into `GalleryItemFormDrawer` so picking a new photo opens the 4:3 cropper automatically and existing photos show a `Crop / Rotate / Flip` button alongside an exact `4:3` exhibition frame preview.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #298 — Enforce Exact 8 Hero Featured Photos (`min=8, max=8`) & 1-Click Swap Modal
+* **Date & Time:** 2026-12-08 17:16 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/services/gallery.service.ts`
+  - `frontend-takhlees/src/hooks/useGallery.ts`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-manager.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-hero.tsx`
+* **Problem Description:**
+  - `GalleryHero` displays an exact 8-card spatial constellation, so Hero Featured photos needed a strict minimum and maximum of `8` with a smooth way to swap photos without dropping below or exceeding `8`.
+* **Changes Applied:**
+  - Added `galleryService.swapFeatured` + `useGalleryMutations().swapFeatured` calling `POST /api/v1/gallery/admin/photos/swap-featured`.
+  - Updated `GalleryManager` to display `Hero Featured: {featuredCount}/8`, prevent dropping below `8` on unfeature, and open a 1-click **"Replace a Featured Photo"** thumbnail grid modal when featuring a `Standard` photo while `8/8` are already active.
+  - Updated `buildHeroCards` in `GalleryHero` to always select the 8 featured photos (padding from published items if ever needed).
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #299 — Tight Gallery Field Character Limits & Max 6 Active Category Tabs
+* **Date & Time:** 2026-12-08 17:24 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/schemas/gallery.schema.ts`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-category-navigation.tsx`
+  - `frontend-takhlees/src/components/admin/gallery/gallery-manager.tsx`
+* **Problem Description:**
+  - Long category titles/descriptions, long photo titles, or unlimited active category tabs could overflow or break responsive layout on `/ae/gallery`.
+* **Changes Applied:**
+  - Tightened `GALLERY_FIELD_LIMITS` (`categoryTitle: 28`, `categoryDescription: 140`, `itemTitle: 60`, `itemAltText: 160`) and added `MAX_ACTIVE_GALLERY_CATEGORIES = 6`.
+  - Added `sm:flex-wrap` to `GalleryCategoryNavigation` so tabs wrap cleanly on tablet/desktop viewports.
+  - Added `Active Tabs: X/6` pill and activation guard in `GalleryManager`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #300 — End-to-End Blog Portal (`/admin/blog` + Live PostgreSQL `/ae/blog` & `/ae/blog/[slug]`)
+* **Date & Time:** 2026-12-08 17:38 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/features/blog/data.ts`
+  - `frontend-takhlees/src/app/api/revalidate/blog/route.ts`
+  - `frontend-takhlees/src/types/blog.types.ts`
+  - `frontend-takhlees/src/schemas/blog.schema.ts`
+  - `frontend-takhlees/src/services/blog.service.ts`
+  - `frontend-takhlees/src/hooks/useBlog.ts`
+  - `frontend-takhlees/src/components/admin/blog/blog-detail-modal.tsx`
+  - `frontend-takhlees/src/components/admin/blog/blog-category-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/blog/blog-post-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/blog/blog-manager.tsx`
+  - `frontend-takhlees/src/app/admin/(workspace)/blog/page.tsx`
+  - `frontend-takhlees/src/components/admin/admin-capsule-sidebar.tsx`
+* **Changes Applied:**
+  - Removed hardcoded `UAE_BLOG_ARTICLES` from `src/features/blog/data.ts` and wired `getBlogArticles` / `getBlogArticleBySlug` directly to Django `/api/v1/blog/articles/` with `next: { tags: ['blog'], revalidate: 300 }` + `/api/revalidate/blog`.
+  - Built `/admin/blog` (`BlogManager`, `BlogCategoryFormDrawer`, 4-tab `BlogPostFormDrawer` with structured block builder, cover image upload, character limits, `Load More / Show Less`, `Eye` detail modals, and liquid-glass `Edit` / `Delete` actions) and enabled `'blog'` in `LIVE_ADMIN_MODULES`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #301 — Human-Friendly Page Dropdown for Blog `inline-cta` Blocks
+* **Date & Time:** 2026-12-08 17:42 (IST)
+* **Scope:** `frontend-takhlees/src/components/admin/blog/blog-post-form-drawer.tsx`
+* **Problem Description:**
+  - The `inline-cta` block editor asked non-technical admins to type a raw URL route (e.g. `/ae/contact`).
+* **Changes Applied:**
+  - Replaced the raw route input with a `LiquidSelect` dropdown (`CTA_PAGE_OPTIONS`: `Contact Us Page`, `Services Directory`, `UAE Branches`, `About Takhlees`, `Career & Jobs`, `Gallery`, `Blog & Insights`, `UAE Home Page`) alongside editable `CTA Heading`, `Button Text`, and `Short description`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` warnings and `0` errors.
+
+---
+
+### Entry #302 — Always-3 Featured Insights Guard, 1-Click Swap Modal & Dynamic Hero Selection (`BlogManager` & `BlogEditorialHero`)
+* **Date & Time:** 2026-12-08 17:45 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/features/blog/types.ts`
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+  - `frontend-takhlees/src/services/blog.service.ts`
+  - `frontend-takhlees/src/hooks/useBlog.ts`
+  - `frontend-takhlees/src/components/admin/blog/blog-manager.tsx`
+* **Problem Description:**
+  - `BlogEditorialHero` previously selected its 3-card `Featured Insights` showcase using hardcoded category names (`Business Setup`, `Visa Services`, `CCTV Permit`) instead of the CMS `isFeatured` flag, and `/admin/blog` allowed fewer or more than `3` featured articles.
+* **Changes Applied:**
+  - Added `isFeatured?: boolean` to `BlogArticle` and updated `selectFeaturedTrio()` in `blog-editorial-hero.tsx` to prioritize `articles.filter((a) => a.isFeatured)` (placing `[0]` in `center`, `[1]` in `left`, `[2]` in `right`, and padding from non-featured only if `< 3`).
+  - Added `blogService.swapFeatured(replaceId, withId)` (`POST /api/v1/blog/admin/posts/swap-featured`) and `swapFeatured` mutation in `useBlogMutations()`.
+  - Updated `BlogManager` to display `Featured: {featuredCount}/3`, block unfeaturing below `3` with an explanatory toast, require publishing before featuring, and open a 1-click **"Replace a Featured Insight"** modal showing the 3 active featured articles when clicking `Standard` on another published article.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #303 — Inline Content Image Block Uploader (`BlogPostFormDrawer` & `blogService`)
+* **Date & Time:** 2026-12-08 17:55 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/services/blog.service.ts`
+  - `frontend-takhlees/src/components/admin/blog/blog-post-form-drawer.tsx`
+* **Problem Description:**
+  - Inline `image` blocks inside blog article bodies (`blocks[]` with `type: 'image'`) had no editor UI or `+ Image` button in `BlogPostFormDrawer`, preventing admins from uploading, replacing, or captioning inline section images.
+* **Changes Applied:**
+  - Added `blogService.uploadInlineImage(file)` posting multipart form data to `/api/v1/blog/admin/upload-image`.
+  - Added `+ Image` to the `Add Block` toolbar in `BlogPostFormDrawer` and implemented the `block.type === 'image'` card with live thumbnail preview, direct **Upload / Replace Image** file picker, loading state, **Alt Text**, and **Caption** inputs.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #304 — Admin Blog Metadata Cleanup & LocalStorage Relative Read-Time Tracker (`/admin/blog` & `/ae/blog`)
+* **Date & Time:** 2026-12-08 18:10 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/blog/blog-manager.tsx`
+  - `frontend-takhlees/src/components/admin/blog/blog-detail-modal.tsx`
+  - `frontend-takhlees/src/components/sections/blog/article-read-status.tsx`
+  - `frontend-takhlees/src/components/sections/blog/detail/article-editorial-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-editorial-hero.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-showcase-section.tsx`
+  - `frontend-takhlees/src/components/sections/blog/blog-archive-client.tsx`
+* **Problem Description:**
+  - `/admin/blog` displayed technical `blocks / sections` counts and static `8 min` reading time labels that were confusing for non-technical admins, while the public blog pages only showed static reading time instead of when the visitor actually read the article.
+* **Changes Applied:**
+  - Removed `blocks / sections` counts and `reading_time_minutes` badges from `BlogManager` rows, the Featured Swap modal, and `BlogPostDetailModal`.
+  - Created `ArticleReadStatus` (`article-read-status.tsx`) backed by `localStorage` (`takhlees_blog_read_history_v1`, no login required): entering `/ae/blog/[slug]` records the timestamp and shows `Just now read`, then dynamically updates across `/ae/blog` and `/ae/blog/[slug]` to `Xm ago read`, `Xh ago read`, `Xd ago read`, `Xmo ago read`, or `Xy ago read` (falling back to `{readingTimeMinutes} min read` if unread).
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #305 — AI Smart Fill System, Remaining Steps Checklist & Auto-Calculated Reading Time (`BlogPostFormDrawer`)
+* **Date & Time:** 2026-12-08 20:10 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/lib/blog-ai-import.ts`
+  - `frontend-takhlees/src/schemas/blog.schema.ts`
+  - `frontend-takhlees/src/components/admin/blog/blog-post-form-drawer.tsx`
+* **Problem Description:**
+  - Creating structured editorial articles manually across 4 tabs was time-consuming for non-technical admins, and manual `Read Time (min)` input was unnecessary.
+* **Changes Applied:**
+  - Created `blog-ai-import.ts` containing `MASTER_BLOG_PROMPT` (with `<<<TAKHLEES_BLOG_START>>>` and `<<<TAKHLEES_BLOG_END>>>` sentinel boundaries), `parseBlogAiOutput()` (handles extra chatter, cut-off/wrong pastes, markdown fences, smart quotes, trailing commas, hallucinated image URL stripping, CTA/icon whitelisting, table column normalization, and field clamping), and `calculateReadingTimeMinutes()`.
+  - Updated `BlogPostFormDrawer` with **Copy AI Blog Prompt** + **AI Smart Fill** paste box (with overwrite confirmation), a **Remaining Steps Before Publishing** checklist (with inline Category selector, direct Cover upload, and direct Inline Image upload buttons), and removed the manual `Read Time (min)` input in favor of silent word-count calculation on submit.
+* **Verification & Proof:**
+  - `npm run type-check`, `npm run lint` (`0` errors/warnings), and `npx tsx` edge-case assertions (`ALL_EDGE_CASES_PASSED`) all passed cleanly.
+
+---
+
+### Entry #306 — Blog Article Scheduler (`BlogPostFormDrawer` & `BlogManager` `Scheduled` Tab)
+* **Date & Time:** 2026-12-08 21:08 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/lib/blog-schedule.ts`
+  - `frontend-takhlees/src/types/blog.types.ts`
+  - `frontend-takhlees/src/schemas/blog.schema.ts`
+  - `frontend-takhlees/src/components/admin/blog/blog-post-form-drawer.tsx`
+  - `frontend-takhlees/src/components/admin/blog/blog-manager.tsx`
+* **Problem Description:**
+  - Admins needed a LinkedIn/Instagram-style scheduler to queue blog articles for future publication, view all scheduled posts in one place, and edit both schedule time and article content before going live.
+* **Changes Applied:**
+  - Created `blog-schedule.ts` with local-to-UTC `datetime-local` conversion, quick schedule presets (*Tomorrow 9:00 AM*, *In 3 Days*, *Next Monday*), formatted schedule labels, and live countdown helpers.
+  - Added a 3-mode **Publishing** bar (**Publish Now** | **Schedule** | **Save as Draft**) with date/time picker and quick presets inside `BlogPostFormDrawer`, dynamically updating the submit CTA to **Schedule Article** / **Update Schedule**.
+  - Added a dedicated **`Scheduled (N)`** tab and **Quick Reschedule** modal in `BlogManager` featuring **Reschedule**, **Publish Now**, **Edit Article**, **Draft**, and **Delete** actions, plus `Scheduled` status badges in the Articles list.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #307 — SEO-Only (Unlisted) Blog Articles Toggle & Sitemap Inclusion (`/admin/blog` & `sitemap.ts`)
+* **Date & Time:** 2026-12-08 22:15 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/features/blog/{types.ts,data.ts}`
+  - `frontend-takhlees/src/app/sitemap.ts`
+  - `frontend-takhlees/src/app/ae/blog/[slug]/page.tsx`
+  - `frontend-takhlees/src/types/blog.types.ts`
+  - `frontend-takhlees/src/schemas/blog.schema.ts`
+  - `frontend-takhlees/src/services/blog.service.ts`
+  - `frontend-takhlees/src/components/admin/blog/{blog-post-form-drawer.tsx,blog-manager.tsx}`
+* **Problem Description:**
+  - Client needed certain SEO-targeted articles to be accessible via direct URL (`/ae/blog/[slug]`) and indexed in `sitemap.xml` for Google Search, without appearing in the `/ae/blog` or homepage UI.
+* **Changes Applied:**
+  - Added `getAllSitemapBlogArticles()` (`?include_unlisted=1`) for `sitemap.ts` and `generateStaticParams()`, while keeping `getBlogArticles()` strictly filtered to `show_in_listing=True`.
+  - Added the **`Show in /ae/blog Listing`** toggle in `BlogPostFormDrawer` (automatically guarding `is_featured` when `OFF`) and an **`SEO-Only`** badge in `BlogManager`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #308 — Contact Enquiries & Service Proposals Full-Stack Integration (`/api/contact`, `/api/proposals`, `/admin/contact`, `/admin/proposals`)
+* **Date & Time:** 2026-12-08 22:45 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/app/api/contact/route.ts`
+  - `frontend-takhlees/src/app/api/proposals/route.ts`
+  - `frontend-takhlees/src/components/sections/services/service-requirements-proposal.tsx`
+  - `frontend-takhlees/src/types/enquiry.types.ts`
+  - `frontend-takhlees/src/services/enquiry.service.ts`
+  - `frontend-takhlees/src/hooks/useEnquiries.ts`
+  - `frontend-takhlees/src/components/admin/enquiries/{contact-manager.tsx,proposals-manager.tsx,enquiry-detail-modal.tsx}`
+  - `frontend-takhlees/src/app/admin/(workspace)/{contact/page.tsx,proposals/page.tsx}`
+* **Problem Description:**
+  - Public Contact and Service Proposal forms posted to a mocked `/api/contact` stub without persisting to Django/DB, and `/admin/contact` + `/admin/proposals` workspaces did not exist.
+* **Changes Applied:**
+  - Connected `/api/contact` to Django `/api/v1/enquiries/contact/submit/` and created `/api/proposals` forwarding multipart proposal requests & attachments to `/api/v1/enquiries/proposals/submit/` (updating `ServiceRequirementsProposal` to post to `/api/proposals`).
+  - Built separate `/admin/contact` (`ContactManager`) and `/admin/proposals` (`ProposalsManager`) CRM dashboards with KPI pills, status/priority filtering, search, `EnquiryDetailModal` (WhatsApp/Call/Email actions, downloadable attachments, status/priority/notes editing), and delete confirmation.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #309 — Branch Detail 3rd Section (`BranchContactSection`) & Briefing Subscribers (`/admin/newsletter`)
+* **Date & Time:** 2026-12-08 23:00 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/sections/branches/{branch-contact-section.tsx,index.ts}`
+  - `frontend-takhlees/src/app/ae/branches/[slug]/page.tsx`
+  - `frontend-takhlees/src/app/api/{contact,newsletter}/route.ts`
+  - `frontend-takhlees/src/{types/enquiry.types.ts,services/enquiry.service.ts,hooks/useEnquiries.ts,config/admin-nav.ts}`
+  - `frontend-takhlees/src/components/admin/{admin-capsule-sidebar.tsx,enquiries/contact-manager.tsx,enquiries/enquiry-detail-modal.tsx,enquiries/newsletter-manager.tsx}`
+  - `frontend-takhlees/src/app/admin/(workspace)/newsletter/page.tsx`
+* **Changes Applied:**
+  - Built `BranchContactSection` as Section 3 on `/ae/branches/[slug]`, automatically tagging enquiries with `branchName` & `branchSlug`, and added branch badges + branch filter dropdown to `/admin/contact` and `EnquiryDetailModal`.
+  - Connected `/api/newsletter` to Django, added `Briefing Subscribers` (`/admin/newsletter`) to the admin sidebar, and built `NewsletterManager` with KPIs, search, status filter, toggle, delete, and CSV export.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #310 — Home Hero DriftWall CMS (`/admin/hero-showcase`), Clickable Hero Cards & Service Picker
+* **Date & Time:** 2026-12-08 23:35 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/lib/api/pages.ts`, `src/app/ae/page.tsx`, `src/components/sections/uae-hero.tsx`, `src/components/ui/drift-wall.tsx`
+  - `frontend-takhlees/src/{types/driftwall.types.ts,services/driftwall.service.ts,hooks/useDriftWall.ts,config/admin-nav.ts}`
+  - `frontend-takhlees/src/components/admin/{admin-capsule-sidebar.tsx,hero/driftwall-manager.tsx,hero/driftwall-card-drawer.tsx}`
+  - `frontend-takhlees/src/app/admin/(workspace)/hero-showcase/page.tsx`
+* **Changes Applied:**
+  - Wired `UAEPage` → `UAEHero` → `DriftWall` to live Django data (`getPublicDriftWallCards`) with clickable `<Link>` tiles navigating to each card's chosen service/page.
+  - Built `/admin/hero-showcase` (`DriftWallManager` + `DriftWallCardDrawer`) grouped by all 3 hero columns (4 cards each), featuring `GalleryImageCropper`, character-capped Title/Badge inputs, Accent Tone pills, and a live **Destination Service Picker** populated from Service Categories, Services, and Core Pages.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+---
+
+### Entry #311 — Smooth Collapsible Vertical-Rail `Page Sections (N)` Sidebar (`PageSectionEditor`)
+* **Date & Time:** 2026-12-09 12:04 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/admin/content/page-section-editor.tsx`
+* **Problem Description:**
+  - On 5+ section pages (e.g. `/admin/content/about`, `/admin/content/home`), the left `Page Sections (N)` sidebar permanently occupied 4 of 12 grid columns, leaving less horizontal space for long repeater tables and image editors.
+* **Changes Applied:**
+  - Converted the `hasSidebar` 2-column layout to a smooth `lg:flex` layout (`360ms` cubic-bezier transition) with a collapse button in the `Page Sections (N)` header and a slim `46px` vertical rail trigger (`PanelLeftOpen` + vertical `Page Sections (N)` label + active section number badge) when collapsed, expanding the right form across the full remaining width while leaving 2–4 section top-tab pages (e.g. `/admin/content/services`) untouched.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.

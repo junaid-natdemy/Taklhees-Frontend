@@ -20,6 +20,7 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { ThemeImage } from '@/components/ui/theme-image';
+import { ArticleReadStatus } from '@/components/sections/blog/article-read-status';
 import type { BlogArticle } from '@/features/blog/types';
 
 export const BLOG_HERO_COPY = {
@@ -56,21 +57,15 @@ function selectFeaturedTrio(articles: readonly BlogArticle[]): {
     return { left: null, center: null, right: null };
   }
 
-  const center =
-    articles.find((a) => a.category === 'Business Setup') ?? articles[0];
-  const remaining = articles.filter((a) => a.id !== center.id);
-  const left =
-    remaining.find((a) => a.category === 'Visa Services') ??
-    remaining[0] ??
-    null;
-  const right =
-    remaining.find(
-      (a) => a.id !== left?.id && a.category === 'CCTV Permit'
-    ) ??
-    remaining.find((a) => a.id !== left?.id) ??
-    null;
+  const featured = articles.filter((a) => a.isFeatured);
+  const nonFeatured = articles.filter((a) => !a.isFeatured);
+  const pool = [...featured, ...nonFeatured];
 
-  return { left, center, right };
+  return {
+    center: pool[0] ?? null,
+    left: pool[1] ?? null,
+    right: pool[2] ?? null,
+  };
 }
 
 function BlogHeroBackdrop({
@@ -375,7 +370,10 @@ function FeaturedInsightCardContent({
               {article.readingTimeMinutes > 0 && (
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3 w-3 shrink-0 text-[#E5C158]" aria-hidden="true" />
-                  <span>{article.readingTimeMinutes} min read</span>
+                  <ArticleReadStatus
+                    slug={article.slug}
+                    fallbackMinutes={article.readingTimeMinutes}
+                  />
                 </span>
               )}
             </div>

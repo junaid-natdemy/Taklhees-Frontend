@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 
+const getDjangoOrigin = () =>
+  (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(
+    /\/+$/,
+    ''
+  );
+
 const newsletterSchema = z.object({
   email: z
     .string()
@@ -25,18 +31,42 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json(
+    const djangoRes = await fetch(
+      `${getDjangoOrigin()}/api/v1/enquiries/newsletter/subscribe/`,
       {
-        status: 'subscribed',
-        email: parsed.data.email,
-        message:
-          'You are subscribed to The Takhlees Business Briefing. Watch your inbox for curated UAE regulatory and business updates.',
-      },
-      { status: 201 }
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: parsed.data.email,
+          source: 'business-briefing',
+        }),
+      }
     );
+
+    const data = (await djangoRes.json().catch(() => ({}))) as Record<
+      string,
+      unknown
+    >;
+
+    if (!djangoRes.ok) {
+      return NextResponse.json(
+        {
+          message:
+            (typeof data.detail === 'string' && data.detail) ||
+            (typeof data.message === 'string' && data.message) ||
+            'Unable to process your subscription right now.',
+        },
+        { status: djangoRes.status }
+      );
+    }
+
+    return NextResponse.json(data, { status: djangoRes.status });
   } catch {
     return NextResponse.json(
-      { message: 'Unable to process your subscription right now. Please try again.' },
+      {
+        message:
+          'Unable to process your subscription right now. Please try again.',
+      },
       { status: 400 }
     );
   }

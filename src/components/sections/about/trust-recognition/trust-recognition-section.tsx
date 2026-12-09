@@ -17,6 +17,7 @@ import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import {
   EVIDENCE_CATEGORIES,
+  type EvidenceCategory,
   type EvidenceCategoryKey,
 } from './trust-recognition-data';
 import { EvidenceArchitecturalBackdrop } from './evidence-architectural-backdrop';
@@ -24,24 +25,63 @@ import { EvidenceEmeraldWave, EvidenceTopWave } from './evidence-emerald-wave';
 import { EvidenceDocumentDisplay } from './evidence-document-display';
 import { EvidenceArchiveIndex } from './evidence-archive-index';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
+import type { PublicTrustResponse } from '@/lib/api/trust';
 import { cmsText } from '@/lib/cms/section-helpers';
 
 export function TrustRecognitionSection({
   cmsSection,
+  trustData,
 }: {
   cmsSection?: PublicPageSectionPayload;
+  trustData?: PublicTrustResponse | null;
 } = {}) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useSectionInView(sectionRef, '150px');
 
-  const [activeCategory, setActiveCategory] =
-    useState<EvidenceCategoryKey>('certifications');
+  const isCmsVisible =
+    cmsText(cmsSection, 'show_section', 'true').toLowerCase() !== 'false';
+  const isTrustVisible = trustData ? trustData.show_section : true;
+
+  const resolvedCategories = useMemo<readonly EvidenceCategory[]>(() => {
+    if (trustData) {
+      return trustData.categories.map((cat) => ({
+        key: cat.slug,
+        label: cat.label,
+        documents: cat.documents.map((doc) => ({
+          id: String(doc.id),
+          categoryLabel: cat.label.toUpperCase(),
+          title: doc.title,
+          sampleLabel: doc.badge_label,
+          sampleStatement: doc.description,
+          issuer: doc.issuer,
+          description: doc.description,
+          issueDate: doc.issue_date,
+          validUntil: doc.valid_until,
+          refNo: doc.ref_no,
+          imageUrl: doc.image || undefined,
+          status: 'verified' as const,
+        })),
+      }));
+    }
+    return EVIDENCE_CATEGORIES;
+  }, [trustData]);
+
+  const [activeCategory, setActiveCategory] = useState<EvidenceCategoryKey>(
+    () => resolvedCategories[0]?.key ?? 'certifications'
+  );
   const [activeDocIndex, setActiveDocIndex] = useState(0);
 
+  const effectiveCategory = useMemo(() => {
+    if (resolvedCategories.some((c) => c.key === activeCategory)) {
+      return activeCategory;
+    }
+    return resolvedCategories[0]?.key ?? 'certifications';
+  }, [resolvedCategories, activeCategory]);
+
   const categoryData = useMemo(
-    () => EVIDENCE_CATEGORIES.find((c) => c.key === activeCategory),
-    [activeCategory]
+    () => resolvedCategories.find((c) => c.key === effectiveCategory),
+    [resolvedCategories, effectiveCategory]
   );
 
   const documents = useMemo(
@@ -49,7 +89,7 @@ export function TrustRecognitionSection({
     [categoryData]
   );
 
-  const activeDoc = documents[activeDocIndex] ?? null;
+  const activeDoc = documents[activeDocIndex] ?? documents[0] ?? null;
 
   const handleCategorySelect = useCallback((key: EvidenceCategoryKey) => {
     setActiveCategory(key);
@@ -61,9 +101,13 @@ export function TrustRecognitionSection({
   }, []);
 
   const categoryItems = useMemo(
-    () => EVIDENCE_CATEGORIES.map((c) => ({ key: c.key, label: c.label })),
-    []
+    () => resolvedCategories.map((c) => ({ key: c.key, label: c.label })),
+    [resolvedCategories]
   );
+
+  if (!isCmsVisible || !isTrustVisible || resolvedCategories.length === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -141,7 +185,7 @@ export function TrustRecognitionSection({
           >
             <EvidenceArchiveIndex
               categories={categoryItems}
-              activeCategory={activeCategory}
+              activeCategory={effectiveCategory}
               onSelect={handleCategorySelect}
             />
           </m.div>
@@ -157,8 +201,8 @@ export function TrustRecognitionSection({
                 : { duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }
             }
             role="tabpanel"
-            id={`evidence-panel-${activeCategory}`}
-            aria-labelledby={`evidence-tab-${activeCategory}`}
+            id={`evidence-panel-${effectiveCategory}`}
+            aria-labelledby={`evidence-tab-${effectiveCategory}`}
           >
             <EvidenceDocumentDisplay
               documents={documents}

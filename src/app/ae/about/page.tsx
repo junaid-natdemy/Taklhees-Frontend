@@ -9,6 +9,7 @@ import {
 } from '@/components/sections/about';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { getPublicPageContent } from '@/lib/api/pages';
+import { getPublicTrustData } from '@/lib/api/trust';
 import { cmsText } from '@/lib/cms/section-helpers';
 import { buildCmsMetadata } from '@/lib/seo/cms-seo';
 import { buildAboutJsonLd } from '@/lib/seo/structured-data';
@@ -53,7 +54,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const cms = await getPublicPageContent('about');
+  const [cms, trustData] = await Promise.all([
+    getPublicPageContent('about'),
+    getPublicTrustData(),
+  ]);
   const { seoTitle, seoDescription } = deriveAboutSeo(cms);
 
   return (
@@ -65,7 +69,10 @@ export default async function AboutPage() {
       <WhoWeAreSection cmsSection={cms?.sections?.who_we_are} />
       <WhatSetsUsApartSection cmsSection={cms?.sections?.what_sets_us_apart} />
       <OurStoryJourney cmsSection={cms?.sections?.our_story} />
-      <TrustRecognitionSection cmsSection={cms?.sections?.trust_recognition} />
+      <TrustRecognitionSection
+        cmsSection={cms?.sections?.trust_recognition}
+        trustData={trustData}
+      />
       <UaeWithinReachSection cmsSection={cms?.sections?.uae_within_reach} />
     </>
   );

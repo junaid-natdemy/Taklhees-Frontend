@@ -172,7 +172,7 @@ export function SampleCertificateSheet({
               {doc.categoryLabel}
             </p>
             <span className="mt-1.5 inline-block rounded-full border border-[#C9A45C]/50 bg-[#EFE6CE] px-2.5 py-0.5 text-[7px] font-semibold uppercase tracking-[0.16em] text-[#6B5733]">
-              Sample
+              {doc.status === 'verified' ? doc.sampleLabel : 'Sample'}
             </span>
             <div className="mt-3 w-4/5 space-y-1.5">
               <div className="h-[2px] w-full rounded bg-[#8C7E65]/25" />

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
 import { ThemeImage } from '@/components/ui/theme-image';
+import { ArticleReadStatus } from '@/components/sections/blog/article-read-status';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { useWarmImages } from '@/hooks/use-warm-images';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -188,7 +189,10 @@ function SupportingArticleCard({
                 className="h-3 w-3 text-[#087A42] dark:text-[#2EB04B]"
                 aria-hidden="true"
               />
-              <span>{article.readingTimeMinutes} min read</span>
+              <ArticleReadStatus
+                slug={article.slug}
+                fallbackMinutes={article.readingTimeMinutes}
+              />
             </span>
           </div>
 
@@ -678,10 +682,12 @@ export function BlogShowcaseSection({
                                   className="h-3.5 w-3.5 text-[#087A42] dark:text-[#2EB04B]"
                                   aria-hidden="true"
                                 />
-                                <span>
-                                  {pagination.featured.readingTimeMinutes} min
-                                  read
-                                </span>
+                                <ArticleReadStatus
+                                  slug={pagination.featured.slug}
+                                  fallbackMinutes={
+                                    pagination.featured.readingTimeMinutes
+                                  }
+                                />
                               </span>
                             </div>
 

@@ -424,12 +424,12 @@ export function ServiceRequirementsProposal({
         for (const file of attachments) {
           formData.append('attachments', file);
         }
-        response = await fetch('/api/contact', {
+        response = await fetch('/api/proposals', {
           method: 'POST',
           body: formData,
         });
       } else {
-        response = await fetch('/api/contact', {
+        response = await fetch('/api/proposals', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

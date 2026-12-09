@@ -153,12 +153,21 @@ function GlassDocumentPlate({
           isActive ? 'p-5 sm:p-6' : 'p-3.5 sm:p-4'
         )}
       >
-        <div className="h-full w-full rounded-[6px] shadow-[0_12px_26px_-8px_rgba(18,22,18,0.28)]">
-          <SampleCertificateSheet
-            doc={doc}
-            variant={isActive ? 'foreground' : 'secondary'}
-            className="h-full w-full"
-          />
+        <div className="h-full w-full overflow-hidden rounded-[6px] shadow-[0_12px_26px_-8px_rgba(18,22,18,0.28)]">
+          {doc.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={doc.imageUrl}
+              alt={doc.title}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <SampleCertificateSheet
+              doc={doc}
+              variant={isActive ? 'foreground' : 'secondary'}
+              className="h-full w-full"
+            />
+          )}
         </div>
       </div>
 

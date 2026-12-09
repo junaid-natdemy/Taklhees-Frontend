@@ -1,15 +1,11 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 
-const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB per file
-const MAX_ATTACHMENTS = 5;
-const ALLOWED_MIME_TYPES = new Set([
-  'application/pdf',
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-]);
-const ALLOWED_EXTENSIONS = /\.(pdf|jpe?g|png)$/i;
+const getDjangoOrigin = () =>
+  (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(
+    /\/+$/,
+    ''
+  );
 
 const contactSchema = z.object({
   name: z
@@ -33,9 +29,9 @@ const contactSchema = z.object({
     .trim()
     .min(1, 'Please select a country or nationality.')
     .max(64, 'Country is too long.'),
-  emirate: z.string().trim().max(64, 'Emirate is too long.').optional(),
+  branchName: z.string().trim().max(120).optional(),
+  branchSlug: z.string().trim().max(140).optional(),
   service: z.string().trim().max(180, 'Service name is too long.').optional(),
-  category: z.string().trim().max(140, 'Category is too long.').optional(),
   message: z
     .string()
     .trim()
@@ -61,98 +57,49 @@ function buildValidationErrorResponse(error: z.ZodError) {
 
 export async function POST(request: Request) {
   try {
-    const contentType = request.headers.get('content-type') ?? '';
-    let payload: Record<string, unknown> = {};
-    const attachmentNames: string[] = [];
-
-    if (contentType.includes('multipart/form-data')) {
-      const formData = await request.formData();
-      payload = {
-        name: String(formData.get('name') ?? ''),
-        email: String(formData.get('email') ?? ''),
-        phone: String(formData.get('phone') ?? ''),
-        country: String(formData.get('country') ?? ''),
-        emirate: formData.get('emirate')
-          ? String(formData.get('emirate'))
-          : undefined,
-        service: formData.get('service')
-          ? String(formData.get('service'))
-          : undefined,
-        category: formData.get('category')
-          ? String(formData.get('category'))
-          : undefined,
-        message: String(formData.get('message') ?? ''),
-      };
-
-      const files = formData
-        .getAll('attachments')
-        .filter((item): item is File => item instanceof File && item.size > 0);
-
-      if (files.length > MAX_ATTACHMENTS) {
-        return NextResponse.json(
-          {
-            errors: {
-              attachments: [
-                `You can attach up to ${MAX_ATTACHMENTS} files per request.`,
-              ],
-            },
-            message: `You can attach up to ${MAX_ATTACHMENTS} files per request.`,
-          },
-          { status: 400 }
-        );
-      }
-
-      for (const file of files) {
-        if (file.size > MAX_ATTACHMENT_BYTES) {
-          return NextResponse.json(
-            {
-              errors: {
-                attachments: [`"${file.name}" exceeds the 10 MB file limit.`],
-              },
-              message: `"${file.name}" exceeds the 10 MB file limit.`,
-            },
-            { status: 400 }
-          );
-        }
-
-        const hasValidMime = ALLOWED_MIME_TYPES.has(file.type.toLowerCase());
-        const hasValidExt = ALLOWED_EXTENSIONS.test(file.name);
-        if (!hasValidMime || !hasValidExt) {
-          return NextResponse.json(
-            {
-              errors: {
-                attachments: [
-                  `"${file.name}" must be a PDF, JPG, or PNG file.`,
-                ],
-              },
-              message: `"${file.name}" must be a PDF, JPG, or PNG file.`,
-            },
-            { status: 400 }
-          );
-        }
-
-        attachmentNames.push(file.name);
-      }
-    } else {
-      payload = (await request.json()) as Record<string, unknown>;
-    }
-
+    const payload = (await request.json()) as Record<string, unknown>;
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       return buildValidationErrorResponse(parsed.error);
     }
 
-    return NextResponse.json(
+    const djangoRes = await fetch(
+      `${getDjangoOrigin()}/api/v1/enquiries/contact/submit/`,
       {
-        status: 'received',
-        service: parsed.data.service ?? null,
-        attachmentsCount: attachmentNames.length,
-        message: parsed.data.service
-          ? `Thank you for your ${parsed.data.service} consultation request. Our UAE specialist will review your requirements and reach out shortly.`
-          : 'Thank you for reaching out. Our UAE corporate consultant will contact you shortly.',
-      },
-      { status: 201 }
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: parsed.data.name,
+          email: parsed.data.email,
+          phone: parsed.data.phone,
+          country: parsed.data.country,
+          branch_name: parsed.data.branchName ?? '',
+          branch_slug: parsed.data.branchSlug ?? '',
+          service: parsed.data.service ?? '',
+          message: parsed.data.message,
+        }),
+      }
     );
+
+    const data = (await djangoRes.json().catch(() => ({}))) as Record<
+      string,
+      unknown
+    >;
+
+    if (!djangoRes.ok) {
+      return NextResponse.json(
+        {
+          errors: data.errors ?? undefined,
+          message:
+            (typeof data.detail === 'string' && data.detail) ||
+            (typeof data.message === 'string' && data.message) ||
+            'Unable to submit your enquiry right now.',
+        },
+        { status: djangoRes.status }
+      );
+    }
+
+    return NextResponse.json(data, { status: 201 });
   } catch {
     return NextResponse.json(
       { message: 'Unable to send your request right now. Please try again.' },

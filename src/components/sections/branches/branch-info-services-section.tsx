@@ -534,10 +534,22 @@ export function BranchInfoServicesSection({
             {/* Distinct Contextual CTA (No Hero Duplication + Internal SEO Link) */}
             <div className="relative z-10 mt-4 flex flex-wrap items-center gap-3 pt-1">
               <LiquidButton asChild variant="emerald" size="default" className="px-6">
-                <Link href={`/ae/contact?branch=${branch.slug}`}>
+                <a
+                  href="#contact-form"
+                  onClick={(e) => {
+                    const target = document.getElementById('contact-form');
+                    if (target) {
+                      e.preventDefault();
+                      target.scrollIntoView({
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        block: 'start',
+                      });
+                    }
+                  }}
+                >
                   <MessageSquare className="h-4 w-4" aria-hidden="true" />
                   <span>Enquire at {branch.name}</span>
-                </Link>
+                </a>
               </LiquidButton>
             </div>
           </m.article>

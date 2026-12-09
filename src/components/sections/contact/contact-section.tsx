@@ -31,6 +31,7 @@ import {
 import { MotionTiltCard } from '@/components/ui/motion-tilt-card';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { siteConfig } from '@/config/site';
+import type { BranchItem } from '@/features/branches/branches-data';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
 
@@ -267,10 +268,12 @@ export function ContactSection({
   asPageHeading = false,
   eyebrowLabel = 'GET IN TOUCH',
   cmsSection,
+  branch,
 }: {
   asPageHeading?: boolean;
   eyebrowLabel?: string;
   cmsSection?: PublicPageSectionPayload;
+  branch?: BranchItem;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -356,6 +359,9 @@ export function ContactSection({
           phone: values.phone,
           country: resolvedCountry,
           message: values.message,
+          ...(branch
+            ? { branchName: branch.name, branchSlug: branch.slug }
+            : {}),
         }),
       });
 
@@ -403,7 +409,8 @@ export function ContactSection({
   const isSuccess = Boolean(submittedMessage);
 
   return (
-    <section
+    <>
+      <section
       ref={sectionRef}
       id="contact"
       data-section-paused={!inView ? 'true' : undefined}
@@ -631,7 +638,9 @@ export function ContactSection({
                 className="h-px w-8 bg-gradient-to-r from-transparent to-[#C99726] dark:to-[#E0B13A]"
               />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#2B332E] dark:text-white/85">
-                {cmsText(cmsSection, 'eyebrow', eyebrowLabel)}
+                {branch
+                  ? `DIRECT BRANCH ENQUIRY · ${branch.name.toUpperCase()}`
+                  : cmsText(cmsSection, 'eyebrow', eyebrowLabel)}
               </span>
               <span
                 aria-hidden="true"
@@ -643,23 +652,38 @@ export function ContactSection({
               id="contact-heading"
               className="font-serif text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#1C1C1C] dark:text-[#F5F5F2] sm:text-[36px] lg:text-[42px]"
             >
-              {renderHeadingWithLastAccent(
-                cmsText(cmsSection, 'title', "Let's Have a Conversation"),
-                'emerald'
+              {branch ? (
+                <>
+                  Connect with{' '}
+                  <AccentHeadingWord color="emerald">
+                    {branch.name}
+                  </AccentHeadingWord>{' '}
+                  Branch
+                </>
+              ) : (
+                renderHeadingWithLastAccent(
+                  cmsText(cmsSection, 'title', "Let's Have a Conversation"),
+                  'emerald'
+                )
               )}
             </HeadingTag>
 
             <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-[#4E534F] dark:text-white/70 sm:text-[14.5px]">
-              {cmsText(
-                cmsSection,
-                'subtitle',
-                "We're open to talking to good people. Just say hello, and we'll start productive cooperation. Start your own success story."
-              )}
+              {branch
+                ? `Reach our ${branch.name} branch PRO & corporate advisory desk directly. Your enquiry is routed straight to this branch.`
+                : cmsText(
+                    cmsSection,
+                    'subtitle',
+                    "We're open to talking to good people. Just say hello, and we'll start productive cooperation. Start your own success story."
+                  )}
             </p>
           </m.div>
 
           {/* ═══════════════ TWO-COLUMN LIQUID-GLASS COMPOSITION ═══════════════ */}
-          <div className="mt-9 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
+          <div
+            id="contact-form"
+            className="mt-9 grid scroll-mt-24 grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6"
+          >
             {/* ══════ LEFT: PRESERVED SILHOUETTE + UPGRADED EMERALD LIQUID-GLASS MATERIAL ══════ */}
             <m.div
               initial={prefersReducedMotion ? false : { opacity: 0.99, y: 14 }}
@@ -755,20 +779,33 @@ export function ContactSection({
                             {cmsText(cmsSection, 'address_title', 'Address')}
                           </h3>
                           <p className="text-[12.5px] leading-relaxed text-white/86">
-                            {cmsText(
-                              cmsSection,
-                              'address_line_1',
-                              'Office M03, Abu Dhabi'
-                            )}
-                            <br />
-                            {cmsText(
-                              cmsSection,
-                              'address_line_2',
-                              contact.location
+                            {branch ? (
+                              <>
+                                Takhlees {branch.name} Branch
+                                <br />
+                                {branch.location_label || 'United Arab Emirates'}
+                              </>
+                            ) : (
+                              <>
+                                {cmsText(
+                                  cmsSection,
+                                  'address_line_1',
+                                  'Office M03, Abu Dhabi'
+                                )}
+                                <br />
+                                {cmsText(
+                                  cmsSection,
+                                  'address_line_2',
+                                  contact.location
+                                )}
+                              </>
                             )}
                           </p>
                           <a
-                            href="https://maps.google.com/?q=Office+M03+Abu+Dhabi+Takhlees+Business+Consultancy"
+                            href={
+                              branch?.google_maps_url ||
+                              'https://maps.google.com/?q=Office+M03+Abu+Dhabi+Takhlees+Business+Consultancy'
+                            }
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
@@ -809,10 +846,11 @@ export function ContactSection({
                             {cmsText(cmsSection, 'email_title', 'Email')}
                           </h3>
                           <p className="text-[12.5px] text-white/86">
-                            {cmsText(cmsSection, 'email', contact.email)}
+                            {branch?.email ||
+                              cmsText(cmsSection, 'email', contact.email)}
                           </p>
                           <a
-                            href={`mailto:${cmsText(cmsSection, 'email', contact.email)}`}
+                            href={`mailto:${branch?.email || cmsText(cmsSection, 'email', contact.email)}`}
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
                           >
                             <span>
@@ -851,10 +889,11 @@ export function ContactSection({
                             {cmsText(cmsSection, 'phone_title', 'Phone')}
                           </h3>
                           <p className="text-[12.5px] text-white/86">
-                            {cmsText(cmsSection, 'phone', contact.phone)}
+                            {branch?.phone ||
+                              cmsText(cmsSection, 'phone', contact.phone)}
                           </p>
                           <a
-                            href={`tel:${cmsText(cmsSection, 'phone', contact.phone).replace(/\s+/g, '')}`}
+                            href={`tel:${(branch?.phone || cmsText(cmsSection, 'phone', contact.phone)).replace(/\s+/g, '')}`}
                             className="mt-0.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#F5D77F] underline underline-offset-4 transition-colors hover:text-white"
                           >
                             <span>
@@ -1414,11 +1453,13 @@ export function ContactSection({
                             ) : (
                               <>
                                 <span>
-                                  {cmsText(
-                                    cmsSection,
-                                    'submit_label',
-                                    'Send Message'
-                                  )}
+                                  {branch
+                                    ? `Send to ${branch.name} Branch`
+                                    : cmsText(
+                                        cmsSection,
+                                        'submit_label',
+                                        'Send Message'
+                                      )}
                                 </span>
                                 <ArrowRight
                                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -1438,6 +1479,66 @@ export function ContactSection({
           </div>
         </div>
       </section>
+
+      {branch && !inView ? (
+        <m.button
+          type="button"
+          onClick={() =>
+            (
+              document.getElementById('contact-form') ?? sectionRef.current
+            )?.scrollIntoView({
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+              block: 'start',
+            })
+          }
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 1, y: [0, -18, 0] }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0.2 }
+              : {
+                  opacity: { duration: 0.3 },
+                  y: {
+                    duration: 1.75,
+                    repeat: Infinity,
+                    ease: [0.45, 0, 0.55, 1],
+                  },
+                }
+          }
+          aria-label={`Contact ${branch.name} Branch`}
+          title={`Contact ${branch.name} Branch`}
+          className="group fixed bottom-7 right-5 z-40 flex h-[86px] w-[86px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] sm:right-7"
+        >
+          {/* Curved Circular Text Ring */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            className="pointer-events-none absolute inset-0 h-full w-full animate-[spin_14s_linear_infinite] motion-reduce:animate-none"
+          >
+            <defs>
+              <path
+                id="branch-orb-curve"
+                d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+              />
+            </defs>
+            <text className="fill-[#146736] text-[9.2px] font-bold uppercase tracking-[0.22em] dark:fill-[#F5D77F]">
+              <textPath href="#branch-orb-curve" startOffset="0%">
+                CONTACT BRANCH • MESSAGE NOW •
+              </textPath>
+            </text>
+          </svg>
+
+          {/* Center Emerald-Gold Ball */}
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[#E5C158]/75 bg-gradient-to-br from-[#108E4C] via-[#146736] to-[#083B20] text-[#F5D77F] shadow-[0_14px_30px_-6px_rgba(10,74,40,0.72),inset_0_1px_1px_rgba(255,255,255,0.4)] backdrop-blur-md transition duration-200 group-hover:scale-110 group-hover:brightness-110">
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
+          </span>
+        </m.button>
+      ) : null}
+    </>
   );
 }
 

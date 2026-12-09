@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
+  getAllSitemapBlogArticles,
   getBlogArticleBySlug,
-  getBlogArticles,
 } from '@/features/blog/data';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { buildCmsMetadata } from '@/lib/seo/cms-seo';
@@ -21,7 +21,7 @@ import { ArticleExecutiveOverview } from '@/components/sections/blog/detail/arti
 import { ArticleTableOfContents } from '@/components/sections/blog/detail/article-table-of-contents';
 
 export async function generateStaticParams() {
-  const articles = await getBlogArticles();
+  const articles = await getAllSitemapBlogArticles();
   return articles.map((article) => ({ slug: article.slug }));
 }
 

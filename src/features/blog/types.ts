@@ -104,6 +104,8 @@ export interface BlogArticle {
   keyTakeaways?: string[];
   conclusionImage?: string;
   conclusionImageAlt?: string;
+  isFeatured?: boolean;
+  showInListing?: boolean;
 }
 
 export interface ArticleTocItem {

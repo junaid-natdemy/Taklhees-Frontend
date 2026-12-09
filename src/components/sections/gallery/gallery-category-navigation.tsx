@@ -9,12 +9,13 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import {
-  GALLERY_CATEGORIES,
+  ALL_GALLERY_CATEGORY,
   type GalleryCategoryId,
+  type GalleryCategoryMeta,
 } from '@/features/gallery/data';
 import { cn } from '@/lib/utils';
 
-const CATEGORY_ICONS: Record<GalleryCategoryId, LucideIcon> = {
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
   all: Images,
   team: Users,
   events: CalendarDays,
@@ -23,6 +24,7 @@ const CATEGORY_ICONS: Record<GalleryCategoryId, LucideIcon> = {
 };
 
 export interface GalleryCategoryNavigationProps {
+  categories?: readonly GalleryCategoryMeta[];
   activeCategory: GalleryCategoryId;
   onSelectCategory: (category: GalleryCategoryId) => void;
 }
@@ -32,6 +34,7 @@ export interface GalleryCategoryNavigationProps {
  * champagne-gold detailing, matching icons, and horizontal scroll on mobile.
  */
 export function GalleryCategoryNavigation({
+  categories = [ALL_GALLERY_CATEGORY],
   activeCategory,
   onSelectCategory,
 }: GalleryCategoryNavigationProps) {
@@ -43,10 +46,10 @@ export function GalleryCategoryNavigation({
       <div
         role="tablist"
         aria-label="Filter gallery by category"
-        className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 scrollbar-none sm:justify-center sm:overflow-visible sm:pb-0"
+        className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 scrollbar-none sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0"
       >
-        {GALLERY_CATEGORIES.map((category) => {
-          const Icon = CATEGORY_ICONS[category.id];
+        {categories.map((category) => {
+          const Icon = CATEGORY_ICONS[category.id] ?? Images;
           const isActive = activeCategory === category.id;
 
           return (

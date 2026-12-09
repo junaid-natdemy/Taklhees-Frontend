@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { ChevronDown, Menu, X, ArrowUpRight, ShieldCheck, Briefcase, FileCheck, Award, FileText } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'motion/react';
 import { ThemeToggle } from './theme-toggle';
 
@@ -17,14 +17,13 @@ interface HeaderProps {
 interface NavLink {
   label: string;
   href: string;
-  hasDropdown?: boolean;
 }
 
 const NAV: Record<Country, NavLink[]> = {
   ae: [
     { label: 'Home', href: '/ae' },
     { label: 'About Us', href: '/ae/about' },
-    { label: 'Services', href: '/ae/services', hasDropdown: true },
+    { label: 'Services', href: '/ae/services' },
     { label: 'Branches', href: '/ae/branches' },
     { label: 'Gallery', href: '/ae/gallery' },
     { label: 'Career', href: '/ae/career' },
@@ -40,39 +39,6 @@ const NAV: Record<Country, NavLink[]> = {
     { label: 'Contact', href: '/in/contact' },
   ],
 };
-
-const UAE_SERVICES_DROPDOWN = [
-  {
-    icon: Briefcase,
-    title: 'Business Setup & Licensing',
-    desc: 'Mainland, Freezone & Offshore company formation',
-    href: '/ae/services#business-setup',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'PRO & Government Services',
-    desc: 'Labour, Immigration, Tasheel, Amer & VIP clearing',
-    href: '/ae/services#pro-services',
-  },
-  {
-    icon: FileCheck,
-    title: 'Visa & Document Processing',
-    desc: 'Golden Visa, Investor, Employment & Family visas',
-    href: '/ae/services#visas',
-  },
-  {
-    icon: Award,
-    title: 'ICV & ISO Certifications',
-    desc: 'In-Country Value score improvement & ISO compliance',
-    href: '/ae/services#certifications',
-  },
-  {
-    icon: FileText,
-    title: 'Trade Mark & Legal Attestation',
-    desc: 'MOFA, Embassy & Ministry brand protection',
-    href: '/ae/services#trademark',
-  },
-];
 
 function UAEFlag() {
   return (
@@ -238,10 +204,8 @@ export function Header({ country = 'ae' }: HeaderProps) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [countryOpen, setCountryOpen] = React.useState(false);
-  const [servicesOpen, setServicesOpen] = React.useState(false);
 
   const dropdownRef = React.useRef<HTMLDivElement>(null);
-  const servicesDropdownRef = React.useRef<HTMLDivElement>(null);
 
   const isUAE = country === 'ae';
   const links = NAV[country];
@@ -249,14 +213,11 @@ export function Header({ country = 'ae' }: HeaderProps) {
   const isActive = (href: string) =>
     href === `/${country}` ? pathname === href : pathname.startsWith(href);
 
-  // Close dropdowns on outside click
+  // Close dropdown on outside click
   React.useEffect(() => {
     function onClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setCountryOpen(false);
-      }
-      if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(e.target as Node)) {
-        setServicesOpen(false);
       }
     }
     document.addEventListener('mousedown', onClickOutside);
@@ -317,100 +278,6 @@ export function Header({ country = 'ae' }: HeaderProps) {
           >
             {links.map((link) => {
               const active = isActive(link.href);
-
-              if (link.hasDropdown && isUAE) {
-                return (
-                  <div
-                    key={link.href}
-                    className="relative"
-                    ref={servicesDropdownRef}
-                    onMouseEnter={() => setServicesOpen(true)}
-                    onMouseLeave={() => setServicesOpen(false)}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setServicesOpen((v) => !v)}
-                      aria-expanded={servicesOpen}
-                      aria-haspopup="true"
-                      className={`group relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] xl:text-[12.5px] 2xl:text-[13px] tracking-normal transition-colors duration-200 select-none ${
-                        active
-                          ? 'font-semibold text-[#00843D] dark:text-[#16A05A]'
-                          : 'font-medium text-neutral-700 hover:text-neutral-900 dark:text-[#C1C8C1] dark:hover:text-[#F4F0E8]'
-                      }`}
-                    >
-                      {/* Signature Liquid Glass Active Water Drop */}
-                      {active && (
-                        <m.span
-                          layoutId={`liquid-glass-water-drop-${country}`}
-                          transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                          className="absolute inset-0 z-0 rounded-full bg-gradient-to-b from-white/95 via-white/40 to-emerald-500/15 border border-emerald-600/25 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-2px_4px_rgba(0,132,61,0.22),0_4px_14px_-2px_rgba(0,132,61,0.25)] backdrop-blur-md dark:from-[#20B765]/25 dark:via-[#0B6B45]/20 dark:to-[#08140F]/85 dark:border-[#16A05A]/40 dark:shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.25),inset_0_-2px_4px_rgba(22,160,90,0.3),0_4px_16px_-2px_rgba(0,0,0,0.7),0_0_14px_-2px_rgba(22,160,90,0.35)]"
-                          aria-hidden="true"
-                        >
-                          {/* Liquid surface tension water meniscus */}
-                          <span className="pointer-events-none absolute inset-x-2 top-0.5 h-[40%] rounded-full bg-gradient-to-b from-white/80 to-transparent dark:from-white/35" />
-                        </m.span>
-                      )}
-                      {!active && (
-                        <span
-                          className="absolute inset-0 z-0 rounded-full bg-black/[0.04] opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:bg-white/[0.06]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="relative z-10">{link.label}</span>
-                      <ChevronDown
-                        className={`relative z-10 h-3 w-3 opacity-70 transition-transform duration-200 ${
-                          servicesOpen ? 'rotate-180 text-[#00843D] dark:text-[#16A05A]' : ''
-                        }`}
-                      />
-                    </Link>
-
-                    {/* Interactive Glass Services Dropdown */}
-                    <AnimatePresence>
-                      {servicesOpen && (
-                        <m.div
-                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                          transition={{ duration: 0.16 }}
-                          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-80 rounded-2xl border border-white/90 bg-[#FAF8F5]/[0.96] p-2 shadow-2xl backdrop-blur-md dark:border-[#C9A45C]/20 dark:bg-[#0B1712]/[0.96] z-50"
-                        >
-                          <div className="px-3 py-1.5 border-b border-black/5 dark:border-white/5 mb-1">
-                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                              UAE Corporate Services
-                            </span>
-                          </div>
-                          <div className="space-y-0.5">
-                            {UAE_SERVICES_DROPDOWN.map((item) => {
-                              const Icon = item.icon;
-                              return (
-                                <Link
-                                  key={item.title}
-                                  href={item.href}
-                                  onClick={() => setServicesOpen(false)}
-                                  className="group flex items-start gap-2.5 rounded-xl p-2 transition-colors hover:bg-neutral-100 dark:hover:bg-[#1A1D1D]"
-                                >
-                                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-[#00843D] dark:bg-[#16A05A]/15 dark:text-[#16A05A] transition-colors group-hover:bg-[#00843D] group-hover:text-white dark:group-hover:bg-[#16A05A] dark:group-hover:text-black">
-                                    <Icon className="h-4 w-4" />
-                                  </div>
-                                  <div className="flex-1">
-                                    <div className="flex items-center justify-between text-xs font-semibold text-neutral-800 group-hover:text-[#00843D] dark:text-[#F5F5F2] dark:group-hover:text-[#16A05A]">
-                                      <span>{item.title}</span>
-                                      <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
-                                    </div>
-                                    <p className="text-[11px] text-neutral-500 dark:text-[#A5AAA7] line-clamp-1">
-                                      {item.desc}
-                                    </p>
-                                  </div>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </m.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              }
 
               return (
                 <Link

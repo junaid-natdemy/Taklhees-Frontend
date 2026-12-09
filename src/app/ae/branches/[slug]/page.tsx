@@ -4,6 +4,7 @@ import {
   BranchDetailHero,
   BranchInfoServicesSection,
 } from '@/components/sections/branches';
+import { ContactSection } from '@/components/sections/contact/contact-section';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { MaintenanceView } from '@/components/shared/maintenance-view';
 import { siteConfig } from '@/config/site';
@@ -219,6 +220,7 @@ export default async function BranchDetailPage({
       <JsonLdScript data={branchJsonLd} />
       <BranchDetailHero branch={branch} />
       <BranchInfoServicesSection branch={branch} />
+      <ContactSection branch={branch} />
     </>
   );
 }

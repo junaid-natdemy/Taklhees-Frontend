@@ -4,6 +4,7 @@ import {
   GalleryHero,
 } from '@/components/sections/gallery';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
+import { getPublicGalleryData } from '@/lib/api/gallery';
 import { getPublicPageContent } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
 import { buildCmsMetadata } from '@/lib/seo/cms-seo';
@@ -44,14 +45,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GalleryPage() {
-  const cms = await getPublicPageContent('gallery');
+  const [cms, gallery] = await Promise.all([
+    getPublicPageContent('gallery'),
+    getPublicGalleryData(),
+  ]);
   const { seoTitle, seoDescription } = deriveGallerySeo(cms);
 
   return (
     <>
       <JsonLdScript data={buildGalleryJsonLd({ seoTitle, seoDescription })} />
-      <GalleryHero cmsSection={cms?.sections?.hero} />
-      <GalleryExhibitionSection cmsSection={cms?.sections?.exhibition_header} />
+      <GalleryHero cmsSection={cms?.sections?.hero} items={gallery.items} />
+      <GalleryExhibitionSection
+        cmsSection={cms?.sections?.exhibition_header}
+        categories={gallery.categories}
+        items={gallery.items}
+      />
     </>
   );
 }

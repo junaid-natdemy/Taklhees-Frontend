@@ -86,6 +86,6 @@ const ICONS: Record<EvidenceCategoryKey, (cls: string) => React.ReactElement> = 
 };
 
 export function TrustCategoryIcon({ category, className = 'h-5 w-5' }: CategoryIconProps) {
-  const render = ICONS[category];
+  const render = ICONS[category] ?? ICONS.certifications;
   return render(className);
 }

@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Award,
+  BadgeCheck,
   BookOpen,
   Briefcase,
   BriefcaseBusiness,
@@ -11,7 +12,9 @@ import {
   GraduationCap,
   Image as ImageIcon,
   LayoutDashboard,
+  LayoutGrid,
   Mail,
+  MailCheck,
   Newspaper,
   ShieldCheck,
   Users,
@@ -66,6 +69,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         label: 'Contact',
         segment: '/contact',
         icon: Mail,
+      },
+      {
+        id: 'newsletter',
+        label: 'Briefing Subscribers',
+        segment: '/newsletter',
+        icon: MailCheck,
       },
       {
         id: 'career',
@@ -128,6 +137,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: 'Editorial & CMS',
     items: [
       {
+        id: 'hero-showcase',
+        label: 'Hero Showcase',
+        segment: '/hero-showcase',
+        icon: LayoutGrid,
+      },
+      {
         id: 'blog',
         label: 'Blog',
         segment: '/blog',
@@ -138,6 +153,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         label: 'Success Stories',
         segment: '/success-stories',
         icon: Award,
+      },
+      {
+        id: 'certificates',
+        label: 'Certificates',
+        segment: '/certificates',
+        icon: BadgeCheck,
       },
       {
         id: 'content',

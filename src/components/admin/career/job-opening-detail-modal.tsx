@@ -4,7 +4,6 @@ import {
   Briefcase,
   CheckCircle2,
   MapPin,
-  Sparkles,
   Star,
 } from 'lucide-react';
 import {
@@ -167,7 +166,7 @@ export function JobOpeningDetailModal({
       {job.benefits && job.benefits.length > 0 ? (
         <div className="rounded-2xl border border-[#C9A45C]/20 bg-white/60 p-4 dark:border-white/[0.08] dark:bg-white/[0.03]">
           <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#66736A] dark:text-[#8E9B92]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C9A45C]" />
+            <Star className="h-3.5 w-3.5 text-[#C9A45C]" />
             Benefits ({job.benefits.length})
           </p>
           <ul className="mt-2 space-y-1.5">

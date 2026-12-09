@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Briefcase, FileCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { DriftWall } from '@/components/ui/drift-wall';
+import { DriftWall, type DriftWallItem } from '@/components/ui/drift-wall';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import { ThemeImage } from '@/components/ui/theme-image';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
@@ -236,8 +236,10 @@ function DubaiSkylineSkeleton() {
 
 export function UAEHero({
   cmsSection,
+  driftWallItems,
 }: {
   cmsSection?: PublicPageSectionPayload;
+  driftWallItems?: DriftWallItem[];
 } = {}) {
   const eyebrow = cmsText(
     cmsSection,
@@ -514,6 +516,11 @@ export function UAEHero({
                 }}
               >
                 <DriftWall
+                  items={
+                    driftWallItems && driftWallItems.length > 0
+                      ? driftWallItems
+                      : undefined
+                  }
                   columns={3}
                   columnWidths={[125, 245, 125]}
                   columnHeights={[105, 185, 105]}

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArticleReadStatus } from '@/components/sections/blog/article-read-status';
 import {
   ArrowLeft,
   ArrowRight,
@@ -120,7 +121,10 @@ function SideEditorialArticle({
                   className="h-3 w-3 shrink-0 text-[#0B4A38] dark:text-[#C9A45C]"
                   aria-hidden="true"
                 />
-                <span>{article.readingTimeMinutes} min read</span>
+                <ArticleReadStatus
+                  slug={article.slug}
+                  fallbackMinutes={article.readingTimeMinutes}
+                />
               </span>
             )}
           </div>
@@ -211,7 +215,10 @@ function FeaturedEditorialArticle({
                   className="h-3 w-3 shrink-0 text-[#0B4A38] dark:text-[#C9A45C]"
                   aria-hidden="true"
                 />
-                <span>{article.readingTimeMinutes} min read</span>
+                <ArticleReadStatus
+                  slug={article.slug}
+                  fallbackMinutes={article.readingTimeMinutes}
+                />
               </span>
             )}
           </div>
@@ -299,7 +306,10 @@ function HorizontalFeatureArticle({ article }: { article: BlogArticle }) {
                   className="h-3.5 w-3.5 shrink-0 text-[#0B4A38] dark:text-[#C9A45C]"
                   aria-hidden="true"
                 />
-                <span>{article.readingTimeMinutes} min read</span>
+                <ArticleReadStatus
+                  slug={article.slug}
+                  fallbackMinutes={article.readingTimeMinutes}
+                />
               </span>
             )}
           </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -14,6 +15,7 @@ import {
   Image as ImageIcon,
   Layers,
   Link2,
+  Loader2,
   Plus,
   RotateCcw,
   Save,
@@ -316,7 +318,8 @@ function ScalarFieldInput({
   const hideCounter =
     field.type === 'url' ||
     field.type === 'metric_select' ||
-    field.type === 'range';
+    field.type === 'range' ||
+    field.type === 'toggle';
 
   const numericRangeValue = Math.max(
     15,
@@ -419,6 +422,20 @@ function ScalarFieldInput({
           metrics={metricOptions ?? []}
           onChange={onChange}
         />
+      ) : field.type === 'toggle' ? (
+        <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#C9A45C]/25 bg-white/65 px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
+          <span className="text-[13px] font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+            {value.toLowerCase() === 'false'
+              ? 'Hidden on Live Website'
+              : 'Visible on Live Website'}
+          </span>
+          <input
+            type="checkbox"
+            checked={value.toLowerCase() !== 'false'}
+            onChange={(e) => onChange(e.target.checked ? 'true' : 'false')}
+            className="h-4 w-4 accent-[#146736]"
+          />
+        </label>
       ) : field.type === 'textarea' ? (
         <textarea
           rows={3}
@@ -959,6 +976,19 @@ export function PageSectionEditor({
   >({});
   const [saving, setSaving] = React.useState(false);
   const [resetting, setResetting] = React.useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = React.useState(false);
+  const [sectionsOpen, setSectionsOpen] = React.useState(true);
+
+  React.useEffect(() => {
+    if (!resetConfirmOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !resetting) {
+        setResetConfirmOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [resetConfirmOpen, resetting]);
 
   const error = isError
     ? getApiErrorMessage(queryError, 'Unable to load page editor.')
@@ -1072,6 +1102,7 @@ export function PageSectionEditor({
       queryClient.invalidateQueries({ queryKey: ['admin-content-pages'] });
       setDraftContent(resetSection.content);
       setDraftMedia(initMediaEdits(resetSection));
+      setResetConfirmOpen(false);
       toast.success(`${resetSection.title} reset to factory defaults.`);
     } catch (err: unknown) {
       toast.error(
@@ -1159,35 +1190,115 @@ export function PageSectionEditor({
         </nav>
       ) : null}
 
-      {/* Main Layout: 2-column sticky sidebar for 5+ section pages, full-width otherwise */}
+      {/* Main Layout: 2-column collapsible sticky sidebar for 5+ section pages, full-width otherwise */}
       <div
         className={cn(
-          hasSidebar ? 'grid grid-cols-1 items-start gap-6 lg:grid-cols-12' : ''
+          hasSidebar
+            ? 'flex flex-col gap-4 lg:flex-row lg:items-start'
+            : ''
         )}
       >
         {hasSidebar ? (
-          <aside className="space-y-2 lg:sticky lg:top-4 lg:col-span-4">
-            <div className="rounded-[22px] border border-[#146736]/12 bg-white/90 p-3 shadow-xs backdrop-blur-md dark:border-white/10 dark:bg-[#0D1612]/90 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto">
-              <div className="px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5D6B62] dark:text-[#96A49B]">
-                Page Sections ({pageDetail.sections.length})
+          <aside
+            className={cn(
+              'relative shrink-0 transition-[width] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:self-stretch',
+              sectionsOpen
+                ? 'w-full lg:w-[295px] xl:w-[310px]'
+                : 'w-full lg:w-8'
+            )}
+          >
+            {!sectionsOpen ? (
+              <button
+                type="button"
+                onClick={() => setSectionsOpen(true)}
+                aria-label={`Expand Page Sections (${pageDetail.sections.length})`}
+                title={`Expand Page Sections (${pageDetail.sections.length})`}
+                className="hidden w-8 flex-col items-center justify-center gap-2 rounded-full border border-[#C9A45C]/45 bg-[#FCFBF7]/95 py-3 text-[#146736] shadow-md backdrop-blur-md transition hover:bg-[#146736] hover:text-white dark:border-[#C9A45C]/30 dark:bg-[#0D1612]/95 dark:text-[#6EE7A8] dark:hover:bg-[#2EB04B] dark:hover:text-black lg:sticky lg:top-[48vh] lg:z-20 lg:mx-auto lg:mt-[18vh] lg:flex lg:-translate-y-1/2"
+              >
+                <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                <span className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.14em] [writing-mode:vertical-rl] rotate-180">
+                  Page Sections ({pageDetail.sections.length})
+                </span>
+              </button>
+            ) : null}
+
+            <div
+              className={cn(
+                'lg:sticky lg:top-4',
+                !sectionsOpen && 'lg:hidden'
+              )}
+            >
+              {/* Compact Desktop Vertical-Center Edge Handle attached to Expanded Sidebar */}
+              <button
+                type="button"
+                onClick={() => setSectionsOpen(false)}
+                aria-label={`Collapse Page Sections (${pageDetail.sections.length})`}
+                title="Collapse Page Sections"
+                className="absolute -right-3 top-1/2 z-20 hidden h-12 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-[#C9A45C]/45 bg-[#FCFBF7]/95 text-[#146736] shadow-md backdrop-blur-md transition hover:scale-105 hover:bg-[#146736] hover:text-white dark:border-[#C9A45C]/30 dark:bg-[#0D1612]/95 dark:text-[#6EE7A8] dark:hover:bg-[#2EB04B] dark:hover:text-black lg:flex"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+
+              <div className="overflow-hidden rounded-[22px] border border-[#146736]/12 bg-white/90 shadow-xs backdrop-blur-md transition-all duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/10 dark:bg-[#0D1612]/90">
+              <div className="p-3">
+                <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5D6B62] dark:text-[#96A49B]">
+                    Page Sections ({pageDetail.sections.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSectionsOpen((v) => !v)}
+                    aria-label={
+                      sectionsOpen
+                        ? 'Collapse Page Sections'
+                        : 'Expand Page Sections'
+                    }
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#146736]/15 bg-[#146736]/[0.05] text-[#146736] transition hover:bg-[#146736]/15 dark:border-white/15 dark:bg-white/[0.04] dark:text-[#6EE7A8] lg:hidden"
+                  >
+                    <ChevronDown
+                      className={cn(
+                        'h-3.5 w-3.5 transition-transform duration-300',
+                        !sectionsOpen && '-rotate-90'
+                      )}
+                    />
+                  </button>
+                </div>
+
+                <div
+                  className={cn(
+                    'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                    sectionsOpen
+                      ? 'mt-1 grid-rows-[1fr] opacity-100'
+                      : 'grid-rows-[0fr] opacity-0 lg:hidden'
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="space-y-1 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto">
+                      {pageDetail.sections.map((section, idx) => (
+                        <SectionNavItem
+                          key={section.section_key}
+                          section={section}
+                          index={idx}
+                          isSelected={section.section_key === activeKey}
+                          onSelect={() => selectSection(section)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-1">
-                {pageDetail.sections.map((section, idx) => (
-                  <SectionNavItem
-                    key={section.section_key}
-                    section={section}
-                    index={idx}
-                    isSelected={section.section_key === activeKey}
-                    onSelect={() => selectSection(section)}
-                  />
-                ))}
-              </div>
+            </div>
             </div>
           </aside>
         ) : null}
 
         {/* Active Section Form */}
-        <div className={hasSidebar ? 'lg:col-span-8' : 'w-full'}>
+        <div
+          className={cn(
+            'min-w-0 transition-all duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+            hasSidebar ? 'flex-1' : 'w-full'
+          )}
+        >
           {activeSection ? (
             <form
               onSubmit={handleSave}
@@ -1209,7 +1320,7 @@ export function PageSectionEditor({
 
                 <button
                   type="button"
-                  onClick={handleReset}
+                  onClick={() => setResetConfirmOpen(true)}
                   disabled={resetting || saving}
                   className="inline-flex items-center gap-1.5 self-start rounded-xl border border-black/12 px-3 py-2 text-xs font-semibold text-[#56635B] transition hover:bg-black/5 disabled:opacity-50 dark:border-white/15 dark:text-[#A4B2A9] dark:hover:bg-white/[0.06]"
                 >
@@ -1288,6 +1399,67 @@ export function PageSectionEditor({
           ) : null}
         </div>
       </div>
+
+      {/* Reset Default Confirmation Modal */}
+      {resetConfirmOpen && activeSection && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[110] flex items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="reset-section-modal-title"
+            >
+              <div
+                onClick={() => !resetting && setResetConfirmOpen(false)}
+                className="fixed inset-0 bg-[#050B08]/55 backdrop-blur-md"
+              />
+              <div className="relative z-10 w-full max-w-[420px] rounded-[26px] border border-[#C9A45C]/40 bg-[#FCFBF7]/[0.96] p-6 shadow-2xl backdrop-blur-xl dark:border-[#C9A45C]/25 dark:bg-[#08140F]/[0.96]">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#C2242B]/10 text-[#C2242B] dark:bg-[#C2242B]/20 dark:text-[#F87171]">
+                    <RotateCcw className="h-4.5 w-4.5" />
+                  </div>
+                  <div>
+                    <h3
+                      id="reset-section-modal-title"
+                      className="font-serif text-xl font-semibold text-[#141A15] dark:text-[#F5F1E8]"
+                    >
+                      Reset &ldquo;{activeSection.title}&rdquo; to Default?
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#55635A] dark:text-[#98A69C]">
+                      This will restore all text fields in this section to their
+                      original factory defaults and remove any custom uploaded
+                      images. The live website will update immediately.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 flex justify-end gap-2.5">
+                  <button
+                    type="button"
+                    disabled={resetting}
+                    onClick={() => setResetConfirmOpen(false)}
+                    className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-xs font-semibold text-[#35423A] dark:text-[#D5DFD8]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resetting}
+                    onClick={handleReset}
+                    className="admin-liquid-btn-danger inline-flex items-center gap-1.5 rounded-full bg-[#C2242B] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#A31C1B] disabled:opacity-60"
+                  >
+                    {resetting ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    )}
+                    <span>{resetting ? 'Resetting...' : 'Reset Default'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

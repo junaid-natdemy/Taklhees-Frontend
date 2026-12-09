@@ -9,15 +9,17 @@ import { TestimonialsSection } from '@/components/sections/testimonials/testimon
 import { LeadershipInsightsSection } from '@/components/sections/leadership/leadership-insights-section';
 import { BlogShowcaseSection } from '@/components/sections/blog/blog-showcase-section';
 import { FaqSection } from '@/components/sections/faq/faq-section';
-import { FAQ_ITEMS } from '@/components/sections/faq/faq-data';
+import { FAQ_ITEMS, type FaqItem } from '@/components/sections/faq/faq-data';
 import { ContactSection } from '@/components/sections/contact/contact-section';
 import { BusinessBriefingSection } from '@/components/sections/newsletter/business-briefing-section';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { getLandingBlogArticles } from '@/features/blog/data';
+import { getPublicFaqsData } from '@/lib/api/faqs';
 import {
   getPublicDriftWallCards,
   getPublicPageContent,
 } from '@/lib/api/pages';
+import { getPublicFeaturedServices } from '@/lib/api/services';
 import { getPublicTestimonials } from '@/lib/api/testimonials';
 import { cmsText } from '@/lib/cms/section-helpers';
 import { buildCmsMetadata } from '@/lib/seo/cms-seo';
@@ -77,13 +79,31 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function UAEPage() {
-  const [articles, cms, testimonialsResult, driftWallItems] = await Promise.all([
+  const [
+    articles,
+    cms,
+    testimonialsResult,
+    driftWallItems,
+    featuredServices,
+    publicFaqs,
+  ] = await Promise.all([
     getLandingBlogArticles(),
     getPublicPageContent('home'),
     getPublicTestimonials('UAE'),
     getPublicDriftWallCards(),
+    getPublicFeaturedServices(),
+    getPublicFaqsData(),
   ]);
   const { seoTitle, seoDescription } = deriveHomeSeo(cms);
+  const seoFaqItems: readonly FaqItem[] =
+    publicFaqs && publicFaqs.items.length > 0
+      ? publicFaqs.items.map((item) => ({
+          id: item.id,
+          category: item.category as FaqItem['category'],
+          question: item.question,
+          answer: item.answer,
+        }))
+      : FAQ_ITEMS;
 
   return (
     <>
@@ -92,7 +112,7 @@ export default async function UAEPage() {
           cms,
           seoTitle: `${seoTitle} | Takhlees Business`,
           seoDescription,
-          faqItems: FAQ_ITEMS,
+          faqItems: seoFaqItems,
         })}
       />
       <UAEHero
@@ -101,7 +121,10 @@ export default async function UAEPage() {
       />
       <ImpactSection cmsSection={cms?.sections?.impact} />
       <EditorialShowcaseSection cmsSection={cms?.sections?.editorial_showcase} />
-      <ServicesSection cmsSection={cms?.sections?.services_header} />
+      <ServicesSection
+        cmsSection={cms?.sections?.services_header}
+        featuredServices={featuredServices}
+      />
       <HowItWorksSection cmsSection={cms?.sections?.how_it_works} />
       <ConsultationPartnersSection cmsSection={cms?.sections?.consultation_partners} />
       <TestimonialsSection
@@ -111,7 +134,7 @@ export default async function UAEPage() {
       />
       <LeadershipInsightsSection cmsSection={cms?.sections?.leadership_insights} />
       <BlogShowcaseSection articles={articles} cmsSection={cms?.sections?.blog_header} />
-      <FaqSection cmsSection={cms?.sections?.faq} />
+      <FaqSection cmsSection={cms?.sections?.faq} faqData={publicFaqs} />
       <ContactSection cmsSection={cms?.sections?.contact} />
       <BusinessBriefingSection cmsSection={cms?.sections?.business_briefing} />
     </>

@@ -39,7 +39,11 @@ export interface ServiceItemRecord {
   process_steps?: ServiceProcessStep[];
   thumbnail?: string | null;
   image?: string | null;
+  is_featured?: boolean;
   is_published: boolean;
+  category_slug?: string;
+  category_name?: string;
+  category_icon?: string;
   created_at: string;
   updated_at: string;
 }
@@ -107,4 +111,21 @@ export async function getPublicServiceDetail(
   const service =
     category.services.find((item) => item.slug === serviceSlug) ?? null;
   return { category, service, unavailable: false };
+}
+
+export async function getPublicFeaturedServices(): Promise<ServiceItemRecord[]> {
+  try {
+    const res = await fetch(`${getDjangoOrigin()}/api/v1/services/featured/`, {
+      next: { tags: ['services', 'pages-cms-home'], revalidate: 300 },
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as
+      | ServiceItemRecord[]
+      | { results?: ServiceItemRecord[] };
+    if (Array.isArray(data)) return data.slice(0, 4);
+    if (data && Array.isArray(data.results)) return data.results.slice(0, 4);
+    return [];
+  } catch {
+    return [];
+  }
 }

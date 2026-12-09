@@ -63,6 +63,7 @@ const serviceItemSchema = z.object({
     .trim()
     .max(SERVICE_LIMITS.summary, `Keep summary under ${SERVICE_LIMITS.summary} characters.`)
     .optional(),
+  is_featured: z.boolean(),
   is_published: z.boolean(),
 });
 
@@ -271,6 +272,7 @@ export function ServiceItemFormDrawer({
       slug: '',
       authority: '',
       summary: '',
+      is_featured: false,
       is_published: true,
     },
   });
@@ -290,6 +292,7 @@ export function ServiceItemFormDrawer({
         slug: service.slug,
         authority: service.authority || '',
         summary: service.summary || '',
+        is_featured: Boolean(service.is_featured),
         is_published: service.is_published,
       });
       setDeliverables(service.deliverables ?? []);
@@ -307,6 +310,7 @@ export function ServiceItemFormDrawer({
         slug: '',
         authority: '',
         summary: '',
+        is_featured: false,
         is_published: true,
       });
       setDeliverables([]);
@@ -370,6 +374,7 @@ export function ServiceItemFormDrawer({
       process_steps: processSteps,
       image_file: imageFile,
       ...(removeExistingImage && !imageFile ? { image: null } : {}),
+      is_featured: values.is_featured,
       is_published: values.is_published,
     };
 
@@ -927,6 +932,22 @@ export function ServiceItemFormDrawer({
 
                 {/* 5. Visibility & Optional Slug */}
                 <div className="space-y-3 rounded-2xl border border-[#C9A45C]/25 bg-white/80 p-5 dark:border-white/10 dark:bg-white/[0.03]">
+                  <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#C9A45C]/30 bg-[#FAF6EC]/80 px-4 py-3 dark:border-[#C9A45C]/20 dark:bg-white/[0.04]">
+                    <div>
+                      <span className="block text-[13px] font-semibold text-[#18261E] dark:text-[#F4F1EA]">
+                        Show on Home Page (Max 4)
+                      </span>
+                      <span className="text-[11px] text-[#5B6860] dark:text-[#98A69C]">
+                        Pin this service in the 4-card showcase on /ae
+                      </span>
+                    </div>
+                    <input
+                      type="checkbox"
+                      {...register('is_featured')}
+                      className="h-4 w-4 accent-[#C9A45C]"
+                    />
+                  </label>
+
                   <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#146736]/15 bg-white/90 px-4 py-3 dark:border-white/10 dark:bg-white/[0.04]">
                     <div>
                       <span className="block text-[13px] font-semibold text-[#18261E] dark:text-[#F4F1EA]">

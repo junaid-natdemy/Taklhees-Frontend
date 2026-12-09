@@ -243,13 +243,13 @@ export function HowItWorksSection({
             unoptimized
             className="object-cover object-bottom dark:brightness-75 dark:contrast-110"
           />
-          <div className="pointer-events-none absolute inset-x-0 top-12 bottom-10 bg-gradient-to-b from-transparent via-[#087A42]/[0.08] to-[#087A42]/[0.14] dark:via-[#16A05A]/[0.08] dark:to-[#16A05A]/[0.14]" />
+          <div className="pointer-events-none absolute inset-x-0 top-12 bottom-0 bg-gradient-to-b from-transparent via-[#087A42]/[0.08] to-[#087A42]/[0.16] dark:via-[#16A05A]/[0.08] dark:to-[#16A05A]/[0.16]" />
         </div>
 
-        {/* Soft Bottom Merge into Consultation Partners Section */}
+        {/* Soft Bottom Dissolve into Consultation (#F8F7F2 / #050807) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-14 bg-gradient-to-t from-[#F8F7F2] via-[#F8F7F2]/60 to-transparent dark:from-[#050807] dark:via-[#050807]/60 sm:h-16"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#F8F7F2] via-[#F8F7F2]/80 to-transparent dark:from-[#050807] dark:via-[#050807]/80 sm:h-24"
         />
 
         {/* Main Content Container */}

@@ -11,6 +11,7 @@ import {
   Pencil,
   Plus,
   Search,
+  Star,
   Trash2,
 } from 'lucide-react';
 import { ServiceCategoryFormDrawer } from '@/components/admin/services/service-category-form-drawer';
@@ -108,15 +109,42 @@ export function ServicesManager() {
           : undefined,
   });
 
-  const { updateService, deleteService, updateCategory, deleteCategory } =
-    useServiceMutations();
+  const {
+    updateService,
+    deleteService,
+    updateCategory,
+    deleteCategory,
+    swapFeaturedService,
+  } = useServiceMutations();
+  const [swapCandidate, setSwapCandidate] =
+    React.useState<AdminServiceItem | null>(null);
 
   const allCategories = React.useMemo(
     () => allCategoriesData ?? [],
     [allCategoriesData]
   );
   const filteredCategories = filteredCategoriesData ?? [];
-  const services = servicesData ?? [];
+  const services = React.useMemo(() => servicesData ?? [], [servicesData]);
+
+  const featuredServices = React.useMemo(
+    () => services.filter((s) => Boolean(s.is_featured) && s.is_published),
+    [services]
+  );
+
+  const handleToggleFeatured = (svc: AdminServiceItem) => {
+    if (svc.is_featured) {
+      updateService.mutate({ id: svc.id, payload: { is_featured: false } });
+      return;
+    }
+    if (featuredServices.length >= 4) {
+      setSwapCandidate(svc);
+      return;
+    }
+    updateService.mutate({
+      id: svc.id,
+      payload: { is_featured: true, is_published: true },
+    });
+  };
 
   const categoryMap = React.useMemo(() => {
     const map = new Map<number, AdminServiceCategory>();
@@ -217,6 +245,10 @@ export function ServicesManager() {
               <span>Categories ({allCategories.length})</span>
             </button>
           </div>
+
+          <span className="rounded-full border border-[#C9A45C]/35 bg-[#C9A45C]/12 px-3 py-1 text-[11px] font-semibold text-[#7B5D20] dark:text-[#F0D18A]">
+            Home Page: {featuredServices.length}/4
+          </span>
         </div>
 
         {/* Filter Toolbar */}
@@ -427,6 +459,35 @@ export function ServicesManager() {
 
                     <button
                       type="button"
+                      onClick={() => handleToggleFeatured(svc)}
+                      title={
+                        svc.is_featured
+                          ? 'Remove from Home Page'
+                          : 'Show on Home Page (max 4)'
+                      }
+                      aria-label={
+                        svc.is_featured
+                          ? `Remove ${svc.title} from Home Page`
+                          : `Show ${svc.title} on Home Page`
+                      }
+                      className={cn(
+                        'admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full transition',
+                        svc.is_featured
+                          ? 'border-[#C9A45C]/50 bg-[#C9A45C]/15 text-[#9A711D] dark:text-[#F0D18A]'
+                          : 'text-[#6B786F] hover:text-[#9A711D] dark:text-[#96A49B]'
+                      )}
+                    >
+                      <Star
+                        className={cn(
+                          'h-3.5 w-3.5',
+                          svc.is_featured && 'fill-current'
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={() => setViewingService(svc)}
                       aria-label={`View ${svc.title} details`}
                       className="admin-liquid-btn-glass flex h-8 w-8 items-center justify-center rounded-full text-[#35423A] hover:text-[#146736] dark:text-[#B8C4BC] dark:hover:text-[#6EE7A8]"
@@ -623,6 +684,69 @@ export function ServicesManager() {
           setCatDrawerOpen(true);
         }}
       />
+
+      {/* Swap Home Page Featured Service Modal (4/4 cap) */}
+      {swapCandidate && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[110] flex items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div
+                onClick={() =>
+                  !swapFeaturedService.isPending && setSwapCandidate(null)
+                }
+                className="fixed inset-0 bg-[#050B08]/55 backdrop-blur-md"
+              />
+              <div className="relative z-10 w-full max-w-[440px] rounded-[26px] border border-[#C9A45C]/40 bg-[#FCFBF7]/[0.96] p-6 shadow-2xl backdrop-blur-xl dark:border-[#C9A45C]/25 dark:bg-[#08140F]/[0.96]">
+                <h3 className="font-serif text-xl font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+                  Home Page Slots Full (4/4)
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#55635A] dark:text-[#98A69C]">
+                  Select which currently featured service to replace with{' '}
+                  <strong className="text-[#141A15] dark:text-white">
+                    {swapCandidate.title}
+                  </strong>
+                  :
+                </p>
+                <div className="mt-4 space-y-2">
+                  {featuredServices.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={swapFeaturedService.isPending}
+                      onClick={async () => {
+                        await swapFeaturedService.mutateAsync({
+                          replaceId: item.id,
+                          withId: swapCandidate.id,
+                        });
+                        setSwapCandidate(null);
+                      }}
+                      className="flex w-full items-center justify-between rounded-xl border border-[#C9A45C]/25 bg-white/80 px-3.5 py-2.5 text-left text-xs font-semibold text-[#141A15] transition hover:border-[#146736]/45 hover:bg-[#146736]/5 dark:border-white/10 dark:bg-white/[0.04] dark:text-[#F5F1E8]"
+                    >
+                      <span className="truncate pr-2">{item.title}</span>
+                      <span className="shrink-0 rounded-full bg-[#146736]/12 px-2.5 py-0.5 text-[10px] font-bold text-[#146736] dark:text-[#6EE7A8]">
+                        Replace
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    disabled={swapFeaturedService.isPending}
+                    onClick={() => setSwapCandidate(null)}
+                    className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-xs font-semibold"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
 
       {/* Delete Service Modal */}
       {deletingService && typeof document !== 'undefined'

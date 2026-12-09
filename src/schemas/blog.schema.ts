@@ -80,6 +80,7 @@ export const blogPostFormSchema = z.object({
   conclusion_heading: z.string().trim().max(BLOG_FIELD_LIMITS.conclusionHeading),
   conclusion_content: z.string().trim(),
   is_featured: z.boolean(),
+  show_on_home: z.boolean(),
   is_published: z.boolean(),
   show_in_listing: z.boolean(),
   scheduled_for: z.string().nullable().optional(),

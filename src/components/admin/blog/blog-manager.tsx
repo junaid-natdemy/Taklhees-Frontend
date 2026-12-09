@@ -17,6 +17,7 @@ import {
   Plus,
   Search,
   Send,
+  Home,
   Star,
   Trash2,
   X,
@@ -76,6 +77,8 @@ export function BlogManager() {
   const [swapCandidate, setSwapCandidate] = React.useState<AdminBlogPost | null>(
     null
   );
+  const [homeSwapCandidate, setHomeSwapCandidate] =
+    React.useState<AdminBlogPost | null>(null);
   const [reschedulingPost, setReschedulingPost] =
     React.useState<AdminBlogPost | null>(null);
   const [rescheduleLocal, setRescheduleLocal] = React.useState('');
@@ -122,6 +125,7 @@ export function BlogManager() {
     updatePost,
     deletePost,
     swapFeatured,
+    swapHome,
     updateCategory,
     deleteCategory,
   } = useBlogMutations();
@@ -155,6 +159,52 @@ export function BlogManager() {
     [allPosts]
   );
   const featuredCount = allFeaturedPosts.length;
+  const allHomePosts = React.useMemo(
+    () =>
+      allPosts.filter(
+        (p) =>
+          Boolean(p.show_on_home) &&
+          p.is_published &&
+          (p.show_in_listing ?? true)
+      ),
+    [allPosts]
+  );
+  const homeCount = allHomePosts.length;
+
+  const handleToggleHome = (post: AdminBlogPost) => {
+    if (post.show_on_home) {
+      if (homeCount <= 6) {
+        toast.error(
+          'Minimum 6 articles must remain visible on the Home Page Journal.'
+        );
+        return;
+      }
+      updatePost.mutate({
+        id: post.id,
+        payload: { show_on_home: false },
+      });
+      return;
+    }
+
+    if (!post.is_published) {
+      toast.error('Publish this article first before adding it to Home.');
+      return;
+    }
+    if (post.show_in_listing === false) {
+      toast.error(
+        'SEO-only (unlisted) articles cannot be shown on the Home Page.'
+      );
+      return;
+    }
+    if (homeCount >= 9) {
+      setHomeSwapCandidate(post);
+      return;
+    }
+    updatePost.mutate({
+      id: post.id,
+      payload: { show_on_home: true },
+    });
+  };
 
   const handleToggleFeatured = (post: AdminBlogPost) => {
     if (post.is_featured) {
@@ -311,6 +361,16 @@ export function BlogManager() {
             >
               Featured: {featuredCount}/{FEATURED_REQUIRED_COUNT}
             </span>
+            <span
+              className={cn(
+                'rounded-full border px-3 py-1',
+                homeCount >= 6 && homeCount <= 9
+                  ? 'border-[#146736]/30 bg-[#146736]/10 text-[#146736] dark:border-[#2EB04B]/30 dark:bg-[#2EB04B]/15 dark:text-[#6EE7A8]'
+                  : 'border-[#C2242B]/40 bg-[#C2242B]/10 text-[#C2242B]'
+              )}
+            >
+              Home: {homeCount}/9 (min 6)
+            </span>
           </div>
         </div>
 
@@ -445,6 +505,25 @@ export function BlogManager() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleHome(post)}
+                        title={
+                          post.show_on_home
+                            ? 'Shown on /ae Home Page Journal (min 6, max 9)'
+                            : 'Add to /ae Home Page Journal (min 6, max 9)'
+                        }
+                        className={cn(
+                          'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition',
+                          post.show_on_home
+                            ? 'border-[#146736]/35 bg-[#146736]/12 text-[#146736] dark:border-[#2EB04B]/35 dark:bg-[#2EB04B]/15 dark:text-[#6EE7A8]'
+                            : 'border-black/10 bg-white/70 text-[#55635A] dark:border-white/15 dark:bg-white/[0.04] dark:text-[#98A69C]'
+                        )}
+                      >
+                        <Home className="h-3 w-3" />
+                        <span>{post.show_on_home ? 'On Home' : 'Home Off'}</span>
+                      </button>
+
                       <button
                         type="button"
                         onClick={() => handleToggleFeatured(post)}
@@ -936,6 +1015,78 @@ export function BlogManager() {
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : null}
                     <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
+
+      {/* Swap Home Page Journal Modal (Max 9/9) */}
+      {homeSwapCandidate && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div
+                onClick={() => !swapHome.isPending && setHomeSwapCandidate(null)}
+                className="fixed inset-0 bg-[#050B08]/55 backdrop-blur-md"
+              />
+              <div className="relative z-10 w-full max-w-[540px] rounded-[28px] border border-[#C9A45C]/45 bg-[#FCFBF7]/[0.97] p-6 shadow-2xl backdrop-blur-xl dark:border-[#C9A45C]/25 dark:bg-[#08140F]/[0.97]">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#146736]/35 bg-[#146736]/12 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#146736] dark:text-[#6EE7A8]">
+                      <ArrowLeftRight className="h-3 w-3" />
+                      <span>Home Page Journal · 9 / 9 Max</span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-xl font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+                      Replace a Home Page Article
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#55635A] dark:text-[#98A69C]">
+                      Maximum 9 articles can appear in The Takhlees Journal on
+                      /ae. Pick which article to replace with{' '}
+                      <strong className="text-[#141A15] dark:text-[#F5F1E8]">
+                        {homeSwapCandidate.title}
+                      </strong>
+                      :
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 max-h-72 space-y-2 overflow-y-auto">
+                  {allHomePosts.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={swapHome.isPending}
+                      onClick={async () => {
+                        await swapHome.mutateAsync({
+                          replaceId: item.id,
+                          withId: homeSwapCandidate.id,
+                        });
+                        setHomeSwapCandidate(null);
+                      }}
+                      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white/80 px-3.5 py-2.5 text-left transition hover:border-[#146736]/50 hover:bg-[#146736]/5 disabled:opacity-60 dark:border-white/10 dark:bg-white/[0.04]"
+                    >
+                      <span className="truncate text-xs font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+                        {item.title}
+                      </span>
+                      <span className="shrink-0 rounded-full bg-[#146736]/12 px-2.5 py-0.5 text-[10px] font-bold text-[#146736] dark:text-[#6EE7A8]">
+                        Replace
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    disabled={swapHome.isPending}
+                    onClick={() => setHomeSwapCandidate(null)}
+                    className="admin-liquid-btn-glass rounded-full px-4 py-1.5 text-xs font-semibold"
+                  >
+                    Cancel
                   </button>
                 </div>
               </div>

@@ -238,7 +238,7 @@ export function BranchDirectorySection({
           }
         >
           <Image
-            src="/images/dubai-skyline-hero-light.webp"
+            src="/images/abu-dhabi/abu-dhabi-skyline-light.webp"
             alt=""
             fill
             loading="eager"
@@ -252,7 +252,7 @@ export function BranchDirectorySection({
             }
           />
           <Image
-            src="/images/dubai-skyline-hero-dark.webp"
+            src="/images/abu-dhabi/abu-dhabi-skyline-dark.webp"
             alt=""
             fill
             loading="eager"

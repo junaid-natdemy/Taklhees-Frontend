@@ -127,6 +127,25 @@ export function useServiceMutations() {
     },
   });
 
+  const swapFeaturedService = useMutation({
+    mutationFn: ({
+      replaceId,
+      withId,
+    }: {
+      replaceId: number;
+      withId: number;
+    }) => adminServicesApi.swapFeaturedService(replaceId, withId),
+    onSuccess: () => {
+      toast.success('Home Page featured services updated (4/4).');
+      invalidateAll();
+    },
+    onError: (error) => {
+      toast.error(
+        getApiErrorMessage(error, 'Failed to swap featured service.')
+      );
+    },
+  });
+
   return {
     createCategory,
     updateCategory,
@@ -134,5 +153,6 @@ export function useServiceMutations() {
     createService,
     updateService,
     deleteService,
+    swapFeaturedService,
   };
 }

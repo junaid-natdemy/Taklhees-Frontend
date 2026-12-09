@@ -21,7 +21,7 @@ export interface FaqItem {
   linkHref?: string;
 }
 
-export const FAQ_PAGE_SIZE = 5;
+export const FAQ_PAGE_SIZE = 6;
 
 export interface PaginatedFaqResult {
   items: FaqItem[];

@@ -37,6 +37,7 @@ function buildBlogPostFormData(payload: Partial<AdminBlogPostPayload>): FormData
   appendStr('conclusion_heading', payload.conclusion_heading);
   appendStr('conclusion_content', payload.conclusion_content);
   appendStr('is_featured', payload.is_featured);
+  appendStr('show_on_home', payload.show_on_home);
   appendStr('is_published', payload.is_published);
   appendStr('show_in_listing', payload.show_in_listing);
 
@@ -150,6 +151,21 @@ export const blogService = {
       replaced_id: number;
       featured_id: number;
     }>('/blog/admin/posts/swap-featured', {
+      replace_id: replaceId,
+      with_id: withId,
+    });
+    return response.data;
+  },
+
+  swapHome: async (
+    replaceId: number,
+    withId: number
+  ): Promise<{ swapped: boolean; replace_id: number; with_id: number }> => {
+    const response = await apiClient.post<{
+      swapped: boolean;
+      replace_id: number;
+      with_id: number;
+    }>('/blog/admin/posts/swap-home', {
       replace_id: replaceId,
       with_id: withId,
     });

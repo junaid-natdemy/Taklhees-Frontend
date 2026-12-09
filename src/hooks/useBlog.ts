@@ -156,6 +156,25 @@ export function useBlogMutations() {
     },
   });
 
+  const swapHome = useMutation({
+    mutationFn: ({
+      replaceId,
+      withId,
+    }: {
+      replaceId: number;
+      withId: number;
+    }) => blogService.swapHome(replaceId, withId),
+    onSuccess: () => {
+      toast.success('Home Page Journal updated.');
+      invalidateAll();
+    },
+    onError: (err) => {
+      toast.error(
+        getApiErrorMessage(err, 'Could not swap Home Page article.')
+      );
+    },
+  });
+
   return {
     createCategory,
     updateCategory,
@@ -164,5 +183,6 @@ export function useBlogMutations() {
     updatePost,
     deletePost,
     swapFeatured,
+    swapHome,
   };
 }

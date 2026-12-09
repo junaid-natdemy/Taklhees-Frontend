@@ -236,37 +236,6 @@ export function BusinessBriefingSection({
             />
           </div>
 
-          {/* Upper-Left Emerald Organic Curve (connected cleanly at top edge) */}
-          <svg
-            viewBox="0 0 360 360"
-            fill="none"
-            className="absolute -left-8 -top-8 z-0 h-[210px] w-[210px] sm:-top-10 sm:h-[260px] sm:w-[270px]"
-            style={{
-              maskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.42) 28%, #000 56%, rgba(0,0,0,0.42) 84%, transparent 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.42) 28%, #000 56%, rgba(0,0,0,0.42) 84%, transparent 100%)',
-            }}
-          >
-            <defs>
-              <linearGradient id="briefing-tl-emerald" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#043A1F" stopOpacity="0.96" />
-                <stop offset="60%" stopColor="#086E3B" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#087A42" stopOpacity="0.06" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 18 C 75 2, 145 18, 215 10 C 155 75, 90 155, 28 265 C 14 290, 5 315, 0 335 Z"
-              fill="url(#briefing-tl-emerald)"
-            />
-            <path
-              d="M212 12 C 152 77, 88 157, 26 268"
-              stroke="#E5C158"
-              strokeWidth="1.8"
-              strokeOpacity="0.82"
-            />
-          </svg>
-
           {/* Bottom Organic Ivory & Emerald Waves + Champagne-Gold Contours */}
           <svg
             viewBox="0 0 1440 340"

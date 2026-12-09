@@ -33,6 +33,7 @@ export interface AdminServiceItemPayload {
   process_steps: ServiceProcessStep[];
   image?: string | null;
   image_file?: File | null;
+  is_featured?: boolean;
   is_published: boolean;
 }
 

@@ -199,9 +199,9 @@ export function ConsultationPartnersSection({
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[115px] w-full sm:h-[145px] lg:h-[165px]"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 44%, rgba(0,0,0,0.38) 78%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.22) 26%, rgba(0,0,0,0.65) 54%, rgba(0,0,0,0.3) 82%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 44%, rgba(0,0,0,0.38) 78%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.22) 26%, rgba(0,0,0,0.65) 54%, rgba(0,0,0,0.3) 82%, transparent 100%)',
         }}
       >
         <defs>

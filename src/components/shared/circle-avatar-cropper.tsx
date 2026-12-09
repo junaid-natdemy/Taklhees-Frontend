@@ -23,6 +23,7 @@ interface CircleAvatarCropperProps {
   onCroppedFile: (file: File | null, previewUrl: string | null) => void;
   onClearExisting?: () => void;
   compact?: boolean;
+  label?: string;
 }
 
 export function CircleAvatarCropper({
@@ -32,6 +33,7 @@ export function CircleAvatarCropper({
   onCroppedFile,
   onClearExisting,
   compact = false,
+  label = 'Client Profile Photo',
 }: CircleAvatarCropperProps) {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const loadedImageRef = React.useRef<HTMLImageElement | null>(null);
@@ -284,7 +286,7 @@ export function CircleAvatarCropper({
 
           <div>
             <p className="text-xs font-semibold text-[#1A241E] dark:text-[#F5F1E8]">
-              Client Profile Photo{' '}
+              {label}{' '}
               <span className="font-normal text-[#6C7770] dark:text-[#96A49B]">
                 (Optional)
               </span>

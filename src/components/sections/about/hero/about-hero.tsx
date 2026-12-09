@@ -23,8 +23,8 @@ export function AboutHero({
   const heroPhoto = cmsMedia(
     cmsSection,
     'hero_photo',
-    '/images/about/dubai-arch-golden-hour.webp',
-    'Golden-hour view of the Dubai skyline, Burj Khalifa, waterfront, and palm trees framed through a UAE mashrabiya stone arch'
+    '/images/abu-dhabi/abu-dhabi-arch-golden-hour.webp',
+    'Golden-hour view of the Abu Dhabi Corniche skyline, Etihad Towers, and waterfront framed through a UAE mashrabiya stone arch'
   );
   const heroPhotoPosition =
     heroPhoto.is_custom ||
@@ -72,24 +72,24 @@ export function AboutHero({
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] select-none overflow-hidden lg:bottom-2"
       >
         <div
-          className="mx-auto h-[155px] w-full max-w-[1440px] sm:h-[195px] lg:ml-[18%] lg:h-[225px] lg:w-[70%]"
+          className="h-[155px] w-full max-w-[1440px] sm:h-[195px] lg:ml-0 lg:h-[250px] lg:w-[56%]"
           style={{
             maskImage:
-              'radial-gradient(ellipse 58% 82% at 54% 78%, #000 28%, rgba(0,0,0,0.45) 56%, transparent 84%)',
+              'radial-gradient(ellipse 78% 88% at 38% 82%, #000 32%, rgba(0,0,0,0.52) 60%, transparent 88%)',
             WebkitMaskImage:
-              'radial-gradient(ellipse 58% 82% at 54% 78%, #000 28%, rgba(0,0,0,0.45) 56%, transparent 84%)',
+              'radial-gradient(ellipse 78% 88% at 38% 82%, #000 32%, rgba(0,0,0,0.52) 60%, transparent 88%)',
           }}
         >
           <ThemeImage
-            lightSrc="/images/about/dubai-skyline-about-light.webp"
-            darkSrc="/images/testimonials/dubai-skyline-dark.webp"
+            lightSrc="/images/abu-dhabi/abu-dhabi-arch-light.webp"
+            darkSrc="/images/abu-dhabi/abu-dhabi-arch-dark.webp"
             alt=""
             width={1920}
             height={620}
-            sizes="(max-width: 1023px) 100vw, 70vw"
+            sizes="(max-width: 1023px) 100vw, 56vw"
             loading="eager"
             unoptimized
-            className="h-full w-full object-cover object-bottom opacity-60 mix-blend-multiply dark:opacity-30 dark:mix-blend-normal"
+            className="h-full w-full object-cover object-left-bottom opacity-80 mix-blend-multiply dark:opacity-55 dark:mix-blend-normal"
           />
         </div>
       </div>

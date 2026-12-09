@@ -10,6 +10,7 @@ import {
   FileText,
   FolderKanban,
   GraduationCap,
+  HelpCircle,
   Image as ImageIcon,
   LayoutDashboard,
   LayoutGrid,
@@ -159,6 +160,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         label: 'Certificates',
         segment: '/certificates',
         icon: BadgeCheck,
+      },
+      {
+        id: 'faqs',
+        label: 'FAQs',
+        segment: '/faqs',
+        icon: HelpCircle,
       },
       {
         id: 'content',

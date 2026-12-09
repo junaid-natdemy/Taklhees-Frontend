@@ -31,6 +31,7 @@ const LIVE_ADMIN_MODULES = new Set([
   'branches',
   'success-stories',
   'certificates',
+  'faqs',
   'content',
   'career',
   'services',

@@ -192,6 +192,7 @@ function BlogPostModalContent({
           conclusion_heading: post.conclusion_heading || '',
           conclusion_content: post.conclusion_content || '',
           is_featured: post.is_featured,
+          show_on_home: Boolean(post.show_on_home),
           is_published: post.is_published,
           show_in_listing: post.show_in_listing ?? true,
         }
@@ -213,6 +214,7 @@ function BlogPostModalContent({
           conclusion_heading: '',
           conclusion_content: '',
           is_featured: false,
+          show_on_home: false,
           is_published: true,
           show_in_listing: true,
         },
@@ -450,6 +452,8 @@ function BlogPostModalContent({
         key_takeaways: cleanTakeaways,
         is_featured:
           nextPublished && values.show_in_listing ? values.is_featured : false,
+        show_on_home:
+          nextPublished && values.show_in_listing ? values.show_on_home : false,
         is_published: nextPublished,
         show_in_listing: values.show_in_listing,
         scheduled_for: scheduledIso,
@@ -1009,6 +1013,7 @@ function BlogPostModalContent({
                       setValue('show_in_listing', next);
                       if (!next) {
                         setValue('is_featured', false);
+                        setValue('show_on_home', false);
                       }
                     }}
                     className="h-4 w-4 shrink-0 accent-[#146736]"
@@ -1016,16 +1021,34 @@ function BlogPostModalContent({
                 </label>
 
                 {publishMode === 'publish' && watchedShowInListing ? (
-                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#C9A45C]/25 bg-white/65 px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
-                    <span className="text-[13px] font-semibold text-[#141A15] dark:text-[#F5F1E8]">
-                      Featured Spotlight (3-Card Blog Hero)
-                    </span>
-                    <input
-                      type="checkbox"
-                      {...register('is_featured')}
-                      className="h-4 w-4 accent-[#C9A45C]"
-                    />
-                  </label>
+                  <>
+                    <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#C9A45C]/25 bg-white/65 px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
+                      <span className="text-[13px] font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+                        Featured Spotlight (3-Card Blog Hero)
+                      </span>
+                      <input
+                        type="checkbox"
+                        {...register('is_featured')}
+                        className="h-4 w-4 accent-[#C9A45C]"
+                      />
+                    </label>
+
+                    <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#146736]/20 bg-[#146736]/[0.04] px-4 py-3 dark:border-[#2EB04B]/20 dark:bg-[#2EB04B]/[0.05]">
+                      <div>
+                        <span className="block text-[13px] font-semibold text-[#141A15] dark:text-[#F5F1E8]">
+                          Show on Home Page Journal
+                        </span>
+                        <span className="text-[11px] text-[#55635A] dark:text-[#98A69C]">
+                          Pin to The Takhlees Journal on /ae (Min 6, Max 9)
+                        </span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        {...register('show_on_home')}
+                        className="h-4 w-4 accent-[#146736]"
+                      />
+                    </label>
+                  </>
                 ) : null}
               </div>
             </div>

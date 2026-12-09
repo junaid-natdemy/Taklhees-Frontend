@@ -61,6 +61,9 @@ function buildServiceFormData(
   if (payload.process_steps !== undefined) {
     formData.append('process_steps', JSON.stringify(payload.process_steps));
   }
+  if (payload.is_featured !== undefined) {
+    formData.append('is_featured', String(payload.is_featured));
+  }
   if (payload.is_published !== undefined) {
     formData.append('is_published', String(payload.is_published));
   }
@@ -155,6 +158,17 @@ export const adminServicesApi = {
 
   removeService: async (id: number): Promise<void> => {
     await apiClient.delete(`/services/admin/items/${id}/`);
+    await revalidateServicesCache();
+  },
+
+  swapFeaturedService: async (
+    replaceId: number,
+    withId: number
+  ): Promise<void> => {
+    await apiClient.post('/services/admin/items/swap-featured/', {
+      replace_id: replaceId,
+      with_id: withId,
+    });
     await revalidateServicesCache();
   },
 };

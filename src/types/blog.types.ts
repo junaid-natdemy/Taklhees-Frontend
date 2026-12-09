@@ -56,6 +56,7 @@ export interface AdminBlogPost {
   conclusion_content: string;
   key_takeaways: string[];
   is_featured: boolean;
+  show_on_home: boolean;
   is_published: boolean;
   show_in_listing: boolean;
   created_at: string;
@@ -96,6 +97,7 @@ export interface AdminBlogPostPayload {
   conclusion_content: string;
   key_takeaways: string[];
   is_featured: boolean;
+  show_on_home?: boolean;
   is_published: boolean;
   show_in_listing?: boolean;
 }

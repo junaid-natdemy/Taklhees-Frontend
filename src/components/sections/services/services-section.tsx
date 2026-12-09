@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
@@ -8,11 +8,10 @@ import { ThemeImage } from '@/components/ui/theme-image';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import { cmsText } from '@/lib/cms/section-helpers';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronRight,
   Layers,
   Percent,
   Stethoscope,
@@ -25,8 +24,7 @@ import {
   type ServiceIconName,
   type ServiceItem,
 } from './services-data';
-
-const TAG_GAP_PX = 6; // matches gap-1.5
+import type { ServiceItemRecord } from '@/lib/api/services';
 
 const SERVICE_ICONS: Record<
   ServiceIconName,
@@ -37,137 +35,6 @@ const SERVICE_ICONS: Record<
   users: Users,
   percent: Percent,
 };
-
-function ServiceSmartTags({
-  tags,
-  serviceId,
-  serviceTitle,
-  reducedMotion,
-}: {
-  tags: string[];
-  serviceId: string;
-  serviceTitle: string;
-  reducedMotion: boolean | null;
-}) {
-  const [startIndex, setStartIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(Math.min(2, tags.length));
-  const containerRef = useRef<HTMLDivElement>(null);
-  const measureRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  const computeFitCount = useCallback(
-    (start: number) => {
-      const container = containerRef.current;
-      if (!container || tags.length === 0) return Math.min(2, tags.length);
-      const availWidth = container.clientWidth;
-      if (availWidth <= 0) return Math.min(2, tags.length);
-
-      let used = 0;
-      let count = 0;
-      for (let offset = 0; offset < tags.length; offset++) {
-        const idx = (start + offset) % tags.length;
-        const el = measureRefs.current[idx];
-        const w = el ? el.offsetWidth : 90;
-        const nextUsed = used + (count > 0 ? TAG_GAP_PX : 0) + w;
-        if (nextUsed > availWidth && count >= 1) break;
-        used = nextUsed;
-        count++;
-      }
-      return Math.max(1, count);
-    },
-    [tags]
-  );
-
-  useLayoutEffect(() => {
-    setVisibleCount(computeFitCount(startIndex));
-  }, [startIndex, computeFitCount]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver(() => {
-      setVisibleCount(computeFitCount(startIndex));
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, [startIndex, computeFitCount]);
-
-  const canCycle = visibleCount < tags.length || startIndex !== 0;
-
-  const visibleTags = Array.from(
-    { length: Math.min(visibleCount, tags.length) },
-    (_, offset) => {
-      const idx = (startIndex + offset) % tags.length;
-      return { label: tags[idx], key: `${idx}-${tags[idx]}` };
-    }
-  );
-
-  const handleNext = () => {
-    setStartIndex((prev) => (prev + visibleCount) % tags.length);
-  };
-
-  return (
-    <div className="relative mt-3 flex w-full items-center justify-between gap-2">
-      {/* Hidden measurement pills to measure exact rendered width of each tag */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute left-0 top-0 flex flex-nowrap items-center gap-1.5"
-      >
-        {tags.map((tag, idx) => (
-          <span
-            key={`measure-${tag}`}
-            ref={(el) => {
-              measureRefs.current[idx] = el;
-            }}
-            className="shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium leading-tight"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div ref={containerRef} className="min-w-0 flex-1 overflow-hidden">
-        <AnimatePresence mode="wait" initial={false}>
-          <m.ul
-            key={`${startIndex}-${visibleCount}`}
-            id={`${serviceId}-tags`}
-            aria-label={`${serviceTitle} highlights`}
-            initial={reducedMotion ? false : { opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, x: -10 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-nowrap items-center gap-1.5"
-          >
-            {visibleTags.map(({ label, key }) => (
-              <li
-                key={key}
-                className="max-w-full shrink-0 truncate whitespace-nowrap rounded-full border border-white/80 bg-white/55 px-2.5 py-0.5 text-[10.5px] font-medium leading-tight text-[#1F2937] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-white/85 dark:shadow-none"
-              >
-                {label}
-              </li>
-            ))}
-          </m.ul>
-        </AnimatePresence>
-      </div>
-
-      {canCycle && (
-        <button
-          type="button"
-          onClick={handleNext}
-          data-testid={`next-tags-${serviceId}`}
-          aria-label={`Next ${serviceTitle} tags`}
-          title="Next tags"
-          className={cn(
-            'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087A42] dark:focus-visible:ring-[#16A05A]',
-            'border-[#087A42]/25 bg-white/75 text-[#087A42] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_2px_6px_rgba(0,80,40,0.12)] hover:bg-[#087A42] hover:text-white',
-            'dark:border-[#16A05A]/35 dark:bg-[#16A05A]/15 dark:text-[#16A05A] dark:shadow-none dark:hover:bg-[#16A05A] dark:hover:text-[#050807]'
-          )}
-        >
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-      )}
-    </div>
-  );
-}
 
 function ServiceCard({
   service,
@@ -194,7 +61,7 @@ function ServiceCard({
       className={cn(
         'service-liquid-glass group relative flex flex-col justify-between overflow-hidden rounded-[24px] transition-all duration-300',
         'hover:-translate-y-1 hover:shadow-[0_24px_48px_-14px_rgba(0,90,45,0.22)] dark:hover:shadow-[0_24px_50px_-14px_rgba(0,168,90,0.24)]',
-        'sm:min-h-[214px] lg:min-h-[218px]'
+        'sm:h-[206px] lg:h-[212px]'
       )}
     >
       {/* Upper Domed Water-Glass Specular Reflection Band */}
@@ -252,34 +119,23 @@ function ServiceCard({
       </div>
 
       {/* Left Content Area */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between p-5 sm:w-[66%] sm:p-5 lg:w-[65%] lg:p-[22px]">
-        <div>
-          {/* 1. Service Icon + 2. Title + 3. Description */}
-          <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/80 bg-[#087A42]/12 text-[#087A42] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_4px_10px_rgba(8,122,66,0.12)] backdrop-blur-sm transition-colors duration-300 group-hover:bg-[#087A42]/18 dark:border-[#16A05A]/30 dark:bg-[#16A05A]/15 dark:text-[#16A05A] dark:shadow-none">
-              <Icon className="h-4.5 w-4.5" aria-hidden />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-[16.5px] font-bold leading-snug tracking-tight text-[#171717] dark:text-white sm:text-[17.5px]">
-                {service.title}
-              </h3>
-              <p className="mt-1 text-[12.5px] leading-[1.45] text-[#404040] dark:text-white/75 sm:text-[13px]">
-                {service.description}
-              </p>
-            </div>
+      <div className="relative z-10 flex flex-1 flex-col justify-between p-5 sm:w-[64%] sm:p-5 lg:w-[63%] lg:p-6">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C9A45C]/30 bg-[#087A42]/10 text-[#087A42] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_4px_12px_rgba(8,122,66,0.12)] backdrop-blur-sm transition-colors duration-300 group-hover:bg-[#087A42]/16 dark:border-[#E5C158]/25 dark:bg-[#16A05A]/15 dark:text-[#2EB04B] dark:shadow-none">
+            <Icon className="h-4.5 w-4.5" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-serif text-[18px] font-semibold leading-snug tracking-[-0.01em] text-[#0D2E1D] dark:text-white sm:text-[19px]">
+              {service.title}
+            </h3>
+            <p className="mt-2 line-clamp-3 text-[13px] leading-[1.52] text-[#3F4642] dark:text-white/75">
+              {service.description}
+            </p>
           </div>
-
-          {/* 4. Single-Row Cycling Smart Tags */}
-          <ServiceSmartTags
-            tags={service.tags}
-            serviceId={service.id}
-            serviceTitle={service.title}
-            reducedMotion={reducedMotion}
-          />
         </div>
 
-        {/* 5. Learn More Link */}
-        <div className="mt-3 pt-1">
+        {/* Bottom Learn More Link */}
+        <div className="mt-4 border-t border-[#C9A45C]/18 pt-2.5 dark:border-white/10">
           <Link
             href={service.href}
             aria-label={`Learn more about ${service.title}`}
@@ -297,18 +153,55 @@ function ServiceCard({
   );
 }
 
+function mapCategoryIconToServiceIcon(iconName?: string): ServiceIconName {
+  if (iconName === 'heart-pulse') return 'stethoscope';
+  if (iconName === 'id-card') return 'users';
+  if (iconName === 'landmark' || iconName === 'shield') return 'percent';
+  return 'layers';
+}
+
 export function ServicesSection({
   cmsSection,
+  featuredServices,
 }: {
   cmsSection?: PublicPageSectionPayload;
+  featuredServices?: ServiceItemRecord[];
 } = {}) {
   const prefersReducedMotion = useReducedMotion();
   const [mobileIndex, setMobileIndex] = useState(0);
-  const totalServices = UAE_SERVICES.length;
-  const activeMobileService = UAE_SERVICES[mobileIndex] ?? UAE_SERVICES[0];
+
+  const items: ServiceItem[] =
+    featuredServices && featuredServices.length > 0
+      ? featuredServices.slice(0, 4).map((svc, idx) => {
+          const fallback = UAE_SERVICES[idx % UAE_SERVICES.length];
+          const tags =
+            svc.deliverables && svc.deliverables.length > 0
+              ? svc.deliverables
+              : svc.authority
+                ? [svc.authority]
+                : fallback.tags;
+          return {
+            id: svc.slug || String(svc.id),
+            title: svc.title,
+            description: svc.summary || fallback.description,
+            tags,
+            href: svc.category_slug
+              ? `/ae/services/${svc.category_slug}/${svc.slug}`
+              : '/ae/services',
+            image: svc.image || svc.thumbnail || fallback.image,
+            imageAlt: `${svc.title} — Takhlees UAE Corporate Services`,
+            imageWidth: 800,
+            imageHeight: 500,
+            icon: mapCategoryIconToServiceIcon(svc.category_icon),
+          };
+        })
+      : [...UAE_SERVICES];
+
+  const totalServices = items.length;
+  const activeMobileService = items[mobileIndex] ?? items[0];
 
   useWarmImages(
-    UAE_SERVICES.map((s) => ({
+    items.map((s) => ({
       src: s.image,
       sizes: '(max-width: 639px) 100vw, 320px',
     }))
@@ -481,7 +374,7 @@ export function ServicesSection({
 
         {/* Tablet & Desktop 2x2 Services Grid */}
         <div className="mt-6 hidden gap-4 sm:mt-7 md:grid md:grid-cols-2 lg:gap-5">
-          {UAE_SERVICES.map((service, index) => (
+          {items.map((service, index) => (
             <ServiceCard
               key={service.id}
               service={service}

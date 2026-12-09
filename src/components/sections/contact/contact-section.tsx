@@ -182,11 +182,11 @@ function OrganicGlassRim({
             </>
           ) : (
             <>
-              <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
-              <stop offset="28%" stopColor="rgba(232,202,128,0.68)" />
-              <stop offset="58%" stopColor="rgba(8,122,66,0.24)" />
-              <stop offset="84%" stopColor="rgba(238,210,136,0.74)" />
-              <stop offset="100%" stopColor="rgba(255,255,255,0.76)" />
+              <stop offset="0%" stopColor="rgba(229,193,88,0.62)" />
+              <stop offset="30%" stopColor="rgba(201,164,92,0.48)" />
+              <stop offset="58%" stopColor="rgba(22,160,90,0.34)" />
+              <stop offset="84%" stopColor="rgba(232,202,128,0.52)" />
+              <stop offset="100%" stopColor="rgba(201,164,92,0.42)" />
             </>
           )}
         </linearGradient>
@@ -217,11 +217,11 @@ function OrganicGlassRim({
         fill="none"
         stroke={
           variant === 'emerald'
-            ? 'rgba(139,232,172,0.16)'
-            : 'rgba(255,255,255,0.52)'
+            ? 'rgba(139,232,172,0.14)'
+            : 'rgba(201,164,92,0.16)'
         }
         vectorEffect="non-scaling-stroke"
-        style={{ strokeWidth: '16px' }}
+        style={{ strokeWidth: variant === 'emerald' ? '12px' : '4.5px' }}
       />
       {/* Soft inner bevel depth stroke (matches LiquidButton inset bevel) */}
       <path
@@ -229,7 +229,7 @@ function OrganicGlassRim({
         fill="none"
         stroke={`url(#${id}-inner-bevel)`}
         vectorEffect="non-scaling-stroke"
-        style={{ strokeWidth: '7px' }}
+        style={{ strokeWidth: variant === 'emerald' ? '5px' : '2px' }}
       />
       {/* Metallic champagne-gold perimeter */}
       <path
@@ -237,20 +237,20 @@ function OrganicGlassRim({
         fill="none"
         stroke={`url(#${id}-gold-rim)`}
         vectorEffect="non-scaling-stroke"
-        style={{ strokeWidth: '2.8px' }}
+        style={{ strokeWidth: variant === 'emerald' ? '2.4px' : '1.4px' }}
       />
       {/* Slow-moving reflected champagne-gold highlight */}
       {!prefersReducedMotion && (
         <m.path
           d={pathD}
           fill="none"
-          stroke="#FFF6DC"
-          strokeOpacity="0.82"
+          stroke="#F5DDA0"
+          strokeOpacity={variant === 'emerald' ? '0.78' : '0.62'}
           strokeLinecap="round"
           pathLength={100}
           strokeDasharray="15 85"
           vectorEffect="non-scaling-stroke"
-          style={{ strokeWidth: '3px' }}
+          style={{ strokeWidth: variant === 'emerald' ? '2.4px' : '1.6px' }}
           initial={{ strokeDashoffset: 0 }}
           animate={{ strokeDashoffset: -100 }}
           transition={{
@@ -481,25 +481,35 @@ export function ContactSection({
           <div className="absolute left-[14%] top-[8%] h-[420px] w-[580px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,253,247,0.96),transparent_76%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(8,122,66,0.14),transparent_76%)]" />
           <div className="absolute right-[2%] top-[10%] h-[500px] w-[680px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,189,98,0.28),rgba(8,122,66,0.08)_54%,transparent_78%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(0,168,90,0.2),rgba(212,175,55,0.12)_55%,transparent_78%)]" />
 
-          {/* Dedicated Panoramic Dubai Skyline with Burj Khalifa & Emerald-Gold Waves */}
+          {/* Dedicated Panoramic Abu Dhabi Skyline Silhouette & Emerald-Gold Waves */}
           <div
-            className="absolute inset-x-0 bottom-0 z-0 mx-auto h-[420px] max-w-[1600px] opacity-85 sm:h-[480px] lg:h-[540px] dark:opacity-35"
+            className="absolute inset-x-0 bottom-0 z-0 mx-auto h-[380px] max-w-[1600px] opacity-45 sm:h-[440px] lg:h-[490px] dark:opacity-40"
             style={{
               maskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 26%, #000 58%, #000 84%, transparent 100%)',
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30%, #000 62%, #000 84%, transparent 100%)',
               WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 26%, #000 58%, #000 84%, transparent 100%)',
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30%, #000 62%, #000 84%, transparent 100%)',
             }}
           >
             <Image
-              src="/images/contact/dubai-skyline-contact-bg.webp"
+              src="/images/abu-dhabi/abu-dhabi-skyline-light.webp"
               alt=""
               fill
               sizes="100vw"
               loading="eager"
               decoding="async"
               unoptimized
-              className="object-cover object-bottom dark:brightness-75 dark:contrast-110"
+              className="object-cover object-bottom dark:hidden"
+            />
+            <Image
+              src="/images/abu-dhabi/abu-dhabi-skyline-dark.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              decoding="async"
+              unoptimized
+              className="hidden object-cover object-bottom dark:block"
             />
           </div>
 
@@ -700,7 +710,7 @@ export function ContactSection({
               >
                 <div className="h-full w-full drop-shadow-[0_18px_34px_rgba(4,42,23,0.3)]">
                   <div
-                    className="group relative isolate flex h-full flex-col justify-between overflow-hidden bg-[linear-gradient(152deg,rgba(16,142,76,0.78)_0%,rgba(7,92,48,0.86)_48%,rgba(4,52,27,0.90)_100%)] px-8 py-9 text-white backdrop-blur-md saturate-[1.35] sm:px-9 sm:py-10"
+                    className="group relative isolate flex h-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(152deg,rgba(16,142,76,0.78)_0%,rgba(7,92,48,0.86)_48%,rgba(4,52,27,0.90)_100%)] px-8 py-9 text-white backdrop-blur-md saturate-[1.35] sm:px-9 sm:py-10"
                     style={{ clipPath: 'url(#contact-emerald-shape)' }}
                   >
 
@@ -739,7 +749,7 @@ export function ContactSection({
                     {/* Integrated UAE Golden Skyline Along Lower Portion */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 opacity-45"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 opacity-65"
                       style={{
                         maskImage:
                           'linear-gradient(to top, #000 18%, rgba(0,0,0,0.48) 58%, transparent 100%)',
@@ -748,19 +758,19 @@ export function ContactSection({
                       }}
                     >
                       <Image
-                        src="/images/testimonials/dubai-skyline-dark.webp"
+                        src="/images/abu-dhabi/abu-dhabi-skyline-dark.webp"
                         alt=""
                         width={1920}
                         height={320}
                         loading="eager"
                         decoding="async"
                         unoptimized
-                        className="h-full w-full object-cover object-right-bottom sepia-[0.28] saturate-[1.3]"
+                        className="h-full w-full object-cover object-right-bottom mix-blend-screen contrast-110"
                       />
                     </div>
 
-                    {/* Three Contact Information Groups */}
-                    <div className="relative z-10 space-y-5 pb-6">
+                    {/* Three Contact Information Groups (Horizontally & Vertically Centered) */}
+                    <div className="relative z-10 mx-auto w-fit space-y-5">
                       {/* Address */}
                       <div className="flex items-start gap-4">
                         <div className="relative isolate flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FAF7EE]/95 text-[#06522B]">

@@ -309,9 +309,9 @@ export function BlogShowcaseSection({
             className="pointer-events-none absolute inset-0 z-0 opacity-100"
             style={{
               maskImage:
-                'linear-gradient(to bottom, rgba(0,0,0,0.88) 0%, #000 8%, #000 90%, rgba(0,0,0,0.75) 100%)',
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.38) 14%, #000 30%, #000 88%, rgba(0,0,0,0.65) 100%)',
               WebkitMaskImage:
-                'linear-gradient(to bottom, rgba(0,0,0,0.88) 0%, #000 8%, #000 90%, rgba(0,0,0,0.75) 100%)',
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.38) 14%, #000 30%, #000 88%, rgba(0,0,0,0.65) 100%)',
             }}
           >
             <ThemeImage
@@ -326,64 +326,14 @@ export function BlogShowcaseSection({
             />
           </div>
 
+          {/* Seamless Top Dissolve Merging Leadership Insights into The Takhlees Journal */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-[#FAF8F3] via-[#FAF8F3]/75 to-transparent dark:from-[#050807] dark:via-[#050807]/75 sm:h-28"
+          />
+
           {/* Subtle Atmospheric Depth Tint Only Behind Center Cards for Crisp Readability */}
           <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_75%_65%_at_38%_52%,rgba(250,248,243,0.34)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_38%_52%,rgba(5,8,7,0.28)_0%,transparent_72%)]" />
-
-          {/* Top Dual-Arch Curved Horizon Wave with Champagne-Gold Accents */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1440 190"
-            preserveAspectRatio="none"
-            fill="none"
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[120px] w-full sm:h-[150px] lg:h-[175px]"
-            style={{
-              maskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.46) 16%, #000 44%, rgba(0,0,0,0.4) 78%, transparent 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.46) 16%, #000 44%, rgba(0,0,0,0.4) 78%, transparent 100%)',
-            }}
-          >
-            <defs>
-              <linearGradient id="blog-top-sage" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#087A42" stopOpacity="0.18" />
-                <stop offset="50%" stopColor="#C99726" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#087A42" stopOpacity="0.18" />
-              </linearGradient>
-              <linearGradient id="blog-top-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#043A1F" stopOpacity="0.62" />
-                <stop offset="32%" stopColor="#086E3B" stopOpacity="0.22" />
-                <stop offset="50%" stopColor="#087A42" stopOpacity="0.05" />
-                <stop offset="68%" stopColor="#086E3B" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#043A1F" stopOpacity="0.62" />
-              </linearGradient>
-              <linearGradient id="blog-top-gold" x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop offset="0%" stopColor="#C99726" stopOpacity="0.45" />
-                <stop offset="30%" stopColor="#F5DDA0" stopOpacity="0.88" />
-                <stop offset="50%" stopColor="#C99726" stopOpacity="0.32" />
-                <stop offset="70%" stopColor="#F5DDA0" stopOpacity="0.88" />
-                <stop offset="100%" stopColor="#C99726" stopOpacity="0.45" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 0 L1440 0 L1440 112 C 1180 142, 950 56, 720 62 C 490 68, 260 142, 0 112 Z"
-              fill="url(#blog-top-sage)"
-            />
-            <path
-              d="M0 0 L1440 0 L1440 82 C 1200 108, 960 32, 720 38 C 480 44, 240 108, 0 82 Z"
-              fill="url(#blog-top-emerald)"
-            />
-            <path
-              d="M0 82 C 240 108, 480 44, 720 38 C 960 32, 1200 108, 1440 82"
-              stroke="url(#blog-top-gold)"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M0 112 C 260 142, 490 68, 720 62 C 950 56, 1180 142, 1440 112"
-              stroke="url(#blog-top-gold)"
-              strokeOpacity="0.36"
-              strokeWidth="1"
-            />
-          </svg>
 
           {/* Soft Cream-to-Emerald Horizon Transition & Bottom Flowing Organic Waves */}
           <div

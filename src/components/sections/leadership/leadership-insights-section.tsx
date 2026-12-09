@@ -736,7 +736,7 @@ export function LeadershipInsightsSection({
         {/* Soft Bottom Ivory/Obsidian Dissolve so Emerald Wave Melts Seamlessly into Journal */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] h-16 bg-gradient-to-t from-[#FAF8F3] via-[#FAF8F3]/60 to-transparent dark:from-[#050807] dark:via-[#050807]/60 sm:h-20"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] h-24 bg-gradient-to-t from-[#FAF8F3] via-[#FAF8F3]/80 to-transparent dark:from-[#050807] dark:via-[#050807]/80 sm:h-28"
         />
       </section>
   );

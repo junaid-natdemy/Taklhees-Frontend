@@ -337,6 +337,7 @@ export function PublicReviewModal({
               {/* Optional Circular Avatar Cropper */}
               <CircleAvatarCropper
                 compact
+                label="Your Profile Photo"
                 initials={deriveInitials(watchedName || 'TB')}
                 onCroppedFile={(file) => setAvatarFile(file)}
               />

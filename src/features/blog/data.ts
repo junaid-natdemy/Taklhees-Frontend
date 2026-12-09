@@ -1,7 +1,7 @@
 import type { BlogArticle, PaginatedBlogResult } from './types';
 
 export const JOURNAL_PAGE_SIZE = 3;
-export const LANDING_JOURNAL_LIMIT = 6;
+export const LANDING_JOURNAL_LIMIT = 9;
 
 export function paginateBlogArticles(
   articles: readonly BlogArticle[],
@@ -32,8 +32,14 @@ const getDjangoOrigin = () =>
     ''
   );
 
-async function fetchBlogList(includeUnlisted: boolean): Promise<BlogArticle[]> {
-  const qs = includeUnlisted ? '?include_unlisted=1' : '';
+async function fetchBlogList(
+  includeUnlisted: boolean,
+  homeOnly: boolean = false
+): Promise<BlogArticle[]> {
+  const params = new URLSearchParams();
+  if (includeUnlisted) params.set('include_unlisted', '1');
+  if (homeOnly) params.set('home', '1');
+  const qs = params.toString() ? `?${params.toString()}` : '';
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/blog/articles/${qs}`, {
       next: { tags: ['blog'], revalidate: 300 },
@@ -80,7 +86,7 @@ export async function getAllSitemapBlogArticles(): Promise<BlogArticle[]> {
 export async function getLandingBlogArticles(
   limit: number = LANDING_JOURNAL_LIMIT
 ): Promise<BlogArticle[]> {
-  const articles = await getBlogArticles();
+  const articles = await fetchBlogList(false, true);
   return articles.slice(0, Math.max(0, limit));
 }
 

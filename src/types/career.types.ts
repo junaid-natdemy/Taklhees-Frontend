@@ -70,7 +70,12 @@ export interface JobApplicationResponse {
   created_at: string;
 }
 
-export type ApplicationStatus = 'new' | 'reviewed' | 'shortlisted' | 'archived';
+export type ApplicationStatus =
+  | 'new'
+  | 'under_review'
+  | 'interview'
+  | 'confirmed'
+  | 'rejected';
 
 export interface AdminJobOpening extends JobOpening {
   is_active: boolean;
@@ -170,9 +175,10 @@ export const APPLICATION_STATUS_OPTIONS: {
   label: string;
 }[] = [
   { value: 'new', label: 'New' },
-  { value: 'reviewed', label: 'Reviewed' },
-  { value: 'shortlisted', label: 'Shortlisted' },
-  { value: 'archived', label: 'Archived' },
+  { value: 'under_review', label: 'Under Review' },
+  { value: 'interview', label: 'Interview' },
+  { value: 'confirmed', label: 'Confirmed' },
+  { value: 'rejected', label: 'Rejected' },
 ];
 
 export const CAREER_ICON_OPTIONS = [

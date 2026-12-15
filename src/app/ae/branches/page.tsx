@@ -42,8 +42,8 @@ export async function generateMetadata({
     currentPage > 1 ? `/ae/branches?page=${currentPage}` : '/ae/branches';
   const title =
     currentPage > 1
-      ? `UAE Branches (Page ${currentPage}) | ${branchCount} Corporate & PRO Service Centers`
-      : `UAE Branches | ${branchCount} Corporate & PRO Service Centers`;
+      ? `Takhlees Typing Center Branches (Page ${currentPage}) | ${branchCount} Abu Dhabi & UAE Locations`
+      : `Takhlees Typing Center Branches | ${branchCount} Abu Dhabi, Al Ain & UAE Centers`;
   const description = cmsText(
     hero,
     'subtitle',
@@ -58,8 +58,11 @@ export async function generateMetadata({
     image: '/images/branches/branch-hero-desktop.webp',
     imageAlt: 'Takhlees Business UAE architectural branch pavilion and network',
     keywords: [
+      'Takhlees Typing Center Abu Dhabi',
+      'Typing Center Near Me',
+      'Typing Center Near Al Wahda Mall',
+      'Best Typing Center in Abu Dhabi',
       'Takhlees Branches UAE',
-      'Takhlees Abu Dhabi Branches',
       'Typing Center Khalidiya Abu Dhabi',
       'Typing Center Al Zahiyah TCA',
       'Takhlees Al Wahdah Mall',
@@ -67,8 +70,7 @@ export async function generateMetadata({
       'Takhlees MBZ 12 & Shabiya',
       'Takhlees Al Ain & Asharij',
       'Takhlees Fujairah',
-      'PRO Services Khaleefa Street & ADNEC',
-      'Takhlees Baniyas & Al Shahama',
+      'Tasheel & Tawjeeh Near Me',
     ],
   });
 }

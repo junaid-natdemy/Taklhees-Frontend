@@ -37,7 +37,7 @@ function deriveHomeSeo(cms: Awaited<ReturnType<typeof getPublicPageContent>>) {
   );
   const seoTitle =
     headline.toLowerCase().includes('your trusted business partner')
-      ? 'Business Setup & PRO Services in UAE'
+      ? 'Takhlees Business | Typing Center Abu Dhabi, PRO Services & Business Setup UAE'
       : headline.replace(/\.+$/, '');
   return { seoTitle, seoDescription: subtitle };
 }
@@ -53,18 +53,19 @@ export async function generateMetadata(): Promise<Metadata> {
       description: seoDescription,
       noTemplate: true,
       keywords: [
+        'Takhlees Typing Center',
+        'Typing Center Abu Dhabi',
+        'Best Typing Center in Abu Dhabi',
+        'Typing Center Near Me',
         'Business Setup in UAE',
         'PRO Services Abu Dhabi',
         'Takhlees Transactions and Typing',
-        'Typing Center Near Me Abu Dhabi',
         'Authorized Tasheel & Tawjeeh Center Abu Dhabi',
-        'Emirates ID Typing UAE',
+        'Amer Center & Visa Typing UAE',
         'UAE Golden Visa Services',
-        'DOH Licensing Abu Dhabi',
-        'Trade Licence Renewal UAE',
-        'VAT & Corporate Tax UAE',
-        'Business Setup Al Ain & Al Dhafra',
-        'PRO Services Fujairah & Dubai',
+        'DOH Licensing & Engineering License Abu Dhabi',
+        'ADMCC CCTV Permit Abu Dhabi',
+        'ILOE Fine Removal & VAT UAE',
       ],
     }),
     alternates: {

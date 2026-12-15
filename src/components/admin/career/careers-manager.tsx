@@ -4,6 +4,7 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import {
   Briefcase,
+  Download,
   ExternalLink,
   Eye,
   FileText,
@@ -41,12 +42,22 @@ type JobVisibilityFilter = 'ALL' | 'PUBLISHED' | 'DRAFT' | 'FEATURED';
 
 const STATUS_BADGE_CLASS: Record<ApplicationStatus, string> = {
   new: 'border-[#146736]/30 bg-[#146736]/12 text-[#146736] dark:border-[#2EB04B]/35 dark:bg-[#2EB04B]/18 dark:text-[#6EE7A8]',
-  reviewed:
+  under_review:
     'border-[#C9A45C]/35 bg-[#C9A45C]/15 text-[#7B5B17] dark:border-[#E5C158]/35 dark:bg-[#E5C158]/15 dark:text-[#F3D78F]',
-  shortlisted:
+  interview:
+    'border-sky-600/35 bg-sky-600/12 text-sky-800 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-300',
+  confirmed:
     'border-emerald-600/35 bg-emerald-600/15 text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300',
-  archived:
-    'border-neutral-400/30 bg-neutral-500/10 text-neutral-600 dark:border-white/15 dark:bg-white/[0.06] dark:text-[#98A69C]',
+  rejected:
+    'border-[#C2242B]/35 bg-[#C2242B]/12 text-[#C2242B] dark:border-red-400/35 dark:bg-red-500/15 dark:text-red-300',
+};
+
+const STATUS_LABEL_MAP: Record<ApplicationStatus, string> = {
+  new: 'New',
+  under_review: 'Under Review',
+  interview: 'Interview',
+  confirmed: 'Confirmed',
+  rejected: 'Rejected',
 };
 
 export function CareersManager() {
@@ -160,6 +171,67 @@ export function CareersManager() {
   );
   const totalApps = appsData?.count ?? 0;
   const newAppsCount = newAppsCountData?.count ?? 0;
+
+  const handleExportApplicationsCsv = () => {
+    if (applications.length === 0) return;
+
+    const escapeCell = (raw: string | number | null | undefined): string => {
+      const str = String(raw ?? '');
+      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+
+    const headers = [
+      'Reference Code',
+      'Candidate Name',
+      'Email',
+      'Phone',
+      'Job Role',
+      'Location',
+      'Experience',
+      'Notice Period',
+      'Status',
+      'Cover Letter',
+      'CV File',
+      'Submitted At',
+    ];
+
+    const rows = applications.map((app) => [
+      app.reference_code,
+      app.full_name,
+      app.email,
+      app.phone,
+      app.job_title_snapshot,
+      app.current_location,
+      app.years_of_experience,
+      app.notice_period,
+      STATUS_LABEL_MAP[app.status] ?? app.status,
+      app.cover_letter,
+      app.cv_original_name,
+      new Date(app.created_at).toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }),
+    ]);
+
+    const csv =
+      '\uFEFF' +
+      [headers, ...rows]
+        .map((row) => row.map((cell) => escapeCell(cell)).join(','))
+        .join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `takhlees-career-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const nextDisplayOrder =
     jobs.length > 0
@@ -365,6 +437,16 @@ export function CareersManager() {
                 />
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleExportApplicationsCsv}
+              disabled={applications.length === 0}
+              className="admin-liquid-btn-glass inline-flex h-9.5 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-[#146736] disabled:cursor-not-allowed disabled:opacity-45 dark:text-[#6EE7A8]"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
           </div>
         )}
       </div>
@@ -562,7 +644,7 @@ export function CareersManager() {
                         STATUS_BADGE_CLASS.new
                     )}
                   >
-                    {app.status}
+                    {STATUS_LABEL_MAP[app.status] ?? app.status}
                   </span>
                 </div>
 

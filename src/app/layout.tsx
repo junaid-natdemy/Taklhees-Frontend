@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Manrope, Plus_Jakarta_Sans } from 'next/font/google';
+import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { Providers } from '@/providers';
 import './globals.css';
 
@@ -49,6 +50,7 @@ export default function RootLayout({
           }}
         />
         <Providers>{children}</Providers>
+        <GoogleAnalytics />
       </body>
     </html>
   );

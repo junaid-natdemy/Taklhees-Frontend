@@ -37,6 +37,8 @@ export function SectionImageSlotEditor({
     origFocusY: number;
   } | null>(null);
 
+  const isPortraitSlot = slot.key.includes('portrait');
+
   const displayUrl = editState.reset
     ? slot.default_src
     : editState.previewUrl || initialMedia.url || slot.default_src;
@@ -100,8 +102,13 @@ export function SectionImageSlotEditor({
             Locked frame ratio: {slot.aspect_ratio} · Drag image to pan, use slider
             to zoom (0.5x – 3.0x)
           </p>
+          {isPortraitSlot ? (
+            <p className="mt-0.5 text-[11px] font-medium text-[#146736] dark:text-[#6EE7A8]">
+              Tip: Upload a background-removed transparent PNG/WebP portrait for the cleanest look.
+            </p>
+          ) : null}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             ref={inputRef}
             type="file"
@@ -112,7 +119,7 @@ export function SectionImageSlotEditor({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#146736]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#146736] transition hover:bg-[#146736]/5 dark:border-[#2EB04B]/30 dark:bg-white/[0.06] dark:text-[#2EB04B]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#146736]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#146736] transition hover:bg-[#146736]/5 dark:border-[#2EB04B]/30 dark:bg-white/[0.06] dark:text-[#2EB04B]"
           >
             <ImagePlus className="h-3.5 w-3.5" />
             {displayUrl ? 'Replace Photo' : 'Upload Photo'}
@@ -131,7 +138,7 @@ export function SectionImageSlotEditor({
                   reset: true,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-xl border border-black/10 px-2.5 py-1.5 text-xs font-medium text-[#5D6B62] transition hover:bg-black/5 dark:border-white/10 dark:text-[#96A49B] dark:hover:bg-white/10"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-black/10 px-2.5 py-1.5 text-xs font-medium text-[#5D6B62] transition hover:bg-black/5 dark:border-white/10 dark:text-[#96A49B] dark:hover:bg-white/10"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Default
@@ -149,7 +156,10 @@ export function SectionImageSlotEditor({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             className={cn(
-              'relative w-full cursor-grab overflow-hidden rounded-xl border border-black/10 bg-[#EAE6DA] active:cursor-grabbing dark:border-white/15 dark:bg-[#09110D]',
+              'relative w-full cursor-grab overflow-hidden rounded-xl border border-black/10 active:cursor-grabbing dark:border-white/15',
+              isPortraitSlot
+                ? 'bg-[repeating-conic-gradient(#EFECE4_0%_25%,#FFFFFF_0%_50%)] bg-[length:16px_16px] dark:bg-[repeating-conic-gradient(#0E1913_0%_25%,#14231B_0%_50%)]'
+                : 'bg-[#EAE6DA] dark:bg-[#09110D]',
               aspectClass
             )}
           >
@@ -165,6 +175,7 @@ export function SectionImageSlotEditor({
                 transformOrigin: `${editState.focusX}% ${editState.focusY}%`,
               }}
             />
+
             <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white">
               {editState.zoom.toFixed(2)}x · {editState.focusX}% {editState.focusY}%
             </span>

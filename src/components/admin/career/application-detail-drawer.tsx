@@ -157,7 +157,7 @@ export function ApplicationDetailDrawer({
                 <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#55635A] dark:text-[#98A69C]">
                   Application Status
                 </p>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                   {APPLICATION_STATUS_OPTIONS.map((opt) => {
                     const active = application.status === opt.value;
                     return (
@@ -269,7 +269,14 @@ export function ApplicationDetailDrawer({
                       Submitted On
                     </p>
                     <p className="text-[13px] font-semibold text-[#141A15] dark:text-[#F4F1EA]">
-                      {new Date(application.created_at).toLocaleString()}
+                      {new Date(application.created_at).toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true,
+                      })}
                     </p>
                   </div>
                 </div>

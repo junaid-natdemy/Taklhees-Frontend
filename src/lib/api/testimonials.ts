@@ -1,3 +1,5 @@
+import { isDemoMode } from '@/lib/demo/config';
+import { DEMO_TESTIMONIALS } from '@/lib/demo/content-demo';
 import type { PublicTestimonial } from '@/types/testimonial.types';
 
 const getDjangoOrigin = () =>
@@ -9,6 +11,9 @@ export async function getPublicTestimonials(
   testimonials: PublicTestimonial[];
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return { testimonials: DEMO_TESTIMONIALS, unavailable: false };
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/testimonials/?country=${encodeURIComponent(country)}`,

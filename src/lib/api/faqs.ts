@@ -1,3 +1,6 @@
+import { isDemoMode } from '@/lib/demo/config';
+import { getDemoFaqsData } from '@/lib/demo/content-demo';
+
 export type FaqIconKey =
   | 'general'
   | 'company-setup'
@@ -68,6 +71,9 @@ const getDjangoOrigin = () =>
   (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 
 export async function getPublicFaqsData(): Promise<PublicFaqResponse | null> {
+  if (isDemoMode()) {
+    return getDemoFaqsData();
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/faqs/public`, {
       next: {

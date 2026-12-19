@@ -40,7 +40,7 @@ const LiquidGlassArrowButton = React.memo(function LiquidGlassArrowButton({
       aria-label={ariaLabel}
       className={cn(
         'group relative isolate flex h-11 w-11 xl:h-12 xl:w-12 cursor-pointer items-center justify-center rounded-full touch-manipulation select-none overflow-hidden',
-        'bg-gradient-to-b from-white/95 via-white/75 to-[#EBF5EE]/90 backdrop-blur-md backdrop-saturate-150',
+        'bg-gradient-to-b from-white/95 via-white/75 to-[#EBF5EE]/90 backdrop-blur-sm md:backdrop-blur-md md:backdrop-saturate-150',
         'border border-[#146736]/22 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.16),0_3px_10px_-2px_rgba(20,103,54,0.16),inset_0_2px_3px_rgba(255,255,255,1),inset_0_-4px_8px_rgba(20,103,54,0.16)]',
         'text-neutral-800 hover:scale-105 hover:border-[#146736]/45 hover:text-[#146736] active:scale-95',
         'dark:bg-gradient-to-b dark:from-[#0E1E16]/90 dark:via-[#08110C]/85 dark:to-[#075B35]/35 dark:border-[#00A85A]/45',
@@ -203,7 +203,7 @@ export function ImpactSection({
     <section
       id="impact"
       aria-labelledby="impact-section-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F6F1_18%,#F7F6F1_100%)] py-16 sm:py-20 lg:py-24 dark:bg-[linear-gradient(180deg,#080909_0%,#050807_18%,#050807_100%)] transition-colors duration-300"
+      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#F7F5F0_0%,#F7F6F1_18%,#F7F6F1_100%)] py-16 [contain:layout_style] sm:py-20 lg:py-24 dark:bg-[linear-gradient(180deg,#080909_0%,#050807_18%,#050807_100%)] transition-colors duration-300"
     >
       {/* Code-Constructed Dotted Globe, Orbital Rings, Floating Particles & Dubai Skyline */}
       <ImpactGlobeBackdrop />

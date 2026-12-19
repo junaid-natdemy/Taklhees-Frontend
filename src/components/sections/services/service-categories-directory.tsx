@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import {
   AccentHeadingWord,
@@ -82,7 +82,7 @@ export function ServiceCategoriesDirectory({
     <section
       id="service-categories"
       aria-labelledby="service-categories-heading"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] py-14 text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA] sm:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] py-14 text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA] sm:py-16 lg:py-20"
     >
       {/* ------------------------------------------------------------------ */}
       {/* Reused Home / Gallery Atmosphere & Masked Dubai Skyline Watermarks  */}
@@ -280,7 +280,7 @@ export function ServiceCategoriesDirectory({
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
         {/* Compact Editorial Section Header + Liquid Glass Category Filter */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? false : { opacity: 0.99, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -312,7 +312,7 @@ export function ServiceCategoriesDirectory({
             <p className="mt-3 text-[15px] leading-[1.62] text-[#4E5952] dark:text-[#AAB7AF] sm:text-[15.5px]">
               {subtitle}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Liquid Glass Filter Capsule */}
           {!unavailable && categories.length > 0 ? (

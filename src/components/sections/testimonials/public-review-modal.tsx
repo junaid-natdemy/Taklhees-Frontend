@@ -121,10 +121,10 @@ export function PublicReviewModal({
     >
       <div
         onClick={() => !isSubmitting && onClose()}
-        className="fixed inset-0 bg-[#050B08]/60 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#050B08]/60 backdrop-blur-sm md:backdrop-blur-md transition-opacity"
       />
 
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-[580px] flex-col overflow-hidden rounded-[28px] border border-[#C9A45C]/45 bg-[#FCFBF7]/[0.97] shadow-[0_32px_90px_-18px_rgba(4,48,29,0.42)] backdrop-blur-2xl animate-in fade-in-0 zoom-in-95 duration-200 dark:border-[#C9A45C]/25 dark:bg-[#08150F]/[0.97] dark:shadow-[0_36px_96px_-16px_rgba(0,0,0,0.92)]">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-[580px] flex-col overflow-hidden rounded-[28px] border border-[#C9A45C]/45 bg-[#FCFBF7]/[0.97] shadow-[0_32px_90px_-18px_rgba(4,48,29,0.42)] backdrop-blur-sm md:backdrop-blur-2xl animate-in fade-in-0 zoom-in-95 duration-200 dark:border-[#C9A45C]/25 dark:bg-[#08150F]/[0.97] dark:shadow-[0_36px_96px_-16px_rgba(0,0,0,0.92)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#087A42] via-[#C9A45C] to-[#C2242B]"

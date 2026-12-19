@@ -1,3 +1,5 @@
+import { isDemoMode } from '@/lib/demo/config';
+import { DEMO_BLOG_ARTICLES } from '@/lib/demo/content-demo';
 import type { BlogArticle, PaginatedBlogResult } from './types';
 
 export const JOURNAL_PAGE_SIZE = 3;
@@ -36,6 +38,11 @@ async function fetchBlogList(
   includeUnlisted: boolean,
   homeOnly: boolean = false
 ): Promise<BlogArticle[]> {
+  if (isDemoMode()) {
+    return homeOnly
+      ? DEMO_BLOG_ARTICLES.filter((a) => a.isFeatured !== false)
+      : DEMO_BLOG_ARTICLES;
+  }
   const params = new URLSearchParams();
   if (includeUnlisted) params.set('include_unlisted', '1');
   if (homeOnly) params.set('home', '1');
@@ -93,6 +100,9 @@ export async function getLandingBlogArticles(
 export async function getBlogArticleBySlug(
   slug: string
 ): Promise<BlogArticle | null> {
+  if (isDemoMode()) {
+    return DEMO_BLOG_ARTICLES.find((a) => a.slug === slug) ?? null;
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/blog/articles/${encodeURIComponent(slug)}/`,

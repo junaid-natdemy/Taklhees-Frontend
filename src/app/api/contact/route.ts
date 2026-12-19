@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { isDemoMode } from '@/lib/demo/config';
 
 const getDjangoOrigin = () =>
   (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(
@@ -61,6 +62,16 @@ export async function POST(request: Request) {
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       return buildValidationErrorResponse(parsed.error);
+    }
+
+    if (isDemoMode()) {
+      return NextResponse.json(
+        {
+          id: 999,
+          message: 'Thank you! Your enquiry has been received (Demo Preview).',
+        },
+        { status: 201 }
+      );
     }
 
     const djangoRes = await fetch(

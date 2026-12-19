@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { isDemoMode } from '@/lib/demo/config';
 
 const getDjangoOrigin = () =>
   (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(
@@ -28,6 +29,17 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { errors: { email: [firstError] }, message: firstError },
         { status: 400 }
+      );
+    }
+
+    if (isDemoMode()) {
+      return NextResponse.json(
+        {
+          id: 999,
+          email: parsed.data.email,
+          message: 'Subscribed to Takhlees Business Briefing (Demo Preview).',
+        },
+        { status: 201 }
       );
     }
 

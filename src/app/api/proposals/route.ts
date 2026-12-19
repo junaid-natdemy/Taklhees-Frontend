@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { isDemoMode } from '@/lib/demo/config';
 
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB per file
 const MAX_ATTACHMENTS = 5;
@@ -143,6 +144,16 @@ export async function POST(request: Request) {
     const parsed = proposalSchema.safeParse(payload);
     if (!parsed.success) {
       return buildValidationErrorResponse(parsed.error);
+    }
+
+    if (isDemoMode()) {
+      return NextResponse.json(
+        {
+          id: 999,
+          message: 'Proposal request received (Demo Preview).',
+        },
+        { status: 201 }
+      );
     }
 
     const forwardData = new FormData();

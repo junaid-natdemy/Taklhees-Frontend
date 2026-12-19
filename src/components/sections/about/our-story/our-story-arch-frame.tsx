@@ -164,7 +164,7 @@ export function OurStoryArchFrame({
 
       {/* Layer 1: Optical Liquid-Glass Outer Frame & Refracting Border Collar */}
       <div
-        className="relative z-[1] h-full w-full overflow-hidden bg-[linear-gradient(142deg,rgba(255,255,255,0.68)_0%,rgba(240,247,243,0.34)_48%,rgba(255,252,244,0.60)_100%)] p-[10px] backdrop-blur-md backdrop-saturate-150 dark:bg-[linear-gradient(142deg,rgba(18,42,30,0.78)_0%,rgba(10,24,17,0.62)_50%,rgba(14,34,24,0.74)_100%)] sm:p-[12px] lg:p-[14px]"
+        className="relative z-[1] h-full w-full overflow-hidden bg-[linear-gradient(142deg,rgba(255,255,255,0.68)_0%,rgba(240,247,243,0.34)_48%,rgba(255,252,244,0.60)_100%)] p-[10px] backdrop-blur-sm md:backdrop-blur-md md:backdrop-saturate-150 dark:bg-[linear-gradient(142deg,rgba(18,42,30,0.78)_0%,rgba(10,24,17,0.62)_50%,rgba(14,34,24,0.74)_100%)] sm:p-[12px] lg:p-[14px]"
         style={{
           clipPath: `url(#${clipId})`,
           WebkitClipPath: `url(#${clipId})`,
@@ -295,7 +295,7 @@ export function OurStoryMobileArchImage({
 
       {/* Mobile Optical Liquid-Glass Outer Frame */}
       <div
-        className="relative z-[1] h-full w-full overflow-hidden bg-[linear-gradient(142deg,rgba(255,255,255,0.68)_0%,rgba(240,247,243,0.34)_48%,rgba(255,252,244,0.60)_100%)] p-[8px] backdrop-blur-md backdrop-saturate-150 dark:bg-[linear-gradient(142deg,rgba(18,42,30,0.78)_0%,rgba(10,24,17,0.62)_50%,rgba(14,34,24,0.74)_100%)] sm:p-[10px]"
+        className="relative z-[1] h-full w-full overflow-hidden bg-[linear-gradient(142deg,rgba(255,255,255,0.68)_0%,rgba(240,247,243,0.34)_48%,rgba(255,252,244,0.60)_100%)] p-[8px] backdrop-blur-sm md:backdrop-blur-md md:backdrop-saturate-150 dark:bg-[linear-gradient(142deg,rgba(18,42,30,0.78)_0%,rgba(10,24,17,0.62)_50%,rgba(14,34,24,0.74)_100%)] sm:p-[10px]"
         style={{
           clipPath: `url(#${clipId})`,
           WebkitClipPath: `url(#${clipId})`,

@@ -5,7 +5,7 @@ import { AccentHeadingWord } from '@/components/ui/heading-accent';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
   ArrowRight,
@@ -210,7 +210,7 @@ function GlassSelectField({
 
       <AnimatePresence>
         {open ? (
-          <motion.ul
+          <m.ul
             role="listbox"
             aria-labelledby={id}
             initial={
@@ -225,7 +225,7 @@ function GlassSelectField({
                 : { opacity: 0, y: -4, scale: 0.98 }
             }
             transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-52 overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-52 overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-sm md:backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
           >
             {options.map((option) => {
               const selected = option === value;
@@ -252,7 +252,7 @@ function GlassSelectField({
                 </li>
               );
             })}
-          </motion.ul>
+          </m.ul>
         ) : null}
       </AnimatePresence>
     </div>
@@ -487,14 +487,14 @@ export function ServiceRequirementsProposal({
     <section
       id="request-proposal"
       aria-labelledby="requirements-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-[#F7F5F0] pt-2 pb-10 text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-3 sm:pb-12 lg:pb-14"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#F7F5F0] pt-2 pb-10 text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-3 sm:pb-12 lg:pb-14"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.94fr_1.06fr] lg:gap-6">
           {/* ============================================================== */}
           {/* LEFT PANEL: Light Warm-Ivory Liquid Glass — Requirements       */}
           {/* ============================================================== */}
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -671,17 +671,17 @@ export function ServiceRequirementsProposal({
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* ============================================================== */}
           {/* RIGHT PANEL: Deep Emerald Liquid Glass — Request a Proposal    */}
           {/* ============================================================== */}
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
-            className="relative overflow-hidden rounded-[20px] border border-[#6EE7A8]/25 p-4 text-white shadow-[0_24px_48px_-16px_rgba(10,48,26,0.45),inset_0_1px_1px_rgba(255,255,255,0.28)] backdrop-blur-xl sm:p-5"
+            className="relative overflow-hidden rounded-[20px] border border-[#6EE7A8]/25 p-4 text-white shadow-[0_24px_48px_-16px_rgba(10,48,26,0.45),inset_0_1px_1px_rgba(255,255,255,0.28)] backdrop-blur-sm md:backdrop-blur-xl sm:p-5"
             style={{
               background: [
                 'radial-gradient(85% 65% at 15% 0%, rgba(46, 176, 75, 0.24) 0%, transparent 60%)',
@@ -698,7 +698,7 @@ export function ServiceRequirementsProposal({
 
             {/* Header */}
             <div className="relative z-10 flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/12 text-[#8BE8AC] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] backdrop-blur-md">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/12 text-[#8BE8AC] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] md:backdrop-blur-md">
                 <Send className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -715,7 +715,7 @@ export function ServiceRequirementsProposal({
 
             <AnimatePresence mode="wait">
               {submittedMessage ? (
-                <motion.div
+                <m.div
                   key="proposal-success"
                   initial={
                     prefersReducedMotion
@@ -725,7 +725,7 @@ export function ServiceRequirementsProposal({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                  className="relative z-10 mt-6 rounded-2xl border border-white/25 bg-white/10 p-6 text-center backdrop-blur-md sm:p-8"
+                  className="relative z-10 mt-6 rounded-2xl border border-white/25 bg-white/10 p-6 text-center md:backdrop-blur-md sm:p-8"
                 >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#8BE8AC]/45 bg-[#1B8A49]/80 text-white shadow-lg">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
@@ -747,9 +747,9 @@ export function ServiceRequirementsProposal({
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Submit another request</span>
                   </button>
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.form
+                <m.form
                   key="proposal-form"
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
@@ -865,7 +865,7 @@ export function ServiceRequirementsProposal({
 
                       <AnimatePresence initial={false}>
                         {selectedNationality === 'Other' ? (
-                          <motion.div
+                          <m.div
                             key="other-nationality-wrap"
                             initial={
                               prefersReducedMotion
@@ -895,7 +895,7 @@ export function ServiceRequirementsProposal({
                                 {errors.otherNationality.message}
                               </p>
                             ) : null}
-                          </motion.div>
+                          </m.div>
                         ) : null}
                       </AnimatePresence>
                     </div>
@@ -934,7 +934,7 @@ export function ServiceRequirementsProposal({
 
                       <AnimatePresence initial={false}>
                         {selectedEmirate === 'Other' ? (
-                          <motion.div
+                          <m.div
                             key="other-emirate-wrap"
                             initial={
                               prefersReducedMotion
@@ -964,7 +964,7 @@ export function ServiceRequirementsProposal({
                                 {errors.otherEmirate.message}
                               </p>
                             ) : null}
-                          </motion.div>
+                          </m.div>
                         ) : null}
                       </AnimatePresence>
                     </div>
@@ -1057,7 +1057,7 @@ export function ServiceRequirementsProposal({
                   </div>
 
                   {/* Row 5: Attach Documents (Optional) */}
-                  <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 backdrop-blur-md">
+                  <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 md:backdrop-blur-md">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/14 text-[#8BE8AC]">
@@ -1150,10 +1150,10 @@ export function ServiceRequirementsProposal({
                       )}
                     </LiquidButton>
                   </div>
-                </motion.form>
+                </m.form>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

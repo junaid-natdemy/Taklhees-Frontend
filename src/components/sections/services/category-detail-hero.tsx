@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   Building2,
   ChevronRight,
@@ -71,7 +71,7 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
   return (
     <section
       aria-labelledby="category-hero-title"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA] lg:min-h-[540px] xl:min-h-[570px]"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA] lg:min-h-[540px] xl:min-h-[570px]"
     >
       {/* ------------------------------------------------------------------ */}
       {/* 1. Ambient Ivory / Obsidian Canvas                                  */}
@@ -112,7 +112,7 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
       <div className="relative z-[4] mx-auto max-w-7xl px-4 pt-20 pb-0 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28 lg:pb-32 xl:pb-36">
         <div className="relative z-10 max-w-[39rem] py-3 sm:py-4">
           {/* Plain Editorial Breadcrumb: Home -> Services -> Current Category */}
-          <motion.nav
+          <m.nav
             {...reveal(0.04)}
             aria-label="Breadcrumb"
             className="mb-4 flex max-w-full flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#526058] dark:text-[#98A89F]"
@@ -144,10 +144,10 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
             >
               {category.short_tab_label || category.name}
             </span>
-          </motion.nav>
+          </m.nav>
 
           {/* Small Liquid-Glass Category Label */}
-          <motion.div {...reveal(0.09)} className="mb-3">
+          <m.div {...reveal(0.09)} className="mb-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A45C]/45 bg-white/70 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#146736] shadow-[0_4px_14px_-4px_rgba(16,42,26,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-[#C9A45C]/30 dark:bg-[#0D1E16]/75 dark:text-[#6EE7A8]">
               <FolderOpen
                 className="h-3.5 w-3.5 text-[#146736] dark:text-[#D9BA73]"
@@ -155,10 +155,10 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
               />
               <span>Service Category · {formattedNumber}</span>
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Dynamic Category Headline */}
-          <motion.h1
+          <m.h1
             id="category-hero-title"
             {...reveal(0.14)}
             className="font-serif text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] text-[#212121] dark:text-[#F4F1EA] sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.3rem]"
@@ -176,20 +176,20 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
                 )}
               </>
             ) : null}
-          </motion.h1>
+          </m.h1>
 
           {/* CMS Category Description */}
           {category.description ? (
-            <motion.p
+            <m.p
               {...reveal(0.2)}
               className="mt-4 max-w-[35rem] text-[15px] leading-[1.65] text-[#4A554E] dark:text-[#B4BEB7] sm:text-[16px]"
             >
               {category.description}
-            </motion.p>
+            </m.p>
           ) : null}
 
           {/* Liquid-Glass Supporting Information Capsules */}
-          <motion.div
+          <m.div
             {...reveal(0.26)}
             className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
@@ -216,7 +216,7 @@ export function CategoryDetailHero({ category }: CategoryDetailHeroProps) {
               />
               <span>End-to-End Assistance</span>
             </span>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

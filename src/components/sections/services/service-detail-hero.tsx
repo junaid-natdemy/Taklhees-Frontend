@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Building2,
@@ -271,7 +271,7 @@ export function ServiceDetailHero({
   return (
     <section
       aria-labelledby="service-hero-title"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA]"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA]"
     >
       {/* ------------------------------------------------------------------ */}
       {/* 1. Approved Takhlees Ivory/Obsidian Ambient & Skyline Atmosphere   */}
@@ -332,7 +332,7 @@ export function ServiceDetailHero({
       {/* ------------------------------------------------------------------ */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-[74px] pb-3 sm:px-6 sm:pt-[78px] sm:pb-4 lg:px-8 lg:pt-[84px] lg:pb-4">
         {/* Compact Breadcrumb: Home -> Services -> Category -> Service Name */}
-        <motion.nav
+        <m.nav
           {...reveal(0.02)}
           aria-label="Breadcrumb"
           className="mb-2.5 flex max-w-full flex-wrap items-center gap-1.5 text-[11.5px] font-medium text-[#526058] dark:text-[#98A89F]"
@@ -374,13 +374,13 @@ export function ServiceDetailHero({
           >
             {service.title}
           </span>
-        </motion.nav>
+        </m.nav>
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 xl:gap-12">
           {/* LEFT — SERVICE INFORMATION & OVERVIEW */}
           <div className="min-w-0">
             {/* Refined Category Badge */}
-            <motion.div {...reveal(0.05)} className="mb-2">
+            <m.div {...reveal(0.05)} className="mb-2">
               <Link
                 href={categoryPath}
                 className="category-control-liquid-glass inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/40 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#146736] transition-all duration-200 hover:border-[#146736]/50 dark:border-[#C9A45C]/28 dark:text-[#6EE7A8] dark:hover:border-[#2EB04B]/50"
@@ -391,10 +391,10 @@ export function ServiceDetailHero({
                 />
                 <span>{categoryLabel}</span>
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* Editorial H1 */}
-            <motion.h1
+            <m.h1
               id="service-hero-title"
               {...reveal(0.08)}
               className="font-serif text-[1.95rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#212121] dark:text-[#F4F1EA] sm:text-[2.4rem] lg:text-[2.75rem] xl:text-[2.95rem]"
@@ -412,21 +412,21 @@ export function ServiceDetailHero({
                   )}
                 </>
               ) : null}
-            </motion.h1>
+            </m.h1>
 
             {/* CMS Short Introduction */}
             {service.summary ? (
-              <motion.p
+              <m.p
                 {...reveal(0.12)}
                 className="mt-2.5 max-w-[35rem] text-[14.5px] leading-[1.58] text-[#4A554E] dark:text-[#B4BEB7] sm:text-[15px]"
               >
                 {service.summary}
-              </motion.p>
+              </m.p>
             ) : null}
 
             {/* Key Scope & Included Procedures (Compact Two-Column CMS List) */}
             {featuredDeliverables.length > 0 ? (
-              <motion.div
+              <m.div
                 {...reveal(0.2)}
                 className="mt-3.5 border-t border-[#146736]/12 pt-3 dark:border-white/10"
               >
@@ -450,11 +450,11 @@ export function ServiceDetailHero({
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </m.div>
             ) : null}
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
+            <m.div
               {...reveal(0.24)}
               className="mt-4 flex flex-wrap items-center gap-3"
             >
@@ -484,11 +484,11 @@ export function ServiceDetailHero({
                   <span>Contact Support</span>
                 </Link>
               </LiquidButton>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* RIGHT — SEAMLESSLY BLENDED VISUAL & LIQUID-GLASS PANEL */}
-          <motion.div
+          <m.div
             {...(prefersReducedMotion
               ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
               : {
@@ -532,13 +532,13 @@ export function ServiceDetailHero({
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* ---------------------------------------------------------------- */}
         {/* 3. Slim Horizontal Liquid-Glass Service Information Strip        */}
         {/* ---------------------------------------------------------------- */}
-        <motion.div
+        <m.div
           {...reveal(0.27)}
           className="service-item-liquid-glass mt-5 rounded-2xl px-4 py-2 sm:mt-6 sm:px-5 sm:py-2"
         >
@@ -573,7 +573,7 @@ export function ServiceDetailHero({
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* ------------------------------------------------------------------ */}

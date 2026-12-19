@@ -59,7 +59,7 @@ export function WhatSetsUsApartSection({
     <section
       id="what-sets-us-apart"
       aria-labelledby="what-sets-us-apart-heading"
-      className="relative overflow-hidden bg-[#F7F5EF] transition-colors duration-300 dark:bg-[#050B08]"
+      className="relative overflow-hidden bg-[#F7F5EF] transition-colors duration-300 [contain:layout_style] dark:bg-[#050B08]"
     >
       {/* ================= LAYER 1: FULL-BLEED WARM IVORY ARCHITECTURAL ENVIRONMENT ================= */}
       <div

@@ -1,3 +1,6 @@
+import { isDemoMode } from '@/lib/demo/config';
+import { DEMO_TRUST_DATA } from '@/lib/demo/content-demo';
+
 export interface TrustDocumentDto {
   id: number;
   category: number;
@@ -45,6 +48,9 @@ const getDjangoOrigin = () =>
   (process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 
 export async function getPublicTrustData(): Promise<PublicTrustResponse | null> {
+  if (isDemoMode()) {
+    return DEMO_TRUST_DATA;
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/trust/`, {
       next: {

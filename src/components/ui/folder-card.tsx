@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { m, useReducedMotion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -116,7 +116,7 @@ export const FolderCard = React.forwardRef<HTMLDivElement, FolderCardProps>(
     const animate = interactive && !reduceMotion;
 
     return (
-      <motion.div
+      <m.div
         ref={ref}
         initial="rest"
         animate="rest"
@@ -141,7 +141,7 @@ export const FolderCard = React.forwardRef<HTMLDivElement, FolderCardProps>(
         <div className="relative box-border aspect-[544/522] w-full rounded-[8.46cqw] bg-[var(--folder-card-bezel)] p-[2.57cqw] shadow-[0_2cqw_5cqw_-2cqw_rgb(0_0_0/.5)]">
           <div className="relative h-full w-full overflow-hidden rounded-[5.88cqw] bg-[var(--folder-card-surface)]">
             <div className="absolute left-px right-px top-0 h-[54%] overflow-hidden">
-              <motion.div
+              <m.div
                 variants={animate ? coverVariants : undefined}
                 transition={SPRING}
                 className="h-full w-full origin-bottom"
@@ -161,11 +161,11 @@ export const FolderCard = React.forwardRef<HTMLDivElement, FolderCardProps>(
                     className="h-full w-full"
                   />
                 )}
-              </motion.div>
+              </m.div>
             </div>
 
             <div className="absolute -left-px -right-px inset-y-0 overflow-hidden">
-              <motion.div
+              <m.div
                 variants={animate ? panelVariants : undefined}
                 transition={SPRING}
                 className="absolute inset-0"
@@ -204,7 +204,7 @@ export const FolderCard = React.forwardRef<HTMLDivElement, FolderCardProps>(
                     {subtitle}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
 
             <div className="absolute inset-x-[4.78cqw] bottom-[4.3cqw] flex items-baseline justify-between leading-none text-[var(--folder-card-title)]">
@@ -220,7 +220,7 @@ export const FolderCard = React.forwardRef<HTMLDivElement, FolderCardProps>(
             </div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     );
   },
 );

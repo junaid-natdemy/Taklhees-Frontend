@@ -1,4 +1,9 @@
 import { siteConfig } from '@/config/site';
+import {
+  DEMO_JOB_OPENINGS,
+  queryDemoJobOpenings,
+} from '@/lib/demo/careers-demo';
+import { isDemoMode } from '@/lib/demo/config';
 import type {
   CareerJobsQueryParams,
   CareerJobsResponse,
@@ -55,6 +60,9 @@ export async function getPublicJobOpenings(
   data: CareerJobsResponse;
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return { data: queryDemoJobOpenings(params), unavailable: false };
+  }
   try {
     const qs = buildCareersQueryString(params);
     const res = await fetch(`${getDjangoOrigin()}/api/v1/careers/jobs/${qs}`, {
@@ -83,6 +91,10 @@ export async function getPublicJobOpeningBySlug(slug: string): Promise<{
   job: JobOpening | null;
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    const job = DEMO_JOB_OPENINGS.find((j) => j.slug === slug) ?? null;
+    return { job, unavailable: false };
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/careers/jobs/${encodeURIComponent(slug)}/`,
@@ -110,6 +122,9 @@ export async function fetchClientJobOpenings(
   data: CareerJobsResponse;
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return { data: queryDemoJobOpenings(params), unavailable: false };
+  }
   try {
     const qs = buildCareersQueryString(params);
     const base = siteConfig.apiBaseUrl.replace(/\/+$/, '');
@@ -148,6 +163,20 @@ export function submitJobApplication(
   formData: FormData,
   onProgress?: (percent: number) => void
 ): Promise<SubmitApplicationResult> {
+  if (isDemoMode()) {
+    onProgress?.(100);
+    return Promise.resolve({
+      ok: true,
+      data: {
+        id: 999,
+        reference_code: 'TK-DEMO-999',
+        job_id: Number(formData.get('job') || 1),
+        job_title: String(formData.get('job_title') || 'Takhlees Role'),
+        status: 'new',
+        created_at: new Date().toISOString(),
+      },
+    });
+  }
   return new Promise((resolve) => {
     const base = siteConfig.apiBaseUrl.replace(/\/+$/, '');
     const xhr = new XMLHttpRequest();

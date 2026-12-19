@@ -1,3 +1,10 @@
+import { isDemoMode } from '@/lib/demo/config';
+import {
+  DEMO_SERVICE_CATEGORIES,
+  getDemoFeaturedServices,
+  getDemoServiceCategoryBySlug,
+} from '@/lib/demo/services-demo';
+
 export interface ServiceCategoryItem {
   id: number;
   sequence_number: number;
@@ -62,6 +69,9 @@ export async function getPublicServiceCategories(): Promise<{
   categories: ServiceCategoryItem[];
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return { categories: DEMO_SERVICE_CATEGORIES, unavailable: false };
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/services/categories/`, {
       next: { tags: ['services'], revalidate: 3600 },
@@ -82,6 +92,12 @@ export async function getPublicServiceCategory(slug: string): Promise<{
   category: ServiceCategoryDetail | null;
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return {
+      category: getDemoServiceCategoryBySlug(slug),
+      unavailable: false,
+    };
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/services/categories/${encodeURIComponent(slug)}/`,
@@ -114,6 +130,9 @@ export async function getPublicServiceDetail(
 }
 
 export async function getPublicFeaturedServices(): Promise<ServiceItemRecord[]> {
+  if (isDemoMode()) {
+    return getDemoFeaturedServices().slice(0, 4);
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/services/featured/`, {
       next: { tags: ['services', 'pages-cms-home'], revalidate: 300 },

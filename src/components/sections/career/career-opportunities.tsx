@@ -4,7 +4,7 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpDown,
@@ -166,7 +166,7 @@ function CareerFilterSelect({
 
       <AnimatePresence>
         {open ? (
-          <motion.ul
+          <m.ul
             role="listbox"
             aria-labelledby={id}
             initial={
@@ -181,7 +181,7 @@ function CareerFilterSelect({
                 : { opacity: 0, y: -4, scale: 0.98 }
             }
             transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-56 min-w-[180px] overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-56 min-w-[180px] overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-sm md:backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
           >
             <li role="option" aria-selected={!value}>
               <button
@@ -235,7 +235,7 @@ function CareerFilterSelect({
                 </li>
               );
             })}
-          </motion.ul>
+          </m.ul>
         ) : null}
       </AnimatePresence>
     </div>
@@ -390,7 +390,7 @@ export function CareerOpportunities({
     <section
       id="current-opportunities"
       aria-labelledby="career-opportunities-title"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] pt-14 pb-9 text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-16 sm:pb-10 lg:pt-18 lg:pb-12"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] pt-14 pb-9 text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-16 sm:pb-10 lg:pt-18 lg:pb-12"
     >
       {/* Top Emerald-Gold Wave Transition */}
       <div

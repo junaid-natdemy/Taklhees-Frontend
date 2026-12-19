@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ChevronRight,
@@ -178,7 +178,7 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
     <section
       ref={sectionRef}
       aria-label="Takhlees Business Services Hero"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA] lg:min-h-[580px] xl:min-h-[620px]"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA] lg:min-h-[580px] xl:min-h-[620px]"
     >
       {/* ------------------------------------------------------------------ */}
       {/* 1. Ambient Ivory / Obsidian Canvas                                  */}
@@ -222,7 +222,7 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
           {/* Left Column Editorial Block */}
           <div className="relative z-10 max-w-[34.5rem] py-3 sm:py-4 lg:py-5">
             {/* Simple Editorial Breadcrumb Text */}
-            <motion.nav
+            <m.nav
               {...reveal(0.04)}
               aria-label="Breadcrumb"
               className="mb-4 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#526058] dark:text-[#98A89F]"
@@ -244,20 +244,20 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
               >
                 Services
               </span>
-            </motion.nav>
+            </m.nav>
 
             {/* Optional Eyebrow */}
             {eyebrow ? (
-              <motion.p
+              <m.p
                 {...reveal(0.09)}
                 className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#146736] dark:text-[#2EB04B]"
               >
                 {eyebrow}
-              </motion.p>
+              </m.p>
             ) : null}
 
             {/* Editorial Split Serif Heading with Curved Champagne-Gold Underline */}
-            <motion.h1
+            <m.h1
               {...reveal(0.14)}
               className="font-serif text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#212121] dark:text-[#F4F1EA] sm:text-[2.75rem] lg:text-[3.2rem] xl:text-[3.55rem]"
             >
@@ -288,7 +288,7 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
                           <stop offset="100%" stopColor="#D6B572" stopOpacity="0.2" />
                         </linearGradient>
                       </defs>
-                      <motion.path
+                      <m.path
                         d="M3 12.5C58 5.2 138 3.2 216 9.6C160 8.5 76 11.2 4 15.2Z"
                         fill="url(#servicesHeadingGoldStroke)"
                         initial={
@@ -308,18 +308,18 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
                   </span>
                 </>
               ) : null}
-            </motion.h1>
+            </m.h1>
 
             {/* Supporting Description */}
-            <motion.p
+            <m.p
               {...reveal(0.2)}
               className="mt-4 max-w-[30.5rem] text-[15px] leading-[1.65] text-[#4A554E] dark:text-[#B4BEB7] sm:text-[16px]"
             >
               {subtitle}
-            </motion.p>
+            </m.p>
 
             {/* Compact Dual Liquid-Glass CTA Actions */}
-            <motion.div
+            <m.div
               {...reveal(0.26)}
               className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
@@ -360,7 +360,7 @@ export function ServicesHero({ cmsSection }: ServicesHeroProps) {
                   <span>{secondaryCtaLabel}</span>
                 </ServicesHeroActionLink>
               </LiquidButton>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

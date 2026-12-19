@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { renderHeadingWithLastAccent } from '@/components/ui/heading-accent';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -191,7 +191,7 @@ function GlassOptionSelect({
 
       <AnimatePresence>
         {open ? (
-          <motion.ul
+          <m.ul
             role="listbox"
             aria-labelledby={id}
             initial={
@@ -206,7 +206,7 @@ function GlassOptionSelect({
                 : { opacity: 0, y: -4, scale: 0.98 }
             }
             transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-52 overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-52 overflow-y-auto rounded-xl border border-[#C9A45C]/35 bg-[#FBFDFC]/95 p-1.5 shadow-[0_18px_36px_-10px_rgba(10,40,22,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-sm md:backdrop-blur-xl dark:border-[#2EB04B]/30 dark:bg-[#0C2015]/95 dark:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.75)]"
           >
             {options.map((option) => {
               const isSelected = option.value === value;
@@ -233,7 +233,7 @@ function GlassOptionSelect({
                 </li>
               );
             })}
-          </motion.ul>
+          </m.ul>
         ) : null}
       </AnimatePresence>
     </div>
@@ -577,7 +577,7 @@ export function JobRoleDetail({ job }: JobRoleDetailProps) {
             </div>
 
             {/* Active Tab Panel (Smooth Height & Content Transition) */}
-            <motion.div
+            <m.div
               initial={false}
               animate={
                 prefersReducedMotion
@@ -589,7 +589,7 @@ export function JobRoleDetail({ job }: JobRoleDetailProps) {
             >
               <div ref={tabContentRef}>
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <m.div
                     key={activeTab}
                     id={`role-tabpanel-${activeTab}`}
                     role="tabpanel"
@@ -770,10 +770,10 @@ export function JobRoleDetail({ job }: JobRoleDetailProps) {
                   ) : null}
                 </div>
               ) : null}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </m.div>
           </section>
 
           {/* RIGHT PANEL (50%) — Permanently Visible Deep Emerald Application Form */}

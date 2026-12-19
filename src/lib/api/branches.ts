@@ -3,6 +3,8 @@ import type {
   BranchItem,
   FeaturedBranchItem,
 } from '@/features/branches/branches-data';
+import { DEMO_BRANCHES } from '@/lib/demo/branches-demo';
+import { isDemoMode } from '@/lib/demo/config';
 
 const PALETTES: readonly LandPalette[] = ['dawn', 'mist', 'dusk', 'alpine'];
 
@@ -34,6 +36,9 @@ export async function getPublicBranches(): Promise<{
   branches: BranchItem[];
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return { branches: DEMO_BRANCHES, unavailable: false };
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/branches/`, {
       next: { tags: ['branches'], revalidate: 3600 },
@@ -52,6 +57,10 @@ export async function getPublicBranchBySlug(slug: string): Promise<{
   branch: BranchItem | null;
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    const branch = DEMO_BRANCHES.find((b) => b.slug === slug) ?? null;
+    return { branch, unavailable: false };
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/branches/${encodeURIComponent(slug)}/`,

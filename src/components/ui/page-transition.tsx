@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 const PEACEFUL_EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -34,7 +34,7 @@ export function PageTransition({
   }
 
   return (
-    <motion.div
+    <m.div
       key={pathname}
       className={className}
       initial={
@@ -55,6 +55,6 @@ export function PageTransition({
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

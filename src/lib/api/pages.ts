@@ -1,3 +1,6 @@
+import { isDemoMode } from '@/lib/demo/config';
+import { DEMO_DRIFTWALL_CARDS } from '@/lib/demo/content-demo';
+
 export interface CmsScalarFieldSchema {
   key: string;
   label: string;
@@ -116,6 +119,9 @@ const getDjangoOrigin = () =>
 export async function getPublicPageContent(
   slug: string
 ): Promise<PublicPagePayload | null> {
+  if (isDemoMode()) {
+    return null;
+  }
   try {
     const res = await fetch(
       `${getDjangoOrigin()}/api/v1/pages/public/${encodeURIComponent(slug)}/`,
@@ -223,6 +229,9 @@ export interface PublicDriftWallItem {
 }
 
 export async function getPublicDriftWallCards(): Promise<PublicDriftWallItem[]> {
+  if (isDemoMode()) {
+    return DEMO_DRIFTWALL_CARDS;
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/pages/driftwall/`, {
       next: { tags: ['pages'], revalidate: 300 },

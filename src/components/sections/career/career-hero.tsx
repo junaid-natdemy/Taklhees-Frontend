@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -152,7 +152,7 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
   return (
     <section
       aria-labelledby="career-hero-title"
-      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 dark:bg-[#080909] dark:text-[#F4F1EA]"
+      className="relative isolate overflow-hidden bg-[#F7F5F0] text-[#212121] transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] dark:text-[#F4F1EA]"
     >
       {/* ------------------------------------------------------------------ */}
       {/* 1. Approved Gallery Hero Atmospheric Backdrop & Subtle Skyline     */}
@@ -232,7 +232,7 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
           {/* LEFT — CAREER INTRODUCTION */}
           <div className="min-w-0 lg:py-8">
             {/* Eyebrow Badge */}
-            <motion.div {...reveal(0.03)} className="mb-3">
+            <m.div {...reveal(0.03)} className="mb-3">
               <span className="category-control-liquid-glass inline-flex items-center gap-2 rounded-full border border-[#C9A45C]/40 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#146736] dark:border-[#C9A45C]/30 dark:text-[#6EE7A8]">
                 <BriefcaseBusiness
                   className="h-3.5 w-3.5 shrink-0 text-[#146736] dark:text-[#D9BA73]"
@@ -240,10 +240,10 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
                 />
                 <span>{eyebrow}</span>
               </span>
-            </motion.div>
+            </m.div>
 
             {/* Editorial H1 */}
-            <motion.h1
+            <m.h1
               id="career-hero-title"
               {...reveal(0.08)}
               className="font-serif text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#212121] dark:text-[#F4F1EA] sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.4rem]"
@@ -257,18 +257,18 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
                   </AccentHeadingWord>
                 </>
               ) : null}
-            </motion.h1>
+            </m.h1>
 
             {/* Concise Supporting Copy */}
-            <motion.p
+            <m.p
               {...reveal(0.13)}
               className="mt-3.5 max-w-[32rem] text-[15px] leading-[1.62] text-[#4A554E] dark:text-[#B4BEB7] sm:text-[15.5px]"
             >
               {subtitle}
-            </motion.p>
+            </m.p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
+            <m.div
               {...reveal(0.18)}
               className="mt-6 flex flex-wrap items-center gap-3.5"
             >
@@ -298,11 +298,11 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
                   <span>{secondaryCtaLabel}</span>
                 </Link>
               </LiquidButton>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* RIGHT — MOBILE/TABLET SEAMLESS IMAGE + FLOATING LIQUID-GLASS PANEL */}
-          <motion.div
+          <m.div
             {...(prefersReducedMotion
               ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
               : {
@@ -365,7 +365,7 @@ export function CareerHero({ cmsSection }: CareerHeroProps) {
                 })}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

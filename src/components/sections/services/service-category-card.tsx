@@ -93,7 +93,7 @@ export function ServiceCategoryCard({
               aria-hidden="true"
               viewBox="0 0 280 35"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_6px_14px_rgba(12,62,33,0.16)]"
+              className="pointer-events-none absolute inset-0 h-full w-full md:drop-shadow-[0_6px_14px_rgba(12,62,33,0.16)]"
             >
               <defs>
                 <linearGradient id={headerGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -176,7 +176,7 @@ export function ServiceCategoryCard({
               <div
                 className={cn(
                   'relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105',
-                  'border border-white/80 bg-gradient-to-br from-white/75 via-[#EFF8F2]/60 to-[#D7ECE0]/50 text-[#146736] backdrop-blur-sm',
+                  'border border-white/80 bg-gradient-to-br from-white/75 via-[#EFF8F2]/60 to-[#D7ECE0]/50 text-[#146736] md:backdrop-blur-sm',
                   'shadow-[0_6px_14px_rgba(20,103,54,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]',
                   'group-hover:border-[#C9A45C]/50 group-hover:shadow-[0_8px_18px_rgba(20,103,54,0.14)]',
                   'dark:border-white/15 dark:from-[#183827]/75 dark:via-[#112A1C]/65 dark:to-[#0C1D13]/70 dark:text-[#34C759]',

@@ -227,11 +227,11 @@ export function FaqInteractivePanel({
                 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087A42] motion-reduce:transition-none dark:focus-visible:ring-[#2EB04B] sm:px-3.5 sm:text-[12px]',
                 isActive
                   ? cn(
-                      'border-white/35 bg-[linear-gradient(135deg,rgba(11,106,58,0.88)_0%,rgba(5,61,33,0.92)_100%)] text-white backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_24px_-6px_rgba(5,61,33,0.45)] dark:border-[#E5C158]/40 dark:bg-[linear-gradient(135deg,rgba(18,134,75,0.88)_0%,rgba(8,77,42,0.92)_100%)]',
+                      'border-white/35 bg-[linear-gradient(135deg,rgba(11,106,58,0.88)_0%,rgba(5,61,33,0.92)_100%)] text-white backdrop-blur-sm md:backdrop-blur-xl md:backdrop-saturate-150 shadow-[0_10px_24px_-6px_rgba(5,61,33,0.45)] dark:border-[#E5C158]/40 dark:bg-[linear-gradient(135deg,rgba(18,134,75,0.88)_0%,rgba(8,77,42,0.92)_100%)]',
                       LIQUID_GLASS_BEVEL
                     )
                   : cn(
-                      'border-white/60 bg-white/50 text-[#282D2A] backdrop-blur-xl backdrop-saturate-150 hover:border-[#087A42]/35 hover:bg-white/75 hover:text-[#065E32] dark:border-white/15 dark:bg-white/[0.06] dark:text-[#D5E0D9] dark:hover:border-[#2EB04B]/40 dark:hover:bg-white/[0.11] dark:hover:text-white',
+                      'border-white/60 bg-white/50 text-[#282D2A] backdrop-blur-sm md:backdrop-blur-xl md:backdrop-saturate-150 hover:border-[#087A42]/35 hover:bg-white/75 hover:text-[#065E32] dark:border-white/15 dark:bg-white/[0.06] dark:text-[#D5E0D9] dark:hover:border-[#2EB04B]/40 dark:hover:bg-white/[0.11] dark:hover:text-white',
                       LIQUID_GLASS_BEVEL
                     )
               )}
@@ -314,8 +314,8 @@ export function FaqInteractivePanel({
                     'relative overflow-hidden rounded-[18px] border transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                     LIQUID_GLASS_BEVEL,
                     isExpanded
-                      ? 'border-white/35 bg-[linear-gradient(142deg,rgba(20,103,54,0.92)_0%,rgba(10,82,43,0.94)_52%,rgba(5,48,25,0.96)_100%)] text-white ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 shadow-[0_22px_46px_-14px_rgba(12,72,38,0.48),0_8px_20px_-6px_rgba(20,103,54,0.28)] dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(142deg,rgba(14,88,46,0.92)_0%,rgba(7,56,30,0.95)_52%,rgba(4,34,18,0.97)_100%)]'
-                      : 'border-white/65 bg-[linear-gradient(155deg,rgba(255,255,255,0.56)_0%,rgba(247,243,234,0.42)_100%)] text-[#16211B] ring-1 ring-inset ring-white/75 backdrop-blur-xl backdrop-saturate-150 hover:border-[#C9A45C]/45 hover:bg-[linear-gradient(155deg,rgba(255,255,255,0.72)_0%,rgba(247,243,234,0.58)_100%)] dark:border-white/15 dark:bg-[linear-gradient(155deg,rgba(16,29,22,0.58)_0%,rgba(10,19,14,0.50)_100%)] dark:text-[#EDF2EE] dark:ring-white/12 dark:hover:border-[#2EB04B]/40 dark:hover:bg-[linear-gradient(155deg,rgba(20,38,28,0.72)_0%,rgba(12,24,18,0.65)_100%)]'
+                      ? 'border-white/35 bg-[linear-gradient(142deg,rgba(20,103,54,0.92)_0%,rgba(10,82,43,0.94)_52%,rgba(5,48,25,0.96)_100%)] text-white ring-1 ring-inset ring-white/35 backdrop-blur-sm md:backdrop-blur-xl md:backdrop-saturate-150 shadow-[0_22px_46px_-14px_rgba(12,72,38,0.48),0_8px_20px_-6px_rgba(20,103,54,0.28)] dark:border-[#2EB04B]/45 dark:bg-[linear-gradient(142deg,rgba(14,88,46,0.92)_0%,rgba(7,56,30,0.95)_52%,rgba(4,34,18,0.97)_100%)]'
+                      : 'border-white/65 bg-[linear-gradient(155deg,rgba(255,255,255,0.56)_0%,rgba(247,243,234,0.42)_100%)] text-[#16211B] ring-1 ring-inset ring-white/75 backdrop-blur-sm md:backdrop-blur-xl md:backdrop-saturate-150 hover:border-[#C9A45C]/45 hover:bg-[linear-gradient(155deg,rgba(255,255,255,0.72)_0%,rgba(247,243,234,0.58)_100%)] dark:border-white/15 dark:bg-[linear-gradient(155deg,rgba(16,29,22,0.58)_0%,rgba(10,19,14,0.50)_100%)] dark:text-[#EDF2EE] dark:ring-white/12 dark:hover:border-[#2EB04B]/40 dark:hover:bg-[linear-gradient(155deg,rgba(20,38,28,0.72)_0%,rgba(12,24,18,0.65)_100%)]'
                   )}
                 >
                   {/* Liquid-Glass Specular Sheen & Rim Reflections */}

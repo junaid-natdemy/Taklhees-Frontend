@@ -1,4 +1,5 @@
 import { apiClient } from '@/lib/axios';
+import { isDemoMode } from '@/lib/demo/config';
 import type {
   AdminTestimonial,
   AdminTestimonialListParams,
@@ -108,6 +109,13 @@ export const testimonialService = {
   publicSubmit: async (
     payload: PublicTestimonialSubmitPayload
   ): Promise<PublicTestimonialSubmitResponse> => {
+    if (isDemoMode()) {
+      return {
+        id: 999,
+        status: 'pending',
+        message: 'Thank you! Your review has been received (Demo Preview).',
+      };
+    }
     let body: FormData | PublicTestimonialSubmitPayload = payload;
     if (payload.avatar_file) {
       const formData = new FormData();

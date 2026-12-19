@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { AccentHeadingWord } from '@/components/ui/heading-accent';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -135,9 +135,9 @@ function buildCategoryPageHref(slug: string, pageNum: number): string {
 const TAG_MAX_ROWS = 3;
 const TAG_GAP_PX = 6;
 const TAG_PILL_CLASS =
-  'inline-flex max-w-full truncate rounded-full border border-white/80 bg-white/45 px-2 py-0.5 text-[10px] font-medium text-[#213329] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-sm dark:border-white/15 dark:bg-white/10 dark:text-[#DAE5DF]';
+  'inline-flex max-w-full truncate rounded-full border border-white/80 bg-white/45 px-2 py-0.5 text-[10px] font-medium text-[#213329] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] md:backdrop-blur-sm dark:border-white/15 dark:bg-white/10 dark:text-[#DAE5DF]';
 const MORE_PILL_CLASS =
-  'inline-flex shrink-0 rounded-full border border-[#C9A45C]/35 bg-[#FDFBF5]/60 px-2 py-0.5 text-[10px] font-semibold text-[#7A5E23] backdrop-blur-sm dark:border-[#C9A45C]/30 dark:bg-white/5 dark:text-[#E5C982]';
+  'inline-flex shrink-0 rounded-full border border-[#C9A45C]/35 bg-[#FDFBF5]/60 px-2 py-0.5 text-[10px] font-semibold text-[#7A5E23] md:backdrop-blur-sm dark:border-[#C9A45C]/30 dark:bg-white/5 dark:text-[#E5C982]';
 
 function packDeliverableTags(
   tagWidths: number[],
@@ -360,7 +360,7 @@ export function CategoryServicesDirectory({
     <section
       id="category-services"
       aria-labelledby="category-services-heading"
-      className="relative isolate overflow-hidden border-b border-b-[#146736]/10 bg-[#F7F5F0] pt-6 pb-16 text-[#212121] transition-colors duration-300 dark:border-b-white/10 dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-8 lg:pb-20"
+      className="relative isolate overflow-hidden border-b border-b-[#146736]/10 bg-[#F7F5F0] pt-6 pb-16 text-[#212121] transition-colors duration-300 [contain:layout_style] dark:border-b-white/10 dark:bg-[#080909] dark:text-[#F4F1EA] sm:pt-8 lg:pb-20"
     >
       {/* ------------------------------------------------------------------ */}
       {/* Clean Takhlees Warm Ivory / Obsidian Ambient Atmospheric Backdrop  */}
@@ -496,7 +496,7 @@ export function CategoryServicesDirectory({
                   aria-label={activeSortLabel}
                   onClick={() => setSortOpen((prev) => !prev)}
                   className={cn(
-                    'flex h-11 w-full items-center justify-between gap-2.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146736]/35 sm:w-auto',
+                    'flex h-11 w-full items-center justify-between gap-2.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold backdrop-blur-sm md:backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146736]/35 sm:w-auto',
                     sortOpen || sortBy !== 'default'
                       ? 'border-[#C9A45C]/65 bg-gradient-to-r from-[#0B4A2A]/95 via-[#146736]/90 to-[#0B4A2A]/95 text-[#FAF9F5] shadow-[0_12px_26px_-8px_rgba(20,103,54,0.42),inset_0_1px_0_rgba(255,255,255,0.34)]'
                       : 'category-control-liquid-glass border-white/85 text-[#17211B] hover:border-[#146736]/35 dark:border-white/15 dark:text-[#F4F1EA] dark:hover:border-[#2EB04B]/45'
@@ -530,7 +530,7 @@ export function CategoryServicesDirectory({
                   <div
                     role="listbox"
                     aria-labelledby="category-service-sort"
-                    className="absolute right-0 top-12 z-40 min-w-[210px] overflow-hidden rounded-2xl border border-[#C9A45C]/50 bg-[#FAF9F5]/95 p-1.5 shadow-[0_20px_44px_-12px_rgba(11,59,40,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl backdrop-saturate-150 dark:border-[#C9A45C]/35 dark:bg-[#091D14]/95 dark:shadow-[0_22px_46px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)]"
+                    className="absolute right-0 top-12 z-40 min-w-[210px] overflow-hidden rounded-2xl border border-[#C9A45C]/50 bg-[#FAF9F5]/95 p-1.5 shadow-[0_20px_44px_-12px_rgba(11,59,40,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-sm md:backdrop-blur-xl md:backdrop-saturate-150 dark:border-[#C9A45C]/35 dark:bg-[#091D14]/95 dark:shadow-[0_22px_46px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)]"
                   >
                     {SORT_OPTIONS.map((option) => {
                       const isSelected = sortBy === option.value;
@@ -617,7 +617,7 @@ export function CategoryServicesDirectory({
               const ServiceIcon = resolveServiceIcon(service, category.icon_name);
 
               return (
-                <motion.div
+                <m.div
                   key={service.slug}
                   initial={
                     prefersReducedMotion
@@ -718,7 +718,7 @@ export function CategoryServicesDirectory({
                       </span>
                     </div>
                   </Link>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

@@ -17,7 +17,7 @@ export function FaqSection({
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-hidden bg-[#F7F5F0] py-7 transition-colors duration-300 dark:bg-[#080909] sm:py-9 lg:py-11"
+      className="relative overflow-hidden bg-[#F7F5F0] py-7 transition-colors duration-300 [contain:layout_style] dark:bg-[#080909] sm:py-9 lg:py-11"
     >
       {/* ================= GALLERY-HERO MATCHING WARM OFF-WHITE BACKDROP & LOWER-LEFT DUBAI SKYLINE ================= */}
       <div

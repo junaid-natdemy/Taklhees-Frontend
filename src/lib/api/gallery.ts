@@ -3,6 +3,11 @@ import {
   type GalleryCategoryMeta,
   type GalleryPhotoItem,
 } from '@/features/gallery/data';
+import { isDemoMode } from '@/lib/demo/config';
+import {
+  DEMO_GALLERY_CATEGORIES,
+  DEMO_GALLERY_ITEMS,
+} from '@/lib/demo/content-demo';
 
 export interface BackendGalleryCategory {
   id: number;
@@ -47,6 +52,13 @@ export async function getPublicGalleryData(): Promise<{
   items: GalleryPhotoItem[];
   unavailable: boolean;
 }> {
+  if (isDemoMode()) {
+    return {
+      categories: DEMO_GALLERY_CATEGORIES,
+      items: DEMO_GALLERY_ITEMS,
+      unavailable: false,
+    };
+  }
   try {
     const res = await fetch(`${getDjangoOrigin()}/api/v1/gallery/`, {
       next: { tags: ['gallery'], revalidate: 300 },

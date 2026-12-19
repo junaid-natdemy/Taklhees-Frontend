@@ -5411,3 +5411,25 @@ This document is the **single source of truth** for all architectural, database,
   - Converted the `hasSidebar` 2-column layout to a smooth `lg:flex` layout (`360ms` cubic-bezier transition) with a collapse button in the `Page Sections (N)` header and a slim `46px` vertical rail trigger (`PanelLeftOpen` + vertical `Page Sections (N)` label + active section number badge) when collapsed, expanding the right form across the full remaining width while leaving 2–4 section top-tab pages (e.g. `/admin/content/services`) untouched.
 * **Verification & Proof:**
   - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+
+---
+
+### Entry #312 — Low-End Device & GPU Compositor Optimization Pass Across Services, Career, FAQ, Impact, Testimonials & About
+* **Date & Time:** 2026-12-19 21:24 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/sections/services/{services-hero.tsx,service-categories-directory.tsx,service-category-card.tsx,category-detail-hero.tsx,category-services-directory.tsx,service-detail-hero.tsx,service-requirements-proposal.tsx}`
+  - `frontend-takhlees/src/components/sections/career/{career-hero.tsx,career-opportunities.tsx,job-role-detail.tsx}`
+  - `frontend-takhlees/src/components/sections/faq/{faq-section.tsx,faq-interactive-panel.tsx}`
+  - `frontend-takhlees/src/components/sections/impact/impact-section.tsx`
+  - `frontend-takhlees/src/components/sections/testimonials/public-review-modal.tsx`
+  - `frontend-takhlees/src/components/sections/about/{our-story/our-story-arch-frame.tsx,what-sets-us-apart/what-sets-us-apart-section.tsx}`
+  - `frontend-takhlees/src/components/ui/{folder-card.tsx,page-transition.tsx}`
+* **Problem Description:**
+  - Public routes added or updated after Entry `#172` (Services, Career, FAQ, Impact, Testimonials Modal, About) still imported the full `motion` runtime (and `framer-motion` in `folder-card.tsx`) instead of `LazyMotion` `m`, used uncapped `backdrop-blur-xl` / `backdrop-blur-2xl` / `backdrop-saturate-150` and repeating SVG `drop-shadow` filters on mobile viewports, and lacked CSS `[contain:layout_style]` isolation.
+* **Changes Applied:**
+  - **LazyMotion (`m`) Migration:** Migrated all 11 remaining public/UI files (`services/*`, `career/*`, `folder-card.tsx`, `page-transition.tsx`) from full `motion` / `framer-motion` imports to `m` from `motion/react` backed by the root `<LazyMotion features={domAnimation}>` provider.
+  - **Mobile Blur & Shadow Caps (Desktop Glass Preserved):** Scoped heavy `backdrop-blur-*` and `backdrop-saturate-150` to `md:` while keeping lightweight `backdrop-blur-sm` (or translucent frosted surfaces) on mobile across `faq-interactive-panel.tsx`, `public-review-modal.tsx`, `impact-section.tsx`, `service-category-card.tsx`, `category-services-directory.tsx`, `service-requirements-proposal.tsx`, `career-opportunities.tsx`, `job-role-detail.tsx`, and `our-story-arch-frame.tsx`.
+  - **CSS Layout & Style Containment:** Added `[contain:layout_style]` to non-sticky `<section>` containers across Services, Career, `faq-section.tsx`, `impact-section.tsx`, and `what-sets-us-apart-section.tsx`.
+* **Verification & Proof:**
+  - `npm run lint` (`✔ No ESLint warnings or errors`), `npm run type-check` (`tsc --noEmit`), and `npm run build` (`25/25` static pages, compiled in `10.2s`) all exited `0`.

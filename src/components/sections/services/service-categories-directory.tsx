@@ -8,6 +8,7 @@ import {
   AccentHeadingWord,
   renderHeadingWithUaeFlag,
 } from '@/components/ui/heading-accent';
+import { MobileAutoLoopCarousel } from '@/components/ui/mobile-auto-loop-carousel';
 import { ThemeImage } from '@/components/ui/theme-image';
 import type { PublicPageSectionPayload } from '@/lib/api/pages';
 import type { ServiceCategoryItem } from '@/lib/api/services';
@@ -409,20 +410,22 @@ export function ServiceCategoriesDirectory({
           </div>
         ) : (
           <div className="mt-7 md:mt-9">
-            {filteredCategories.length > 1 ? (
-              <p className="mb-2.5 flex items-center justify-end gap-1.5 text-[11px] font-medium text-[#55615A] dark:text-[#96A49B] md:hidden">
-                <span>Swipe categories</span>
-                <span aria-hidden="true">→</span>
-              </p>
-            ) : null}
-            <div className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3 xl:grid-cols-4">
+            <MobileAutoLoopCarousel
+              items={filteredCategories}
+              getItemKey={(cat) => cat.slug}
+              ariaLabel="service categories"
+              className="md:hidden"
+              renderItem={(category, index) => (
+                <ServiceCategoryCard category={category} index={index} />
+              )}
+            />
+            <div className="hidden md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
               {filteredCategories.map((category, index) => (
-                <div
+                <ServiceCategoryCard
                   key={category.slug}
-                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none"
-                >
-                  <ServiceCategoryCard category={category} index={index} />
-                </div>
+                  category={category}
+                  index={index}
+                />
               ))}
             </div>
           </div>

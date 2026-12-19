@@ -5457,3 +5457,22 @@ This document is the **single source of truth** for all architectural, database,
   - **Eager Image Readiness (`image-warmup-provider.tsx` & 7 image components):** Added `loading="eager"` + `decoding="async"` to all remaining implicit-lazy `<Image>`/`<img>` tags and switched `ImageWarmupProvider` from `setTimeout(180ms)` to `requestAnimationFrame`.
 * **Verification & Proof:**
   - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.
+
+
+---
+
+### Entry #314 — Branches Mobile Button Wrap, About Arch Cleanup & Auto-Loop Mobile Carousels (`MobileAutoLoopCarousel`)
+* **Date & Time:** 2026-12-19 22:42 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/ui/mobile-auto-loop-carousel.tsx` *(new)*
+  - `frontend-takhlees/src/components/sections/branches/branch-directory-section.tsx`
+  - `frontend-takhlees/src/components/sections/about/what-sets-us-apart/what-sets-us-apart-section.tsx`
+  - `frontend-takhlees/src/components/sections/services/service-categories-directory.tsx`
+* **Problem Description:**
+  - On narrow mobile screens, the `Show All N Branches` button in `BranchDirectorySection` clipped off the right edge due to a non-wrapping `flex` counter row; `WhatSetsUsApartSection` stacked a duplicate decorative arch image directly beneath the `WhoWeAreSection` photo on mobile; and mobile pillars/service categories lacked automatic loop advancement when idle.
+* **Changes Applied:**
+  - **Branches Mobile Toolbar (`branch-directory-section.tsx`):** Added `flex-wrap` to the counter/button row and responsive mobile button padding (`px-3.5 text-[12px] sm:px-4 sm:text-[12.5px]`) so `Show All N Branches` never overflows horizontally.
+  - **About Mobile Rhythm (`what-sets-us-apart-section.tsx`):** Removed the redundant mobile arch image block (`< md`) while preserving the desktop 2-column layout.
+  - **Reusable Auto-Loop Carousel (`mobile-auto-loop-carousel.tsx`):** Built `MobileAutoLoopCarousel` with `embla-carousel-react` (`loop: true`), `IntersectionObserver` visibility gating, `3.6s` auto-advance that pauses on touch/click, `prefers-reduced-motion` support, touch swipe, Prev/Next buttons, and dot + `1 / N` indicators; wired into mobile **What Sets Us Apart** pillars and **Service Categories**.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.

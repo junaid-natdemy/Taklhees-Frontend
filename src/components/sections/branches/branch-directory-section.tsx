@@ -385,7 +385,7 @@ export function BranchDirectorySection({
                 </div>
 
                 {/* Editorial Branch Counter & Liquid-Glass Show All Control */}
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#C9A45C]/30 pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#C9A45C]/30 pt-5">
                   <div aria-live="polite" className="min-w-0 shrink-0">
                     <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                       <span className="font-serif text-[23px] font-semibold leading-none tracking-tight text-[#0B3B28] dark:text-[#F4F0E8] sm:text-[25px]">
@@ -411,7 +411,7 @@ export function BranchDirectorySection({
                       variant="emerald"
                       size="lg"
                       onClick={handleExpandAll}
-                      className="h-10 shrink-0 gap-1.5 whitespace-nowrap border border-[#C9A45C]/50 bg-[#0A6B36]/90 px-4 text-[12.5px] font-semibold backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.42),0_12px_28px_-8px_rgba(6,61,41,0.45)] hover:bg-[#085C2E]/95 dark:border-[#C9A45C]/50 dark:bg-[#0B6B45]/85 dark:hover:bg-[#0E7F52]/90"
+                      className="h-10 max-w-full shrink-0 gap-1.5 whitespace-nowrap border border-[#C9A45C]/50 bg-[#0A6B36]/90 px-3.5 text-[12px] font-semibold backdrop-blur-sm sm:px-4 sm:text-[12.5px] sm:backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.42),0_12px_28px_-8px_rgba(6,61,41,0.45)] hover:bg-[#085C2E]/95 dark:border-[#C9A45C]/50 dark:bg-[#0B6B45]/85 dark:hover:bg-[#0E7F52]/90"
                     >
                       <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{showAllLabel}</span>

@@ -31,15 +31,15 @@ export function ImageWarmupProvider() {
       clearRoutePinnedCache();
     }
 
-    // Yield one frame so active Hero/LCP renders before warming lower sections
-    const timer = window.setTimeout(() => {
+    // Yield one animation frame so active Hero/LCP renders before warming lower sections
+    const rafId = window.requestAnimationFrame(() => {
       if (cancelled) return;
       void warmActiveDocumentImages('full', () => cancelled);
-    }, 180);
+    });
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      window.cancelAnimationFrame(rafId);
     };
   }, [pathname]);
 

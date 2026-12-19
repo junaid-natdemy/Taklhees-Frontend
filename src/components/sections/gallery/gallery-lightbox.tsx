@@ -174,6 +174,8 @@ export function GalleryLightbox({
                 src={thumb.src}
                 alt=""
                 fill
+                loading="eager"
+                decoding="async"
                 sizes="60px"
                 className="object-cover"
                 style={{ objectPosition: thumb.objectPosition ?? '50% 45%' }}

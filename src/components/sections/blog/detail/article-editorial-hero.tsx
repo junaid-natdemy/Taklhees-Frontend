@@ -205,6 +205,8 @@ export function ArticleEditorialHero({ article }: ArticleEditorialHeroProps) {
                     alt=""
                     width={14}
                     height={14}
+                    loading="eager"
+                    decoding="async"
                     aria-hidden="true"
                   />
                 </span>

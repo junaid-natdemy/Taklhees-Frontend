@@ -159,6 +159,8 @@ function GlassDocumentPlate({
             <img
               src={doc.imageUrl}
               alt={doc.title}
+              loading="eager"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           ) : (

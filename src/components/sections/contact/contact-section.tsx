@@ -710,7 +710,7 @@ export function ContactSection({
               >
                 <div className="h-full w-full drop-shadow-[0_18px_34px_rgba(4,42,23,0.3)]">
                   <div
-                    className="group relative isolate flex h-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(152deg,rgba(16,142,76,0.78)_0%,rgba(7,92,48,0.86)_48%,rgba(4,52,27,0.90)_100%)] px-8 py-9 text-white backdrop-blur-md saturate-[1.35] sm:px-9 sm:py-10"
+                    className="group relative isolate flex h-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(152deg,rgba(16,142,76,0.78)_0%,rgba(7,92,48,0.86)_48%,rgba(4,52,27,0.90)_100%)] px-10 py-12 text-white backdrop-blur-md saturate-[1.35] sm:px-11 sm:py-11"
                     style={{ clipPath: 'url(#contact-emerald-shape)' }}
                   >
 
@@ -980,7 +980,7 @@ export function ContactSection({
                       ? { height: `${lockedPanelHeight}px` }
                       : undefined
                   }
-                  className="relative z-10 flex h-full flex-col justify-center px-8 pt-8 pb-12 sm:px-16 sm:pt-10 sm:pb-16"
+                  className="relative z-10 flex h-full flex-col justify-center px-11 pt-14 pb-16 sm:px-16 sm:pt-12 sm:pb-16"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {submittedMessage ? (

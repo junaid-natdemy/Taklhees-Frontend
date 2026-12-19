@@ -358,23 +358,32 @@ export function WhatSetsUsApartSection({
           </p>
         </div>
 
-        {/* Vertical Stack of 4 Liquid Glass Pillars Seated on Compact Emerald Plinths */}
-        <div className="mx-auto mt-7 flex max-w-sm flex-col gap-6">
-          {resolveDifferentiationPillars(cmsSection).map((pillar, index) => (
-            <div key={`mob-${pillar.id}`} className="relative">
-              <WhatSetsUsApartPillar
-                pillar={pillar}
-                index={index}
-                variant="mobile"
-                className="relative z-[2]"
-              />
-              {/* Compact Emerald Architectural Base Seated Beneath Glass Card */}
+        {/* Horizontal Swipeable Deck of Liquid Glass Pillars Seated on Compact Emerald Plinths */}
+        <div className="mt-6">
+          <p className="mb-2.5 flex items-center justify-end gap-1.5 text-[11px] font-medium text-[#55615A] dark:text-[#96A49B]">
+            <span>Swipe pillars</span>
+            <span aria-hidden="true">→</span>
+          </p>
+          <div className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {resolveDifferentiationPillars(cmsSection).map((pillar, index) => (
               <div
-                aria-hidden="true"
-                className="relative z-[1] mx-auto -mt-1 h-2.5 w-[94%] rounded-b-full bg-[linear-gradient(90deg,#063D29_0%,#07563D_50%,#063D29_100%)] shadow-[0_8px_16px_-6px_rgba(6,61,41,0.32)] ring-1 ring-[#C9A45C]/45 dark:bg-[linear-gradient(90deg,#063D28_0%,#0B6B45_50%,#063D28_100%)] dark:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.65)] dark:ring-[#C9A45C]/35"
-              />
-            </div>
-          ))}
+                key={`mob-${pillar.id}`}
+                className="relative flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col"
+              >
+                <WhatSetsUsApartPillar
+                  pillar={pillar}
+                  index={index}
+                  variant="mobile"
+                  className="relative z-[2] flex-1"
+                />
+                {/* Compact Emerald Architectural Base Seated Beneath Glass Card */}
+                <div
+                  aria-hidden="true"
+                  className="relative z-[1] mx-auto -mt-1 h-2.5 w-[94%] rounded-b-full bg-[linear-gradient(90deg,#063D29_0%,#07563D_50%,#063D29_100%)] shadow-[0_8px_16px_-6px_rgba(6,61,41,0.32)] ring-1 ring-[#C9A45C]/45 dark:bg-[linear-gradient(90deg,#063D28_0%,#0B6B45_50%,#063D28_100%)] dark:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.65)] dark:ring-[#C9A45C]/35"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -5433,3 +5433,27 @@ This document is the **single source of truth** for all architectural, database,
   - **CSS Layout & Style Containment:** Added `[contain:layout_style]` to non-sticky `<section>` containers across Services, Career, `faq-section.tsx`, `impact-section.tsx`, and `what-sets-us-apart-section.tsx`.
 * **Verification & Proof:**
   - `npm run lint` (`✔ No ESLint warnings or errors`), `npm run type-check` (`tsc --noEmit`), and `npm run build` (`25/25` static pages, compiled in `10.2s`) all exited `0`.
+
+
+---
+
+### Entry #313 — Mobile-Only UX Polish (Blog Card Stack, Contact Padding, Career Order, Services/About Decks) & Eager Image Readiness
+* **Date & Time:** 2026-12-19 22:28 (IST)
+* **Scope:**
+  - `frontend-takhlees/src/components/sections/contact/contact-section.tsx`
+  - `frontend-takhlees/src/components/sections/blog/{blog-editorial-hero.tsx,blog-archive-client.tsx,detail/article-editorial-hero.tsx,detail/article-author-share.tsx}`
+  - `frontend-takhlees/src/components/sections/career/career-opportunities.tsx`
+  - `frontend-takhlees/src/components/sections/services/service-categories-directory.tsx`
+  - `frontend-takhlees/src/components/sections/about/{what-sets-us-apart/what-sets-us-apart-section.tsx,trust-recognition/evidence-document-display.tsx}`
+  - `frontend-takhlees/src/components/sections/branches/framed-branch-image.tsx`
+  - `frontend-takhlees/src/components/sections/gallery/gallery-lightbox.tsx`
+  - `frontend-takhlees/src/components/providers/image-warmup-provider.tsx`
+* **Problem Description:**
+  - On mobile viewports, the sculpted Contact form and Emerald info card clipped edge icons/buttons, the Blog archive category pills wrapped into 3 uneven rows, the Blog hero stacked 3 tall Featured Insight cards vertically, the Career promo sidebar appeared above open job listings, Services/About stacked long card lists vertically, and 7 `<Image>`/`<img>` tags defaulted to `loading="lazy"` alongside a `180ms` route-warmup delay.
+* **Changes Applied:**
+  - **Contact Mobile Frame Clearance (`contact-section.tsx`):** Increased mobile safe padding on the Ivory form panel (`px-11 pt-14 pb-16 sm:px-16 sm:pt-12 sm:pb-16`) and Emerald info panel (`px-10 py-12 sm:px-11 sm:py-11`) so all icons, inputs, and buttons sit cleanly inside the curved gold contours.
+  - **Blog Mobile UX (`blog-editorial-hero.tsx`, `blog-archive-client.tsx`):** Converted mobile Featured Insights into an interactive swipeable **Card Stack** (`MobileFeaturedInsightsDeck`) with `1 / 3` counter, dot indicators, and Prev/Next controls; converted mobile category filters into a single-row scrollable pill strip with crisp borders and tightened mobile masthead spacing.
+  - **Career, Services & About Mobile UX:** Reordered Career mobile layout (`order-1 lg:order-2` for Open Positions above the promo sidebar), converted mobile Service Categories and About *What Sets Us Apart* pillars into horizontal `snap-x` swipeable decks (leaving desktop and Home `/ae` untouched).
+  - **Eager Image Readiness (`image-warmup-provider.tsx` & 7 image components):** Added `loading="eager"` + `decoding="async"` to all remaining implicit-lazy `<Image>`/`<img>` tags and switched `ImageWarmupProvider` from `setTimeout(180ms)` to `requestAnimationFrame`.
+* **Verification & Proof:**
+  - `npm run type-check` and `npm run lint` passed with `0` errors and `0` warnings.

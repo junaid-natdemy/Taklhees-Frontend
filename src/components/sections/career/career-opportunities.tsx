@@ -462,6 +462,8 @@ export function CareerOpportunities({
             src="/images/dubai-skyline-hero-light.webp"
             alt=""
             fill
+            loading="eager"
+            decoding="async"
             sizes="620px"
             className="object-cover object-right-top dark:hidden"
           />
@@ -469,6 +471,8 @@ export function CareerOpportunities({
             src="/images/dubai-skyline-hero-dark.webp"
             alt=""
             fill
+            loading="eager"
+            decoding="async"
             sizes="620px"
             className="hidden object-cover object-right-top dark:block"
           />
@@ -592,7 +596,7 @@ export function CareerOpportunities({
           {/* LEFT COLUMN — Why Work at Takhlees? */}
           <aside
             aria-labelledby="why-work-takhlees-heading"
-            className="relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border border-[#146736]/20 shadow-[0_18px_42px_-16px_rgba(12,55,30,0.3),inset_0_1px_0_rgba(255,255,255,0.28)] dark:border-[#2EB04B]/25 dark:shadow-[0_20px_48px_-16px_rgba(0,0,0,0.7)]"
+            className="order-2 relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border border-[#146736]/20 shadow-[0_18px_42px_-16px_rgba(12,55,30,0.3),inset_0_1px_0_rgba(255,255,255,0.28)] dark:border-[#2EB04B]/25 dark:shadow-[0_20px_48px_-16px_rgba(0,0,0,0.7)] lg:order-1"
           >
             {/* Blended Dubai Architectural Image */}
             <div className="relative h-24 w-full shrink-0 overflow-hidden sm:h-28">
@@ -600,6 +604,8 @@ export function CareerOpportunities({
                 src="/images/about/dubai-arch-golden-hour.webp"
                 alt="Dubai skyline framed through warm architectural arches"
                 fill
+                loading="eager"
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 305px"
                 className="object-cover object-center"
               />
@@ -652,7 +658,7 @@ export function CareerOpportunities({
           </aside>
 
           {/* RIGHT COLUMN — Open Positions */}
-          <div className="flex min-w-0 flex-col">
+          <div className="order-1 flex min-w-0 flex-col lg:order-2">
             {/* Listings Header + Sort */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-baseline gap-2">

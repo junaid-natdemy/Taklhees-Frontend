@@ -35,6 +35,8 @@ export function FramedBranchImage({
           alt=""
           aria-hidden="true"
           fill
+          loading="eager"
+          decoding="async"
           sizes={sizes}
           className="scale-110 object-cover opacity-50 blur-xl saturate-125"
         />

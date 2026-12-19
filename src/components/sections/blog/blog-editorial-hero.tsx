@@ -8,6 +8,8 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clock,
 } from 'lucide-react';
 import {
@@ -322,7 +324,7 @@ function FeaturedInsightCardContent({
             ? { opacity: 1, y: 0 }
             : { opacity: overlayOpacity, y: overlayY }
         }
-        className="absolute inset-x-0 bottom-0 h-[54%] sm:h-[52%]"
+        className="absolute inset-x-0 bottom-0 h-[62%] sm:h-[52%]"
       >
         {/* 1. Organic Asymmetric Emerald Contrast & Light Falloff (Zero backdrop-filter flicker on hover) */}
         <div
@@ -762,25 +764,12 @@ export function BlogEditorialHero({
             </h2>
           </div>
 
-          {/* Mobile Clean Stacked Featured Insights Cards */}
-          <div className="mt-4 flex flex-col gap-5">
-            {[center, left, right].map(
-              (art, idx) =>
-                art && (
-                  <div
-                    key={art.id}
-                    className="h-[375px] w-full rounded-[18px]"
-                  >
-                    <FeaturedInsightCardContent
-                      article={art}
-                      variant={idx === 0 ? 'center' : 'side'}
-                      priority={idx === 0}
-                      alwaysShowOverlay
-                    />
-                  </div>
-                )
+          {/* Mobile Interactive Featured Insights Card Stack */}
+          <MobileFeaturedInsightsDeck
+            articles={[center, left, right].filter(
+              (a): a is BlogArticle => Boolean(a)
             )}
-          </div>
+          />
         </div>
 
         <BlogHeroBottomWave />
@@ -790,3 +779,109 @@ export function BlogEditorialHero({
 }
 
 export default BlogEditorialHero;
+
+function MobileFeaturedInsightsDeck({
+  articles,
+}: {
+  articles: BlogArticle[];
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const total = articles.length;
+
+  if (total === 0) return null;
+
+  const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
+  const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
+
+  return (
+    <div className="mt-4">
+      <div
+        className="relative h-[315px] w-full pb-4 sm:h-[350px]"
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null || total <= 1) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+          const delta = endX - touchStartX.current;
+          touchStartX.current = null;
+          if (delta < -40) goNext();
+          else if (delta > 40) goPrev();
+        }}
+      >
+        {articles.map((art, idx) => {
+          const offset = (idx - activeIndex + total) % total;
+          const isFront = offset === 0;
+          const layerClass =
+            offset === 0
+              ? 'z-30 translate-y-0 scale-100 opacity-100 pointer-events-auto'
+              : offset === 1
+                ? 'z-20 translate-y-2.5 scale-[0.95] opacity-85 pointer-events-none'
+                : 'z-10 translate-y-5 scale-[0.90] opacity-60 pointer-events-none';
+
+          return (
+            <div
+              key={art.id}
+              aria-hidden={!isFront}
+              className={`absolute inset-x-0 top-0 h-[295px] w-full origin-bottom rounded-[18px] transition-all duration-300 ease-out transform-gpu sm:h-[330px] ${layerClass}`}
+            >
+              <FeaturedInsightCardContent
+                article={art}
+                variant={isFront ? 'center' : 'side'}
+                priority={idx === 0}
+                isInteractive={isFront}
+                alwaysShowOverlay
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {total > 1 ? (
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous featured insight"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A45C]/45 bg-white/80 text-[#073D30] shadow-xs transition active:scale-95 dark:border-[#C9A45C]/30 dark:bg-[#0D1E17]/90 dark:text-[#F4F0E8]"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {articles.map((art, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={art.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View featured insight ${idx + 1}`}
+                  aria-current={active ? 'true' : undefined}
+                  className={`h-2 rounded-full transition-all duration-200 ${
+                    active
+                      ? 'w-6 bg-[#073D30] dark:bg-[#C9A45C]'
+                      : 'w-2 bg-[#073D30]/25 dark:bg-white/25'
+                  }`}
+                />
+              );
+            })}
+            <span className="ml-1 text-[11px] font-semibold tabular-nums text-[#454846] dark:text-[#C1C8C1]">
+              {activeIndex + 1} / {total}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next featured insight"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A45C]/45 bg-white/80 text-[#073D30] shadow-xs transition active:scale-95 dark:border-[#C9A45C]/30 dark:bg-[#0D1E17]/90 dark:text-[#F4F0E8]"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

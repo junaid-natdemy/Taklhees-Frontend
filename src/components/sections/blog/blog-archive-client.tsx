@@ -353,10 +353,10 @@ function BusinessJournalMasthead({
   );
 
   return (
-    <header className="relative pb-2.5">
-      <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
-        {/* Left Block: Publication Identity */}
-        <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
+    <header className="relative pb-1.5 sm:pb-2.5">
+      <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+        {/* Left Block: Publication Identity (desktop/tablet) */}
+        <div className="order-2 hidden flex-col items-center text-center md:order-1 md:flex md:items-start md:text-left">
           <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#2B332E] dark:text-[#C5CEC8]">
             {publicationLabel === 'THE TAKHLEES BUSINESS PUBLICATION' ? (
               <>
@@ -538,7 +538,7 @@ export function BlogArchiveClient({
       {/* Editorial Category Navigation & Search Bar */}
       <div className="flex flex-col gap-2.5 border-y border-[#C9A45C]/30 py-2 dark:border-[#C9A45C]/20 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="flex flex-wrap items-center gap-1 sm:gap-1.5"
+          className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0"
           role="group"
           aria-label="Filter articles by category"
         >
@@ -550,10 +550,10 @@ export function BlogArchiveClient({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'bg-[#063D30] text-white shadow-sm dark:bg-[#0E6B47]'
-                    : 'text-[#2B332E] hover:bg-[#EFECE3] hover:text-[#063D30] dark:text-[#C5CEC8] dark:hover:bg-[#101C16] dark:hover:text-white'
+                    ? 'border-[#063D30] bg-[#063D30] text-white shadow-sm dark:border-[#0E6B47] dark:bg-[#0E6B47]'
+                    : 'border-[#C9A45C]/25 bg-white/50 text-[#2B332E] hover:border-[#063D30]/35 hover:bg-[#EFECE3] hover:text-[#063D30] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#C5CEC8] dark:hover:bg-[#101C16] dark:hover:text-white'
                 }`}
               >
                 {label}

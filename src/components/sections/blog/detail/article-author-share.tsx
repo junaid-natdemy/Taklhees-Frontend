@@ -88,6 +88,8 @@ export function ArticleAuthorAndShare({
                 alt=""
                 width={22}
                 height={22}
+                loading="eager"
+                decoding="async"
               />
             </div>
           )}
